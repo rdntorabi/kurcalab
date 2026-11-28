@@ -1,0 +1,241 @@
+---
+import AgentFace from '../AgentFace.astro';
+import Character from '../Character.astro';
+import Icon from '../Icon.astro';
+import { t } from '../../i18n';
+import { agentHref, type Agent } from '../../lib/agents';
+
+interface Props {
+  agents: Agent[];
+}
+
+const { agents } = Astro.props;
+const badges = agents.slice(0, 4);
+---
+
+<section class="hero stage on-dark" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <h1 id="hero-title" class="hero__title">{t.home.title}</h1>
+    <ul class="hero__facts" role="list">
+      {
+        t.home.facts.map((fact) => (
+          <li class="hero__fact">
+            <Icon name={fact.icon} />
+            {fact.label}
+          </li>
+        ))
+      }
+    </ul>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--lg" href="#kutuphane">{t.home.explore}</a>
+      <a class="btn btn--lg" href="#nasil-calisir">{t.nav.howItWorks}</a>
+    </div>
+  </div>
+
+  <div class="hero__visual">
+    <div class="hero__stage">
+      <div class="hero__disc" aria-hidden="true"></div>
+      <Character class="hero__character" alt={t.home.characterAlt} eager sizes="(min-width: 60rem) 300px, 52vw" />
+    </div>
+    <ul class="hero__badges" role="list">
+      {
+        badges.map((agent, i) => (
+          <li class="hero__badge" style={`--i:${i}`}>
+            <a href={agentHref(agent)}>
+              <span class="hero__badge-face">
+                <AgentFace face={agent.data.face} uid={`rozet-${agent.id}`} simple />
+              </span>
+              {agent.data.name}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-8);
+    align-items: center;
+    padding: clamp(var(--space-6), 5vw, var(--space-16));
+  }
+
+  .hero__copy {
+    display: grid;
+    gap: var(--space-6);
+    justify-items: start;
+  }
+
+  .hero__title {
+    max-width: 16ch;
+    font-size: clamp(2.25rem, 1.3rem + 3.6vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .hero__fact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .hero__fact :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--brand-lime);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* Karakter ve ajan rozetleri */
+  .hero__visual {
+    position: relative;
+    width: min(100%, 30rem);
+    justify-self: center;
+  }
+
+  .hero__stage {
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  .hero__disc {
+    position: absolute;
+    inset: 9% 7% 3% 7%;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 30%, var(--brand-white), #e3dafb 68%, #cdbff5);
+    box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.7);
+  }
+
+  .hero__stage :global(.hero__character) {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    height: 94%;
+    transform: translateX(-46%);
+    filter: drop-shadow(0 18px 18px rgb(34 23 58 / 0.35));
+  }
+
+  .hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-4);
+    list-style: none;
+  }
+
+  .hero__badge a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    padding: var(--space-1) var(--space-4) var(--space-1) var(--space-1);
+    border-radius: var(--radius-pill);
+    background: var(--brand-white);
+    color: var(--brand-ink);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    text-decoration: none;
+    box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.6);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .hero__badge a:hover {
+    transform: translateY(-2px);
+  }
+
+  .hero__badge-face {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--brand-violet-faint);
+  }
+
+  .hero__badge-face :global(svg) {
+    width: 2.1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      min-height: 34rem;
+    }
+
+    .hero__badges {
+      display: block;
+      margin: 0;
+    }
+
+    .hero__badge {
+      position: absolute;
+    }
+
+    .hero__badge:nth-child(1) {
+      top: 12%;
+      left: -4%;
+    }
+
+    .hero__badge:nth-child(2) {
+      top: 47%;
+      left: -10%;
+    }
+
+    .hero__badge:nth-child(3) {
+      top: 54%;
+      right: -6%;
+    }
+
+    .hero__badge:nth-child(4) {
+      top: 80%;
+      right: 2%;
+    }
+  }
+
+  /* Tek orkestralı giriş: karakter yükselir, rozetler sırayla belirir */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__stage :global(.hero__character) {
+      animation: hero-rise 700ms var(--ease-out) both;
+    }
+
+    .hero__badge {
+      animation: hero-pop 420ms var(--ease-out) both;
+      animation-delay: calc(500ms + var(--i) * 90ms);
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translate(-46%, 28px);
+    }
+  }
+
+  @keyframes hero-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+</style>

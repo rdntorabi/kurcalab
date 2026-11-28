@@ -1,0 +1,409 @@
+---
+/**
+ * "Ajanlar iş başında": her ajanın örneğinden bir kesit, işin kendi biçiminde gösterilir.
+ * Metin, ajan dosyasındaki example.highlight alanından gelir; çerçeve `icon` alanına göre seçilir.
+ */
+import AgentFace from '../AgentFace.astro';
+import { t } from '../../i18n';
+import { agentHref, type Agent } from '../../lib/agents';
+
+interface Props {
+  agents: Agent[];
+}
+
+const { agents } = Astro.props;
+const tiles = agents
+  .filter((agent) => agent.data.example.highlight)
+  .slice(0, 4)
+  .map((agent) => {
+    const text = agent.data.example.highlight!;
+    const [before, after] = text.split('→').map((part) => part.replace(/^\s*(Önce|Sonra):\s*/u, '').trim());
+    const [range, ...rest] = text.split('·').map((part) => part.trim());
+    return { agent, text, before, after, range, rest };
+  });
+---
+
+<section class="section showcase" aria-labelledby="showcase-title">
+  <h2 id="showcase-title" class="section__title showcase__title">{t.home.showcaseTitle}</h2>
+  <ul class="showcase__grid" role="list">
+    {
+      tiles.map(({ agent, text, before, after, range, rest }, i) => {
+        const kind = agent.data.icon;
+        return (
+          <li class:list={['tile', `tile--${i}`, `tile--${kind}`]}>
+            <a class="tile__link" href={`${agentHref(agent)}#ornek`}>
+              <div class="tile__art">
+                {kind === 'clapperboard' ? (
+                  <div class="phone">
+                    <span class="phone__pill" />
+                    <span class="phone__play" aria-hidden="true" />
+                    <p class="phone__caption">{text}</p>
+                    <span class="phone__bar" />
+                  </div>
+                ) : kind === 'scissors' ? (
+                  <div class="timeline">
+                    <div class="timeline__clips" aria-hidden="true">
+                      {[1, 2, 3, 4, 5].map((n) => (
+                        <span class:list={['timeline__clip', { 'timeline__clip--on': n === 3 }]}>{n}</span>
+                      ))}
+                    </div>
+                    <p class="timeline__label">
+                      <span class="timeline__range">{range}</span>
+                      {rest.map((part) => (
+                        <span class="timeline__part">{part}</span>
+                      ))}
+                    </p>
+                  </div>
+                ) : kind === 'pen' && after ? (
+                  <div class="diff">
+                    <p class="diff__row diff__row--before">
+                      <span class="diff__tag">{t.home.showcaseBefore}</span>
+                      <s>{before}</s>
+                    </p>
+                    <p class="diff__row diff__row--after">
+                      <span class="diff__tag">{t.home.showcaseAfter}</span>
+                      <mark>{after}</mark>
+                    </p>
+                  </div>
+                ) : kind === 'calendar' ? (
+                  <div class="week">
+                    <div class="week__days" aria-hidden="true">
+                      {['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'].map((day, d) => (
+                        <span class:list={['week__day', { 'week__day--post': d === 1 || d === 3 || d === 5, 'week__day--on': d === 1 }]}>
+                          {day}
+                        </span>
+                      ))}
+                    </div>
+                    <p class="week__event">
+                      <span class="week__label">{[range, rest[0]].filter(Boolean).join(', ')}</span>
+                      {rest.slice(1).join(' ') || text}
+                    </p>
+                  </div>
+                ) : (
+                  <p class="bubble">{text}</p>
+                )}
+              </div>
+              <p class="tile__foot">
+                <span class="tile__agent">
+                  <span class="tile__face">
+                    <AgentFace face={agent.data.face} uid={`vitrin-${agent.id}`} simple />
+                  </span>
+                  {agent.data.name}
+                </span>
+                <span class="tile__more">{t.home.showcaseLink}</span>
+              </p>
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .showcase__title {
+    margin-bottom: var(--space-6);
+  }
+
+  .showcase__grid {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .showcase__grid {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-auto-rows: minmax(13rem, auto);
+    }
+
+    .tile--0 {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+
+    .tile--1,
+    .tile--2 {
+      grid-column: span 2;
+    }
+
+    .tile--3 {
+      grid-column: span 4;
+    }
+  }
+
+  .tile__link {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    color: var(--brand-ink);
+    text-decoration: none;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .tile__link:hover {
+    transform: translateY(-3px);
+  }
+
+  .tile__art {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: inset 0 0 0 1px var(--color-art-edge);
+  }
+
+  .tile--clapperboard .tile__art {
+    background: linear-gradient(150deg, #8460dc, #5e36be);
+  }
+
+  .tile--scissors .tile__art {
+    background: var(--brand-violet-soft);
+  }
+
+  .tile--pen .tile__art {
+    background: #f1f8c4;
+  }
+
+  .tile--calendar .tile__art {
+    background: #d6c9f8;
+  }
+
+  .tile__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: var(--text-sm);
+  }
+
+  .tile__agent {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-semibold);
+  }
+
+  .tile__face {
+    width: 1.75rem;
+  }
+
+  .tile__more {
+    color: var(--color-accent-strong);
+    font-weight: var(--weight-medium);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  /* Senarist: telefon ekranında kanca */
+  .phone {
+    position: relative;
+    display: grid;
+    align-content: end;
+    gap: var(--space-4);
+    width: min(100%, 13rem);
+    aspect-ratio: 9 / 16;
+    padding: var(--space-5) var(--space-4) var(--space-5);
+    border: 0.5rem solid var(--brand-lavender);
+    border-radius: 1.75rem;
+    background: var(--brand-ink);
+    box-shadow: 0 30px 50px -30px rgb(0 0 0 / 0.8);
+  }
+
+  .phone__pill {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    width: 2rem;
+    height: 0.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--brand-lime);
+  }
+
+  .phone__play {
+    position: absolute;
+    top: 34%;
+    left: 50%;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 50%;
+    background: var(--brand-lime);
+    transform: translate(-50%, -50%);
+  }
+
+  .phone__play::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    border-style: solid;
+    border-width: 0.6rem 0 0.6rem 0.95rem;
+    border-color: transparent transparent transparent var(--brand-ink);
+    transform: translate(-50%, -50%);
+  }
+
+  .phone__caption {
+    color: var(--brand-lavender);
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: var(--weight-display);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .phone__bar {
+    height: 0.25rem;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--brand-lime) 35%, rgb(250 248 255 / 0.25) 35%);
+  }
+
+  /* Kurgucu: zaman çizelgesi */
+  .timeline {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .timeline__clips {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.6fr 1.6fr 1.2fr;
+    gap: 0.25rem;
+  }
+
+  .timeline__clip {
+    display: grid;
+    place-items: center;
+    height: 2.75rem;
+    border-radius: var(--radius-sm);
+    background: var(--brand-violet);
+    color: var(--brand-lavender);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+  }
+
+  .timeline__clip--on {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+    background: var(--brand-lime);
+    color: var(--brand-ink);
+  }
+
+  .timeline__label {
+    font-weight: var(--weight-semibold);
+    line-height: var(--leading-snug);
+  }
+
+  .timeline__part {
+    display: block;
+  }
+
+  .timeline__range {
+    display: block;
+    color: var(--brand-violet-strong);
+    font-size: var(--text-sm);
+  }
+
+  /* Editör: önce / sonra */
+  .diff {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .diff__row {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--brand-white);
+    line-height: var(--leading-snug);
+  }
+
+  .diff__tag {
+    color: var(--brand-ink-subtle);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .diff__row s {
+    color: var(--brand-ink-muted);
+    text-decoration-color: var(--brand-violet);
+    text-decoration-thickness: 2px;
+  }
+
+  .diff__row mark {
+    padding: 0 0.15em;
+    background: var(--brand-lime);
+    color: var(--brand-ink);
+    font-weight: var(--weight-medium);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* Takvimci: hafta */
+  .week {
+    display: grid;
+    gap: var(--space-4);
+    width: 100%;
+  }
+
+  .week__days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.35rem;
+  }
+
+  .week__day {
+    display: grid;
+    place-items: end center;
+    height: 4rem;
+    padding-bottom: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.6);
+    color: var(--brand-ink-muted);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .week__day--post {
+    background: var(--brand-violet);
+    color: var(--brand-lavender);
+  }
+
+  .week__day--on {
+    background: var(--brand-ink);
+    color: var(--brand-lime);
+    box-shadow: inset 0 0.35rem 0 var(--brand-lime);
+  }
+
+  .week__label {
+    display: block;
+    color: var(--brand-violet-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+
+  .week__event {
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    background: var(--brand-white);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .bubble {
+    padding: var(--space-4);
+    border-radius: var(--radius-lg);
+    background: var(--brand-white);
+  }
+</style>

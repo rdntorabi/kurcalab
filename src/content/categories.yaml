@@ -1,0 +1,10 @@
+# Kategoriler. Yeni bir kategori eklemek için bir öğe daha ekle;
+# ajan dosyalarında "category" alanına buradaki "id" değerini yaz.
+- id: icerik-uretimi
+  name: İçerik Üretimi
+  description: Fikirden senaryoya, kurgudan yayına kadar içerik işleri.
+  order: 1
+- id: pazarlama
+  name: Pazarlama
+  description: Planlama, duyuru ve büyüme işleri.
+  order: 2

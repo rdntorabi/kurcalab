@@ -1,0 +1,121 @@
+---
+/**
+ * Koyu tema anahtarı. Seçim tarayıcıda saklanır; seçim yoksa sistem ayarı geçerlidir.
+ * Temanın kendisi BaseLayout'taki satır içi betikle, sayfa çizilmeden önce uygulanır.
+ */
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+---
+
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label={t.theme.dark}>
+  <span class="theme-toggle__icon" aria-hidden="true">
+    <Icon name="moon" class="theme-toggle__moon" />
+    <Icon name="sun" class="theme-toggle__sun" />
+  </span>
+  <span class="theme-toggle__label">{t.theme.dark}</span>
+  <span class="theme-toggle__switch" aria-hidden="true"><span></span></span>
+</button>
+
+<script>
+  type ThemeApi = { set: (theme: 'light' | 'dark') => void };
+  const root = document.documentElement;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]'));
+
+  const sync = () => {
+    const dark = root.dataset.theme === 'dark';
+    for (const button of buttons) button.setAttribute('aria-pressed', String(dark));
+  };
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const api = (window as unknown as { __kurcalabTheme?: ThemeApi }).__kurcalabTheme;
+      api?.set(root.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+  }
+
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  sync();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+  }
+
+  .theme-toggle__icon {
+    display: grid;
+    flex: none;
+  }
+
+  .theme-toggle__icon :global(svg) {
+    grid-area: 1 / 1;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .theme-toggle__icon :global(.theme-toggle__sun),
+  :global([data-theme='dark']) .theme-toggle__icon :global(.theme-toggle__moon) {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .theme-toggle__icon :global(.theme-toggle__sun) {
+    display: block;
+  }
+
+  .theme-toggle__label {
+    flex: 1;
+    text-align: left;
+  }
+
+  /* Anahtar görünümü: açıkken limon */
+  .theme-toggle__switch {
+    position: relative;
+    width: 2.25rem;
+    height: 1.25rem;
+    flex: none;
+    border-radius: var(--radius-pill);
+    background: var(--color-border-strong);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle__switch span {
+    position: absolute;
+    top: 0.1875rem;
+    left: 0.1875rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .theme-toggle[aria-pressed='true'] .theme-toggle__switch {
+    background: var(--brand-lime);
+  }
+
+  .theme-toggle[aria-pressed='true'] .theme-toggle__switch span {
+    background: var(--brand-ink);
+    transform: translateX(1rem);
+  }
+</style>

@@ -1,0 +1,275 @@
+---
+/** Üç adım, her biri küçük bir arayüz çizimiyle. */
+import AgentFace from '../AgentFace.astro';
+import Icon from '../Icon.astro';
+import { t } from '../../i18n';
+import type { Agent } from '../../lib/agents';
+
+interface Props {
+  agents: Agent[];
+}
+
+const { agents } = Astro.props;
+const fan = agents.slice(0, 3);
+const sample = agents[0];
+const firstLine = (sample?.body ?? '').trim().split('\n')[0] ?? '';
+---
+
+<section id="nasil-calisir" class="section how" aria-labelledby="how-title">
+  <h2 id="how-title" class="section__title how__title">{t.home.howTitle}</h2>
+  <ol class="how__list" role="list">
+    <li class="how__step">
+      <div class="how__art" aria-hidden="true">
+        <div class="fan">
+          {
+            fan.map((agent, i) => (
+              <div class:list={['fan__card', `fan__card--${i}`]}>
+                <span class="fan__face">
+                  <AgentFace face={agent.data.face} uid={`yelpaze-${agent.id}`} simple />
+                </span>
+                <span class="fan__name">{agent.data.name}</span>
+                <span class="fan__line" />
+              </div>
+            ))
+          }
+          <span class="fan__cursor"><Icon name="mouse-pointer" /></span>
+        </div>
+      </div>
+      <h3 class="how__name"><span class="how__num">1</span>{t.home.howSteps[0]}</h3>
+    </li>
+
+    <li class="how__step">
+      <div class="how__art" aria-hidden="true">
+        <div class="copy">
+          <span class="copy__cube"></span>
+          <span class="copy__btn">
+            <Icon name="check" />
+            {t.agent.copied}
+          </span>
+        </div>
+      </div>
+      <h3 class="how__name"><span class="how__num">2</span>{t.home.howSteps[1]}</h3>
+    </li>
+
+    <li class="how__step">
+      <div class="how__art" aria-hidden="true">
+        <div class="chat">
+          <div class="chat__bar">
+            <span></span><span></span><span></span>
+            <p>{t.home.howChatTitle}</p>
+          </div>
+          <p class="chat__msg chat__msg--you">{firstLine.replace(/^#\s*/, '')}</p>
+          <p class="chat__msg chat__msg--ai">{t.home.howChatReply(sample?.data.name ?? '')}</p>
+        </div>
+      </div>
+      <h3 class="how__name"><span class="how__num">3</span>{t.home.howSteps[2]}</h3>
+    </li>
+  </ol>
+</section>
+
+<style>
+  .how__title {
+    margin-bottom: var(--space-6);
+  }
+
+  .how__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: var(--space-5);
+    list-style: none;
+  }
+
+  .how__step {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .how__art {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    background: var(--brand-violet-soft);
+    box-shadow: inset 0 0 0 1px var(--color-art-edge);
+  }
+
+  .how__step:nth-child(2) .how__art {
+    background: var(--brand-ink);
+  }
+
+  .how__step:nth-child(3) .how__art {
+    background: #f1f8c4;
+  }
+
+  .how__name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
+  }
+
+  .how__num {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--brand-violet);
+    color: var(--brand-white);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0;
+  }
+
+  /* 1. Kart yelpazesi */
+  .fan {
+    position: relative;
+    width: 70%;
+    aspect-ratio: 1;
+  }
+
+  .fan__card {
+    position: absolute;
+    inset: 12% 18%;
+    display: grid;
+    align-content: start;
+    gap: 0.5rem;
+    padding: 0.9rem;
+    border-radius: 1rem;
+    background: var(--brand-white);
+    color: var(--brand-ink);
+    box-shadow: 0 16px 30px -18px rgb(56 38 91 / 0.55);
+    transform-origin: 50% 120%;
+  }
+
+  .fan__card--0 {
+    transform: rotate(-14deg) translateX(-12%);
+  }
+
+  .fan__card--1 {
+    z-index: 2;
+    outline: 3px solid var(--brand-violet);
+  }
+
+  .fan__card--2 {
+    transform: rotate(14deg) translateX(12%);
+  }
+
+  .fan__face {
+    width: 3rem;
+  }
+
+  .fan__name {
+    font-family: var(--font-display);
+    font-size: var(--text-md);
+    font-weight: var(--weight-display);
+  }
+
+  .fan__line {
+    height: 0.4rem;
+    width: 80%;
+    border-radius: 1rem;
+    background: var(--brand-violet-soft);
+  }
+
+  .fan__cursor {
+    position: absolute;
+    right: 8%;
+    bottom: 2%;
+    z-index: 3;
+    color: var(--brand-ink);
+  }
+
+  .fan__cursor :global(svg) {
+    width: 2rem;
+    height: 2rem;
+    fill: var(--brand-white);
+  }
+
+  /* 2. Kopyalandı */
+  .copy {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+  }
+
+  .copy__cube {
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: 0.8rem;
+    background: linear-gradient(145deg, #eef87a, var(--brand-lime) 55%, #b9cc22);
+    box-shadow: 0 18px 30px -12px rgb(222 240 62 / 0.45);
+    transform: rotate(18deg);
+  }
+
+  .copy__btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--radius-pill);
+    background: var(--brand-lime);
+    color: var(--brand-ink);
+    font-weight: var(--weight-semibold);
+    white-space: nowrap;
+  }
+
+  .copy__btn :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  /* 3. Sohbet penceresi */
+  .chat {
+    display: grid;
+    gap: var(--space-3);
+    width: 100%;
+    padding: var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--brand-white);
+    box-shadow: 0 18px 32px -20px rgb(56 38 91 / 0.5);
+    font-size: var(--text-xs);
+    line-height: var(--leading-snug);
+  }
+
+  .chat__bar {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--brand-ink-subtle);
+  }
+
+  .chat__bar span {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--brand-violet-soft);
+  }
+
+  .chat__bar p {
+    margin-left: var(--space-2);
+    font-weight: var(--weight-semibold);
+  }
+
+  .chat__msg {
+    max-width: 88%;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+  }
+
+  .chat__msg--you {
+    justify-self: end;
+    background: var(--brand-violet);
+    color: var(--brand-white);
+    font-weight: var(--weight-medium);
+  }
+
+  .chat__msg--ai {
+    background: var(--brand-violet-faint);
+    color: var(--brand-ink);
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+/**
+ * Kurcalab logosu. Kaynak: brand/kurcalab-logo-orijinal.png
+ * - public/brand/kurcalab-logo.png: saydam zeminli, kırpılmış kopya (açık tema)
+ * - public/brand/kurcalab-logo-koyu-tema.png: koyu mor kısımları lavanta beyaza çevrilmiş kopya (koyu tema)
+ * Resmî bir koyu zemin logosu hazırlandığında ikinci dosyayı onunla değiştir.
+ */
+import { site } from '../config/site';
+
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['logo', className]}>
+  <img class="logo__img logo__img--light" src="/brand/kurcalab-logo.png" alt={site.name} width="621" height="162" decoding="async" />
+  <img class="logo__img logo__img--dark" src="/brand/kurcalab-logo-koyu-tema.png" alt={site.name} width="621" height="162" decoding="async" />
+</span>
+
+<style>
+  .logo {
+    display: block;
+    width: auto;
+    height: 2.5rem;
+  }
+
+  .logo__img {
+    display: block;
+    width: auto;
+    height: 100%;
+  }
+
+  .logo__img--dark,
+  :global([data-theme='dark']) .logo__img--light {
+    display: none;
+  }
+
+  :global([data-theme='dark']) .logo__img--dark {
+    display: block;
+  }
+</style>

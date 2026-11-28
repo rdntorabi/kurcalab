@@ -1,0 +1,65 @@
+---
+import Character from '../Character.astro';
+import { t } from '../../i18n';
+---
+
+<section class="section final stage on-dark" aria-labelledby="final-title">
+  <div class="final__copy">
+    <h2 id="final-title" class="final__title">{t.home.finalTitle}</h2>
+    <a class="btn btn--primary btn--lg" href="#kutuphane">{t.home.explore}</a>
+  </div>
+  <div class="final__art" aria-hidden="true">
+    <div class="final__disc"></div>
+    <Character class="final__character" flip sizes="(min-width: 48rem) 260px, 50vw" />
+  </div>
+</section>
+
+<style>
+  .final {
+    display: grid;
+    align-items: center;
+    gap: var(--space-6);
+    padding: clamp(var(--space-6), 5vw, var(--space-12));
+    padding-bottom: 0;
+  }
+
+  .final__copy {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-6);
+    padding-bottom: clamp(var(--space-6), 5vw, var(--space-12));
+  }
+
+  .final__title {
+    max-width: 14ch;
+    font-size: var(--text-2xl);
+  }
+
+  .final__art {
+    position: relative;
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 20rem);
+    aspect-ratio: 1;
+  }
+
+  .final__disc {
+    position: absolute;
+    inset: 12% 0 -30% 0;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 30%, var(--brand-white), #e3dafb 68%, #cdbff5);
+  }
+
+  .final__art :global(.final__character) {
+    position: absolute;
+    left: 18%;
+    bottom: -8%;
+    height: 100%;
+  }
+
+  @media (min-width: 48rem) {
+    .final {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    }
+  }
+</style>

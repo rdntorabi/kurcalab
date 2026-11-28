@@ -1,0 +1,259 @@
+---
+/**
+ * Ajan sahnesi: ajanın yüzü + işini anlatan nesneler.
+ * Zemin rengi, yüzün rengiyle çakışmasın diye yüze göre seçilir.
+ * Sahne, ajan dosyasındaki `icon` alanına göre seçilir:
+ *   clapperboard → Reels telefonu, üç kanca, klaket (Senarist)
+ *   scissors     → kurgu zaman çizelgesi (Kurgucu)
+ *   pen          → düzeltilmiş belge (Editör)
+ *   calendar     → içerik takvimi (Takvimci)
+ *   diğerleri    → ajanın simgesi ve sohbet balonu
+ */
+import AgentFace from './AgentFace.astro';
+import Icon from './Icon.astro';
+import type { Agent } from '../lib/agents';
+
+interface Props {
+  icon: string;
+  face: Agent['data']['face'];
+  /** Aynı sayfada birden fazla sahne olduğunda SVG kimlikleri çakışmasın diye. */
+  uid: string;
+  class?: string;
+}
+
+const { icon, face, uid, class: className } = Astro.props;
+const id = (name: string) => `${uid}-${name}`;
+const url = (name: string) => `url(#${id(name)})`;
+
+const INK = '#38265b';
+const INK_DEEP = '#22173a';
+const VIOLET = '#7349d3';
+const LIME = '#def03e';
+const LAVENDER = '#faf8ff';
+const SOFT = '#ece6fb';
+
+type Scene = 'script' | 'edit' | 'editor' | 'calendar' | 'generic';
+const scene: Scene =
+  ({ clapperboard: 'script', scissors: 'edit', pen: 'editor', calendar: 'calendar' } as Record<string, Scene>)[icon] ??
+  'generic';
+
+// Yüzün rengine göre karşıt zemin
+const backdrops: Record<Agent['data']['face']['color'], { from: string; to: string; dark: boolean }> = {
+  violet: { from: '#f6f2fe', to: '#ddd2f8', dark: false },
+  ink: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+  lime: { from: '#8460dc', to: '#5e36be', dark: true },
+  lilac: { from: '#45306f', to: '#22173a', dark: true },
+  lavender: { from: '#8460dc', to: '#5e36be', dark: true },
+};
+const bd = backdrops[face.color];
+const dotColor = bd.dark ? LAVENDER : INK;
+
+/** Dört köşeli pırıltı. */
+const star = (cx: number, cy: number, r: number) => {
+  const k = r * 0.16;
+  return `M${cx} ${cy - r}C${cx + k} ${cy - k} ${cx + k} ${cy - k} ${cx + r} ${cy}C${cx + k} ${cy + k} ${cx + k} ${cy + k} ${cx} ${cy + r}C${cx - k} ${cy + k} ${cx - k} ${cy + k} ${cx - r} ${cy}C${cx - k} ${cy - k} ${cx - k} ${cy - k} ${cx} ${cy - r}Z`;
+};
+
+// Kurgucu: zaman çizelgesindeki klipler (x, genişlik, renk); 3. klip seçili.
+const clips = [
+  { x: 30, w: 34, fill: VIOLET },
+  { x: 66, w: 30, fill: '#9b7be6' },
+  { x: 98, w: 46, fill: LIME },
+  { x: 146, w: 46, fill: VIOLET },
+  { x: 194, w: 42, fill: '#9b7be6' },
+];
+const wave = Array.from({ length: 26 }, (_, i) => ({ x: 32 + i * 8, h: 3 + ((i * 7) % 9) }));
+
+// Takvimci: 4 hafta × 7 gün; salı Reels (mor), perşembe kaydırmalı (limon), cumartesi Reels.
+const plan: Record<number, string> = { 1: VIOLET, 3: LIME, 5: VIOLET };
+---
+
+<div class:list={['scene', `scene--${scene}`, className]}>
+  <svg class="scene__props" viewBox="0 0 400 300" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id={id('bg')} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color={bd.from}></stop>
+        <stop offset="1" stop-color={bd.to}></stop>
+      </linearGradient>
+      <pattern id={id('dots')} width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="2" cy="2" r="1.1" fill={dotColor} fill-opacity={bd.dark ? 0.16 : 0.08}></circle>
+      </pattern>
+      <clipPath id={id('arm')}>
+        <rect width="104" height="16" rx="4"></rect>
+      </clipPath>
+    </defs>
+
+    <rect width="400" height="300" fill={url('bg')}></rect>
+    <rect width="400" height="300" fill={url('dots')}></rect>
+    <!-- Yüzün arkasındaki ışık -->
+    <circle cx="300" cy="160" r="104" fill={bd.dark ? LAVENDER : '#ffffff'} fill-opacity={bd.dark ? 0.12 : 0.55}></circle>
+    <g transform="translate(0 26) scale(0.82)">
+
+    {
+      scene === 'script' && (
+        <g>
+          <rect x="18" y="60" width="98" height="76" rx="14" fill="#ffffff" />
+          <path d="M114 94 L127 102 L114 110 Z" fill="#ffffff" />
+          {[0, 1, 2].map((i) => (
+            <g>
+              <circle cx="33" cy={82 + i * 18} r="6" fill={i === 1 ? LIME : SOFT} />
+              <rect x="45" y={78 + i * 18} width={[58, 44, 52][i]} height="7" rx="3.5" fill={i === 1 ? INK : '#cdc3ea'} />
+            </g>
+          ))}
+          <path d="M30 100 l2.2 2.2 l4.4 -4.4" fill="none" stroke={INK} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+          <rect x="128" y="44" width="104" height="210" rx="20" fill={LAVENDER} />
+          <rect x="136" y="54" width="88" height="190" rx="13" fill={INK} />
+          <rect x="144" y="66" width="26" height="8" rx="4" fill={LIME} />
+          <circle cx="180" cy="134" r="22" fill={LIME} />
+          <path d="M174 124 L174 144 L191 134 Z" fill={INK} stroke={INK} stroke-width="3" stroke-linejoin="round" />
+          <rect x="150" y="184" width="60" height="6" rx="3" fill={LAVENDER} />
+          <rect x="158" y="195" width="44" height="6" rx="3" fill={LAVENDER} fill-opacity="0.55" />
+          <rect x="146" y="226" width="68" height="4" rx="2" fill={LAVENDER} fill-opacity="0.22" />
+          <rect x="146" y="226" width="28" height="4" rx="2" fill={LIME} />
+
+          <g transform="translate(20 192) rotate(-8) scale(0.9)">
+            <rect y="22" width="104" height="58" rx="8" fill={INK_DEEP} />
+            <rect x="12" y="38" width="46" height="6" rx="3" fill={LAVENDER} fill-opacity="0.75" />
+            <rect x="12" y="52" width="70" height="6" rx="3" fill={LAVENDER} fill-opacity="0.45" />
+            <rect x="12" y="66" width="32" height="6" rx="3" fill={LIME} />
+            <g transform="translate(0 22) rotate(-16) translate(0 -16)">
+              <g clip-path={url('arm')}>
+                <rect width="104" height="16" fill={LAVENDER} />
+                {[0, 1, 2, 3, 4, 5].map((k) => (
+                  <path d={`M${k * 22 - 4} 16 L${k * 22 + 8} 0 L${k * 22 + 18} 0 L${k * 22 + 6} 16 Z`} fill={INK} />
+                ))}
+              </g>
+            </g>
+          </g>
+        </g>
+      )
+    }
+
+    {
+      scene === 'edit' && (
+        <g>
+          <rect x="18" y="58" width="232" height="190" rx="16" fill="#ffffff" stroke={INK} stroke-opacity="0.08" />
+          <rect x="30" y="70" width="56" height="84" rx="8" fill={INK} />
+          <path d="M53 104 L53 120 L66 112 Z" fill={LAVENDER} />
+          <rect x="96" y="72" width="64" height="38" rx="6" fill={SOFT} />
+          <rect x="166" y="72" width="64" height="38" rx="6" fill={SOFT} />
+          <rect x="96" y="116" width="64" height="38" rx="6" fill={SOFT} />
+          <rect x="166" y="116" width="64" height="38" rx="6" fill="#f5fac9" stroke={LIME} stroke-width="2" />
+          {Array.from({ length: 11 }, (_, i) => (
+            <rect x={30 + i * 20} y="168" width="1.5" height={i % 2 ? 4 : 7} fill={INK} fill-opacity="0.3" />
+          ))}
+          {clips.map((clip) => (
+            <rect x={clip.x} y="182" width={clip.w} height="20" rx="4" fill={clip.fill} />
+          ))}
+          <rect x="98" y="182" width="46" height="20" rx="4" fill="none" stroke={INK} stroke-width="2" />
+          {wave.map((bar) => (
+            <rect x={bar.x} y={220 - bar.h / 2} width="4" height={bar.h} rx="2" fill={INK} fill-opacity="0.3" />
+          ))}
+          <line x1="120" y1="164" x2="120" y2="234" stroke={INK} stroke-width="2" />
+          <path d="M113 160 L127 160 L120 169 Z" fill={INK} />
+          <g style={`color:${INK}`}>
+            <Icon name="scissors" x={108} y={132} size={24} strokeWidth={2.2} />
+          </g>
+        </g>
+      )
+    }
+
+    {
+      scene === 'editor' && (
+        <g>
+          <rect x="34" y="50" width="196" height="214" rx="14" fill={INK} fill-opacity="0.08" />
+          <rect x="28" y="44" width="196" height="214" rx="14" fill="#ffffff" />
+          <rect x="48" y="66" width="104" height="10" rx="5" fill={INK} />
+          <rect x="48" y="92" width="150" height="7" rx="3.5" fill={INK} fill-opacity="0.22" />
+          <rect x="48" y="110" width="138" height="7" rx="3.5" fill={INK} fill-opacity="0.22" />
+          <line x1="44" y1="113.5" x2="190" y2="113.5" stroke={VIOLET} stroke-width="2.5" stroke-linecap="round" />
+          <rect x="42" y="124" width="150" height="17" rx="5" fill={LIME} />
+          <rect x="48" y="129" width="132" height="7" rx="3.5" fill={INK} fill-opacity="0.7" />
+          <rect x="48" y="152" width="156" height="7" rx="3.5" fill={INK} fill-opacity="0.22" />
+          <rect x="48" y="170" width="118" height="7" rx="3.5" fill={INK} fill-opacity="0.22" />
+          <rect x="48" y="196" width="144" height="7" rx="3.5" fill={INK} fill-opacity="0.22" />
+          <rect x="48" y="214" width="96" height="7" rx="3.5" fill={INK} fill-opacity="0.22" />
+          <circle cx="206" cy="236" r="14" fill={VIOLET} />
+          <path d="M199.5 236 l4.5 4.5 l8 -8" fill="none" stroke={LAVENDER} stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <g style={`color:${INK}`}>
+            <Icon name="pen" x={196} y={96} size={40} strokeWidth={1.8} />
+          </g>
+        </g>
+      )
+    }
+
+    {
+      scene === 'calendar' && (
+        <g>
+          <rect x="22" y="52" width="224" height="204" rx="16" fill="#ffffff" />
+          <path d="M22 68 a16 16 0 0 1 16 -16 h192 a16 16 0 0 1 16 16 v26 h-224 Z" fill={VIOLET} />
+          <rect x="70" y="42" width="8" height="20" rx="4" fill={INK} />
+          <rect x="190" y="42" width="8" height="20" rx="4" fill={INK} />
+          <rect x="38" y="70" width="74" height="8" rx="4" fill={LAVENDER} />
+          {Array.from({ length: 28 }, (_, i) => {
+            const col = i % 7;
+            const row = Math.floor(i / 7);
+            const x = 34 + col * 29.5;
+            const y = 104 + row * 37;
+            const fill = plan[col] ?? SOFT;
+            const launch = row === 1 && col === 1;
+            return (
+              <g>
+                <rect x={x} y={y} width="25" height="31" rx="6" fill={launch ? INK : fill} />
+                {launch && <path d={star(x + 12.5, y + 15.5, 8)} fill={LIME} />}
+              </g>
+            );
+          })}
+        </g>
+      )
+    }
+
+    {
+      scene === 'generic' && (
+        <g>
+          <rect x="30" y="62" width="120" height="120" rx="28" fill={INK} />
+          <g style={`color:${LAVENDER}`}>
+            <Icon name={icon} x={60} y={92} size={60} strokeWidth={1.6} />
+          </g>
+          <rect x="60" y="196" width="150" height="46" rx="16" fill="#ffffff" />
+          <rect x="76" y="210" width="96" height="7" rx="3.5" fill={INK} fill-opacity="0.6" />
+          <rect x="76" y="224" width="64" height="7" rx="3.5" fill={INK} fill-opacity="0.25" />
+        </g>
+      )
+    }
+
+    </g>
+    <path d={star(256, 50, 9)} fill={bd.dark ? LIME : VIOLET}></path>
+    <path d={star(372, 40, 6)} fill={bd.dark ? LAVENDER : INK} fill-opacity="0.6"></path>
+  </svg>
+
+  <div class="scene__face">
+    <AgentFace face={face} uid={`${uid}-yuz`} />
+  </div>
+</div>
+
+<style>
+  .scene {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .scene__props {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene__face {
+    position: absolute;
+    right: 1%;
+    bottom: 3%;
+    width: 52%;
+    max-height: 92%;
+    aspect-ratio: 1;
+    filter: drop-shadow(0 14px 14px rgb(34 23 58 / 0.25));
+  }
+</style>

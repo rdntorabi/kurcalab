@@ -1,0 +1,112 @@
+---
+import AgentScene from './AgentScene.astro';
+import { t } from '../i18n';
+import { agentHref, type Agent } from '../lib/agents';
+
+interface Props {
+  agent: Agent;
+  categoryName: string;
+  /** Arama betiğinin kullandığı sadeleştirilmiş metin. */
+  searchText: string;
+  headingLevel?: 2 | 3 | 4;
+}
+
+const { agent, categoryName, searchText, headingLevel = 3 } = Astro.props;
+const { name, outcome, icon, face, draft } = agent.data;
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+---
+
+<article class="agent-card" data-agent-card data-search={searchText} data-category={agent.data.category.id}>
+  <div class="agent-card__cover">
+    <AgentScene icon={icon} face={face} uid={`kart-${agent.id}`} />
+  </div>
+
+  <div class="agent-card__body">
+    <p class="agent-card__meta">
+      <span class="chip">{categoryName}</span>
+      {draft && <span class="chip chip--outline">{t.agent.draft}</span>}
+    </p>
+    <Heading class="agent-card__name">{name}</Heading>
+    <p class="agent-card__outcome">{outcome}</p>
+    <a class="btn btn--primary agent-card__cta" href={agentHref(agent)}>
+      {t.card.inspect}
+      <span class="sr-only">: {name}</span>
+    </a>
+  </div>
+</article>
+
+<style>
+  .agent-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      box-shadow var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .agent-card:hover,
+  .agent-card:focus-within {
+    border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .agent-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .agent-card__cover {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--brand-violet-soft);
+  }
+
+  .agent-card__cover :global(.scene) {
+    height: 100%;
+  }
+
+  .agent-card__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+  }
+
+  .agent-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .agent-card__name {
+    font-size: var(--text-xl);
+  }
+
+  .agent-card__outcome {
+    color: var(--color-text);
+    font-size: var(--text-base);
+    line-height: var(--leading-snug);
+  }
+
+  .agent-card__cta {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* Tüm kart tıklanabilir; ekran okuyucular için tek bağlantı kalır. */
+  .agent-card__cta::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+</style>

@@ -1,0 +1,137 @@
+---
+/** "Fikirden yayına" akışı: src/config/site.ts → workflow listesindeki sıra. */
+import AgentFace from '../AgentFace.astro';
+import { t } from '../../i18n';
+import { agentHref, type Agent } from '../../lib/agents';
+
+interface Props {
+  steps: { agent: Agent; verb: string }[];
+}
+
+const { steps } = Astro.props;
+---
+
+<section class="section workflow stage on-dark" aria-labelledby="workflow-title">
+  <h2 id="workflow-title" class="workflow__title">{t.home.workflowTitle}</h2>
+  <ol class="workflow__list" role="list">
+    {
+      steps.map(({ agent, verb }, i) => (
+        <li class="workflow__step">
+          <a class="workflow__link" href={agentHref(agent)}>
+            <span class="workflow__node">
+              <AgentFace face={agent.data.face} uid={`akis-${agent.id}`} />
+              <span class="workflow__num" aria-hidden="true">
+                {i + 1}
+              </span>
+            </span>
+            <span class="workflow__verb">{verb}</span>
+            <span class="workflow__agent">{agent.data.name}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .workflow {
+    display: grid;
+    gap: var(--space-8);
+    padding: clamp(var(--space-6), 5vw, var(--space-12));
+  }
+
+  .workflow__title {
+    max-width: 16ch;
+    font-size: var(--text-2xl);
+  }
+
+  .workflow__list {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--space-4);
+    list-style: none;
+  }
+
+  .workflow__link {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-1);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .workflow__node {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 6rem;
+    height: 6rem;
+    padding: 0.6rem;
+    margin-bottom: var(--space-3);
+    border-radius: 1.5rem;
+    background: var(--brand-lavender);
+    color: var(--brand-violet);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+
+  .workflow__node :global(svg) {
+    width: 100%;
+  }
+
+  .workflow__link:hover .workflow__node {
+    transform: rotate(-6deg) scale(1.04);
+  }
+
+  .workflow__num {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--brand-lime);
+    color: var(--brand-ink);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
+  }
+
+  .workflow__verb {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--weight-display);
+    line-height: 1.1;
+  }
+
+  .workflow__agent {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+
+  @media (min-width: 48rem) {
+    .workflow__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    /* Adımları birleştiren kesikli çizgi */
+    .workflow__list::before {
+      content: '';
+      position: absolute;
+      top: 3rem;
+      left: 3rem;
+      right: 12%;
+      border-top: 2px dashed rgb(250 248 255 / 0.3);
+      z-index: -1;
+    }
+
+    .workflow__list {
+      isolation: isolate;
+    }
+  }
+
+</style>

@@ -1,0 +1,162 @@
+---
+/**
+ * Şablonu panoya kopyalayan düğme.
+ * `target`, kopyalanacak metni içeren öğenin id'sidir; metin olduğu gibi (textContent) kopyalanır.
+ * Aynı hedefe bağlı tüm düğmeler aynı durum mesajını paylaşır (`status` id'si).
+ */
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+
+interface Props {
+  target: string;
+  /** Başarı/hata mesajının yazılacağı öğenin id'si. */
+  status: string;
+  label?: string;
+  /** Başarılı kopyalamadan sonra gösterilecek mesaj. */
+  message?: string;
+  variant?: 'primary' | 'secondary';
+  size?: 'md' | 'lg';
+}
+
+const {
+  target,
+  status,
+  label = t.agent.copy,
+  message = `${t.agent.copySuccess} ${t.agent.nextStepLabel}: ${t.agent.nextStep}`,
+  variant = 'primary',
+  size = 'md',
+} = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['btn', 'copy-btn', { 'btn--primary': variant === 'primary', 'btn--lg': size === 'lg' }]}
+  aria-label={label}
+  data-copy-target={target}
+  data-copy-status={status}
+  data-label-copied={t.agent.copied}
+  data-msg-success={message}
+  data-msg-fallback={t.agent.copyFallback}>
+  <span class="copy-btn__state copy-btn__state--idle">
+    <Icon name="copy" />
+    <span>{label}</span>
+  </span>
+  <span class="copy-btn__state copy-btn__state--done" aria-hidden="true">
+    <Icon name="check" />
+    <span>{t.agent.copied}</span>
+  </span>
+</button>
+
+<script>
+  const RESET_AFTER_MS = 3000;
+
+  /** Eski tarayıcılar ve güvenli olmayan bağlantılar (http) için yedek yöntem. */
+  function legacyCopy(text: string): boolean {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    area.style.pointerEvents = 'none';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    area.remove();
+    return ok;
+  }
+
+  async function copyText(text: string): Promise<boolean> {
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        // Yedek yönteme düş.
+      }
+    }
+    return legacyCopy(text);
+  }
+
+  function selectContents(el: HTMLElement) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    const selection = window.getSelection();
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+  }
+
+  const timers = new WeakMap<HTMLButtonElement, number>();
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-target]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const source = document.getElementById(button.dataset.copyTarget ?? '');
+      const status = document.getElementById(button.dataset.copyStatus ?? '');
+      if (!source) return;
+
+      const text = source.textContent ?? '';
+      const ok = await copyText(text);
+
+      if (status) {
+        status.dataset.state = ok ? 'success' : 'error';
+        // Mesajı yeniden yaz: aynı metin tekrar kopyalandığında da duyurulsun.
+        status.textContent = '';
+        window.setTimeout(() => {
+          status.textContent = ok ? button.dataset.msgSuccess ?? '' : button.dataset.msgFallback ?? '';
+        }, 50);
+      }
+
+      if (!ok) {
+        selectContents(source);
+        return;
+      }
+
+      button.dataset.state = 'copied';
+      window.clearTimeout(timers.get(button));
+      timers.set(
+        button,
+        window.setTimeout(() => {
+          delete button.dataset.state;
+        }, RESET_AFTER_MS),
+      );
+    });
+  });
+</script>
+
+<style>
+  .copy-btn {
+    display: inline-grid;
+  }
+
+  /* İki durum üst üste durur; genişlik değişmez, yerleşim kaymaz. */
+  .copy-btn__state {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    transition: opacity var(--duration-base) var(--ease-out);
+  }
+
+  .copy-btn__state--done {
+    opacity: 0;
+  }
+
+  .copy-btn[data-state='copied'] .copy-btn__state--idle {
+    opacity: 0;
+  }
+
+  .copy-btn[data-state='copied'] .copy-btn__state--done {
+    opacity: 1;
+  }
+
+  .copy-btn[data-state='copied']:not(.btn--primary) {
+    --btn-border: var(--color-success);
+    --btn-fg: var(--color-success);
+  }
+</style>

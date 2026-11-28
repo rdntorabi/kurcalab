@@ -1,0 +1,34 @@
+---
+import Faq from '../components/home/Faq.astro';
+import FinalCta from '../components/home/FinalCta.astro';
+import Hero from '../components/home/Hero.astro';
+import HowItWorks from '../components/home/HowItWorks.astro';
+import Library from '../components/home/Library.astro';
+import Showcase from '../components/home/Showcase.astro';
+import Spotlight from '../components/home/Spotlight.astro';
+import Workflow from '../components/home/Workflow.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { t } from '../i18n';
+import { getCategories, getLibrary } from '../lib/agents';
+
+const { agents } = await getLibrary();
+const categories = await getCategories();
+const bySlug = (slug: string) => agents.find((agent) => agent.id === slug);
+const spotlight = bySlug(site.spotlightAgent);
+const workflow = site.workflow.flatMap(({ slug, verb }) => {
+  const agent = bySlug(slug);
+  return agent ? [{ agent, verb }] : [];
+});
+---
+
+<BaseLayout title={t.meta.homeTitle} description={t.meta.homeDescription} current="library">
+  <Hero agents={agents} />
+  <Library agents={agents} categories={categories} />
+  {spotlight && <Spotlight agent={spotlight} />}
+  {workflow.length > 1 && <Workflow steps={workflow} />}
+  <Showcase agents={agents} />
+  <HowItWorks agents={agents} />
+  <Faq />
+  <FinalCta />
+</BaseLayout>

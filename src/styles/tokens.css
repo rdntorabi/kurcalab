@@ -1,0 +1,243 @@
+/* ==========================================================================
+   Kurcalab tasarım değişkenleri (design tokens)
+   --------------------------------------------------------------------------
+   Renk, yazı tipi, boşluk, köşe ve hareket ayarlarının TAMAMI burada.
+   Bileşenler yalnızca anlamsal değişkenleri (--color-*, --space-* …) kullanır;
+   ham renkler yalnızca "Marka paleti" bölümünde yer alır.
+
+   Marka paleti: https://coolors.co/38265b-7349d3-def03e-faf8ff
+   Yazı tipleri: Figtree (başlıklar) · Poppins (gövde); ikisi de siteyle birlikte sunulur.
+
+   Sayfa açık zemin üzerine kuruludur. Koyu mor alanlar (kahraman bölümleri)
+   ".on-dark" sınıfını kullanır; o sınıfın içinde anlamsal renkler kendiliğinden
+   koyu zemin değerlerine döner.
+   ========================================================================== */
+
+:root {
+  /* ---- Marka paleti -------------------------------------------------------- */
+  --brand-ink: #38265b; /* koyu mor: metin, koyu yüzeyler */
+  --brand-violet: #7349d3; /* mor: ana renk */
+  --brand-lime: #def03e; /* limon: vurgu, koyu zeminde eylem */
+  --brand-lavender: #faf8ff; /* lavanta beyaz: sayfa zemini */
+
+  /* Paletten türetilen tonlar */
+  --brand-ink-deep: #22173a;
+  --brand-ink-muted: #5b4d78;
+  --brand-ink-subtle: #6f6292;
+  --brand-violet-strong: #5e36be;
+  --brand-violet-light: #9b7be6;
+  --brand-violet-soft: #ece6fb;
+  --brand-violet-faint: #f4f0fd;
+  --brand-lime-light: #e9f77a;
+  --brand-white: #ffffff;
+  --brand-lavender-muted: #cdc3ea;
+  --brand-lavender-subtle: #a99cd0;
+
+  /* ---- Anlamsal renkler (açık zemin) ---------------------------------------- */
+  --color-bg: var(--brand-lavender);
+  --color-bg-glow: rgb(115 73 211 / 0.09);
+
+  --color-surface: var(--brand-white);
+  --color-surface-raised: var(--brand-violet-faint);
+  --color-surface-sunken: var(--brand-violet-faint);
+  --color-surface-hover: var(--brand-violet-soft);
+  --color-surface-header: rgb(255 255 255 / 0.9);
+
+  --color-border: rgb(56 38 91 / 0.12);
+  --color-border-strong: rgb(56 38 91 / 0.24);
+
+  --color-text: var(--brand-ink);
+  --color-text-muted: var(--brand-ink-muted);
+  --color-text-subtle: var(--brand-ink-subtle);
+
+  --color-accent: var(--brand-violet);
+  --color-accent-strong: var(--brand-violet-strong);
+  --color-accent-soft: rgb(115 73 211 / 0.1);
+  --color-highlight: var(--brand-lime);
+
+  --color-cta-bg: var(--brand-violet);
+  --color-cta-bg-hover: var(--brand-violet-strong);
+  --color-on-cta: var(--brand-white);
+
+  --color-bubble-you: var(--brand-violet);
+  --color-on-bubble-you: var(--brand-white);
+  --color-bubble-agent-tint: var(--brand-violet-faint);
+  --color-art-edge: transparent; /* illüstrasyon kutularının kenarı (koyu temada görünür) */
+
+  --color-success: #1f7a4d;
+  --color-success-soft: rgb(31 122 77 / 0.08);
+  --color-warning: #8a5a00;
+  --color-warning-soft: rgb(138 90 0 / 0.08);
+
+  --color-focus: var(--brand-violet);
+  --color-focus-offset: var(--brand-lavender);
+  --color-selection: rgb(222 240 62 / 0.6);
+
+  --gradient-hero:
+    radial-gradient(90% 120% at 100% 0%, rgb(115 73 211 / 0.7) 0%, transparent 60%),
+    radial-gradient(70% 90% at 0% 100%, rgb(115 73 211 / 0.35) 0%, transparent 60%),
+    linear-gradient(160deg, var(--brand-ink), var(--brand-ink-deep));
+
+  /* ---- Yazı tipleri -------------------------------------------------------- */
+  /* Başlıklar: Figtree (değişken, 300–900). Adelphi PE Variable'a en yakın açık kaynaklı seçenek;
+     ğ, ı, İ, ş gibi Türkçe harflerin tamamını aynı biçimde çizer. Dosyalar @fontsource-variable/figtree
+     paketinden gelir, harici bir sunucuya istek gitmez. */
+  --font-display: 'Figtree Variable', 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem; /* 13px · yalnızca etiketler */
+  --text-sm: 0.9375rem; /* 15px */
+  --text-base: 1rem; /* 16px · gövde */
+  --text-md: 1.125rem; /* 18px */
+  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-2xl: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);
+  --text-3xl: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+
+  --leading-tight: 1.12;
+  --leading-snug: 1.4;
+  --leading-normal: 1.65;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-display: 700; /* başlıklar (değişken yazı tipinde ince ayar yapılabilir) */
+
+  --tracking-tight: -0.015em;
+  --tracking-wide: 0.06em;
+
+  /* ---- Boşluklar (4px tabanlı) ------------------------------------------ */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --section-gap: clamp(var(--space-12), 6vw, var(--space-20));
+  --page-gutter: clamp(var(--space-4), 4vw, var(--space-10));
+
+  /* ---- Köşeler, çizgiler, gölgeler -------------------------------------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 999px;
+
+  --border-width: 1px;
+  --focus-ring: 0 0 0 2px var(--color-focus-offset), 0 0 0 4px var(--color-focus);
+
+  --shadow-card: 0 1px 2px rgb(56 38 91 / 0.06), 0 12px 32px -18px rgb(56 38 91 / 0.28);
+  --shadow-raised: 0 2px 4px rgb(56 38 91 / 0.06), 0 24px 48px -24px rgb(56 38 91 / 0.45);
+  --shadow-cta: 0 8px 20px -8px rgb(115 73 211 / 0.6);
+
+  /* ---- Hareket ----------------------------------------------------------- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* ---- Yerleşim ---------------------------------------------------------- */
+  --sidebar-width: 16.5rem;
+  --content-max: 120rem; /* yalnızca çok geniş ekranlarda devreye girer */
+  --prose-max: 42rem;
+  --tap-target: 2.75rem; /* 44px */
+
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 20;
+  --z-header: 40;
+  --z-skip: 100;
+
+  color-scheme: light;
+}
+
+/* ---- Koyu tema ---------------------------------------------------------------
+   <html data-theme="dark"> olduğunda geçerli. Tema, sayfa çizilmeden önce
+   BaseLayout'taki küçük betikle seçilir: kayıtlı tercih, yoksa sistem ayarı. */
+:root[data-theme='dark'] {
+  --color-bg: #130d22;
+  --color-bg-glow: rgb(115 73 211 / 0.2);
+
+  --color-surface: #1d1533;
+  --color-surface-raised: #271d44;
+  --color-surface-sunken: #0f0a1c;
+  --color-surface-hover: #30245a;
+  --color-surface-header: rgb(19 13 34 / 0.88);
+
+  --color-border: rgb(250 248 255 / 0.1);
+  --color-border-strong: rgb(250 248 255 / 0.22);
+
+  --color-text: var(--brand-lavender);
+  --color-text-muted: var(--brand-lavender-muted);
+  --color-text-subtle: var(--brand-lavender-subtle);
+
+  --color-accent: #b9a3f0;
+  --color-accent-strong: #cbbaf8;
+  --color-accent-soft: rgb(185 163 240 / 0.14);
+
+  --color-cta-bg: var(--brand-lime);
+  --color-cta-bg-hover: var(--brand-lime-light);
+  --color-on-cta: var(--brand-ink);
+
+  --color-bubble-agent-tint: rgb(185 163 240 / 0.08);
+  --color-art-edge: rgb(250 248 255 / 0.1);
+
+  --color-success: #9be7b4;
+  --color-success-soft: rgb(155 231 180 / 0.1);
+  --color-warning: var(--brand-lime);
+  --color-warning-soft: rgb(222 240 62 / 0.1);
+
+  --color-focus: var(--brand-lime);
+  --color-focus-offset: #130d22;
+  --focus-ring: 0 0 0 2px var(--color-focus-offset), 0 0 0 4px var(--color-focus);
+
+  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 16px 36px -20px rgb(0 0 0 / 0.75);
+  --shadow-raised: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 56px -28px rgb(0 0 0 / 0.85);
+  --shadow-cta: 0 10px 26px -10px rgb(222 240 62 / 0.45);
+
+  color-scheme: dark;
+}
+
+/* ---- Koyu mor yüzeyler (kahraman alanları) ---------------------------------- */
+.on-dark {
+  --color-surface: rgb(250 248 255 / 0.06);
+  --color-surface-raised: rgb(250 248 255 / 0.1);
+  --color-surface-hover: rgb(250 248 255 / 0.14);
+
+  --color-border: rgb(250 248 255 / 0.14);
+  --color-border-strong: rgb(250 248 255 / 0.3);
+
+  --color-text: var(--brand-lavender);
+  --color-text-muted: var(--brand-lavender-muted);
+  --color-text-subtle: var(--brand-lavender-subtle);
+
+  --color-accent: var(--brand-lime);
+  --color-accent-strong: var(--brand-lime);
+  --color-accent-soft: rgb(250 248 255 / 0.1);
+
+  --color-cta-bg: var(--brand-lime);
+  --color-cta-bg-hover: var(--brand-lime-light);
+  --color-on-cta: var(--brand-ink);
+
+  --color-success: #9be7b4;
+  --color-success-soft: rgb(155 231 180 / 0.1);
+  --color-warning: var(--brand-lime);
+  --color-warning-soft: rgb(222 240 62 / 0.1);
+
+  --color-focus: var(--brand-lime);
+  --color-focus-offset: var(--brand-ink);
+  --focus-ring: 0 0 0 2px var(--color-focus-offset), 0 0 0 4px var(--color-focus);
+  --shadow-cta: 0 10px 26px -10px rgb(222 240 62 / 0.55);
+
+  color: var(--color-text);
+  color-scheme: dark;
+}
