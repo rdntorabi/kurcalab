@@ -9,12 +9,12 @@ interface Props {
 }
 
 const { agent } = Astro.props;
-const { name, outcome, icon, face } = agent.data;
+const { name, outcome } = agent.data;
 ---
 
 <aside class="spotlight" aria-labelledby="spotlight-name">
   <div class="spotlight__art">
-    <AgentScene icon={icon} face={face} uid="spot" />
+    <AgentScene agent={agent} uid="spot" sizes="120px" />
   </div>
   <div class="spotlight__text">
     <span class="spotlight__badge">{t.home.spotlightBadge}</span>

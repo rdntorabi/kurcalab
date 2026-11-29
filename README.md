@@ -44,9 +44,10 @@ Yeni kategori gerekiyorsa `src/content/categories.yaml` dosyasına bir öğe ekl
 | `src/content.config.ts` | Ajan alanlarının şeması |
 | `src/styles/tokens.css` | Renk, yazı tipi, boşluk ve hareket ayarlarının tamamı |
 | `src/components/Logo.astro` | Logo |
-| `src/components/AgentFace.astro` | Ajan yüzleri (her ajana ayrı karakter) |
-| `src/components/AgentScene.astro` | Ajan sahneleri (ajanın yüzü + işinin nesneleri) |
-| `src/components/Character.astro` | Ağaçkakan: markanın yüzü (ajanlarda kullanılmaz) |
+| `src/lib/characters.ts` | Kategori karakterleri ve küçük resim zemin renkleri |
+| `src/components/AgentFace.astro` | Yedek çizilmiş yüz (karakteri olmayan kategoriler için) |
+| `src/components/AgentScene.astro` | Ajan küçük resmi (kategori karakteri + işinin nesneleri) |
+| `src/components/Character.astro` | Ağaçkakan: markanın yüzü, dört poz (ajanlarda kullanılmaz) |
 | `src/components/home/` | Ana sayfa bölümleri (kahraman, ajanlar, şerit, akış, örnekler, adımlar, SSS) |
 | `src/config/site.ts` | Limon şeritte tanıtılan ajan (`spotlightAgent`) ve "Fikirden yayına" sırası (`workflow`) |
 | `src/i18n/tr.ts` | Arayüz metinleri |
@@ -60,7 +61,7 @@ Yeni kategori gerekiyorsa `src/content/categories.yaml` dosyasına bir öğe ekl
 - **Koyu tema:** Ziyaretçinin sistem ayarını izler; kenar çubuğundaki "Koyu tema" anahtarı (mobilde üst çubuktaki güneş/ay simgesi) bunu geçersiz kılar ve seçim tarayıcıda saklanır. Koyu renkler `src/styles/tokens.css` içindeki `:root[data-theme='dark']` bölümünde.
 - **Logo:** `public/brand/kurcalab-logo.png` (saydam, kırpılmış). Asıl dosya `brand/kurcalab-logo-orijinal.png`. Koyu tema için koyu mor kısımları lavanta beyaza çevrilmiş kopya: `public/brand/kurcalab-logo-koyu-tema.png` (resmî bir koyu zemin logosu gelirse onunla değiştir).
 - **Yazı tipleri:** Başlıklar Figtree (`@fontsource-variable/figtree`), gövde Poppins (`@fontsource/poppins`); ikisi de siteyle birlikte sunulur ve Türkçe harflerin tamamını içerir. Figtree, Adelphi PE Variable'ın yerine seçildi: Adobe web projesinin varsayılan karakter seti ğ, ı, İ, ş harflerini içermediği için bu harfler başka yazı tipiyle görünüyordu. Adelphi'ye dönme adımları `src/config/site.ts` içinde.
-- **Marka karakteri:** Ağaçkakan markanın yüzüdür; kahraman alanında, kenar çubuğunda ve kapanış bölümünde görünür. Asıl görsel `brand/kurcalab-karakter-orijinal.webp`, zemini temizlenmiş kopyası `src/assets/character/kurcalab-karakter.png`.
-- **Ajan yüzleri:** Her ajanın kendi yüzü vardır ve ajan dosyasındaki `face` alanından kurulur: biçim (`cloud`, `square`, `triangle`, `flower`, `heart`), renk (`violet`, `ink`, `lime`, `lilac`, `lavender`), gözler (`dots`, `pause`, `sleepy`) ve aksesuarlar (`beret`, `glasses`, `bowtie`). İki ajan aynı yüzü kullanırsa testler uyarır.
+- **Marka karakteri:** Ağaçkakan markanın yüzüdür; ajanlarda kullanılmaz. Asıl çizim `brand/kurcalab-karakter-pozlar.webp` (dört poz, saydam zemin). Pozlar `src/assets/character/` altında ayrı PNG'ler: önden (`karakter-on.png`, şimdilik kullanılmıyor), yandan (`karakter-yan.png`, kahraman alanı ve kenar çubuğu), çapraz (`karakter-capraz.png`, kapanış bölümü) ve arkadan (`karakter-arka.png`, 404 sayfası). `src/components/Character.astro` içinde `pose` ile seçilir.
+- **Kategori karakterleri:** Her kategorinin bir karakteri vardır (`src/content/categories.yaml` → `character`); o kategorideki her ajanın küçük resminde, rozetlerde ve örnek sohbetlerde görünür. Seçenekler: `kalem`, `megafon`, `kulaklik`, `buyutec`, `saat`, `tuy-kalem`, `bere`, `vr`, `gozluk` (görseller `src/assets/characters/`, asılları `brand/karakterler/`). Bir ajana özel karakter istersen ajan dosyasına `character: <kimlik>` yaz. Karakteri olmayan kategoride çizilmiş yedek yüz (`face`) kullanılır.
 - **Ajan sahneleri:** `src/components/AgentScene.astro`, ajanın yüzünü işinin nesneleriyle birlikte gösterir. Nesneler `icon` alanına göre seçilir: `clapperboard` (Reels telefonu), `scissors` (kurgu çizelgesi), `pen` (düzeltilmiş belge), `calendar` (takvim); diğer simgeler genel bir sahne açar. Zemin rengi, yüzün rengine göre karşıt seçilir.
 - **Ana sayfa örnekleri:** "Ajanlar iş başında" bölümü, her ajanın `example.highlight` alanını o işin biçiminde gösterir.

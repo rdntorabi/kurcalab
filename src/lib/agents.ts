@@ -1,5 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { site } from '../config/site';
+import type { CharacterId } from './characters';
 import { normalizeForSearch } from './search';
 
 export type Agent = CollectionEntry<'agents'>;
@@ -45,3 +46,8 @@ export function agentSearchText(agent: Agent, categoryName: string): string {
 }
 
 export const agentHref = (agent: Agent) => `/ajanlar/${agent.id}/`;
+
+/** Ajanın karakteri: ajana özel seçim, yoksa kategorisininki; ikisi de yoksa undefined (çizilmiş yüz kullanılır). */
+export function getCharacterId(agent: Agent, categories: Category[]): CharacterId | undefined {
+  return agent.data.character ?? categories.find((c) => c.id === agent.data.category.id)?.data.character;
+}

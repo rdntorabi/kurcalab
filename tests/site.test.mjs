@@ -32,6 +32,7 @@ function loadAgents() {
       const [, frontmatter, body] = match;
       const slug = frontmatter.match(/^slug:\s*(\S+)/m)?.[1];
       const draft = /^draft:\s*true\b/m.test(frontmatter);
+      const sourceType = frontmatter.match(/^source:[^\n]*\n[ \t]+type:\s*(\S+)/m)?.[1] ?? 'kurcalab';
       // face: bloğundaki girintili satırlar → karşılaştırılabilir bir imza
       const faceBlock = frontmatter.match(/^face:[^\n]*\n((?:[ \t]+[^\n]*\n?)*)/m)?.[1] ?? '';
       const face = faceBlock
@@ -40,7 +41,7 @@ function loadAgents() {
         .filter(Boolean)
         .sort()
         .join('|');
-      return { file, slug, draft, face, body: body.trim() };
+      return { file, slug, draft, face, sourceType, body: body.trim() };
     });
 }
 
@@ -88,7 +89,17 @@ test('taslaklar yayına çıkmıyor', () => {
   assert.ok(!existsSync(join(dist, 'ajanlar', 'yorumcu')), 'örnek şablon dosyası yayına çıkmamalı');
 });
 
-for (const agent of published) {
+for (const agent of published.filter((a) => a.sourceType === 'github')) {
+  test(`${agent.slug}: GitHub'dan uyarlanmış; kaynak ve lisans görünüyor, test iddiası yok`, () => {
+    const html = read(dist, 'ajanlar', agent.slug, 'index.html');
+    assert.ok(html.includes('GitHub’dan uyarlandı'));
+    assert.match(html, /href="https:\/\/github\.com\//);
+    assert.ok(html.includes('Lisans'), 'GitHub kaynaklı ajanın lisansı gösterilmeli');
+    assert.ok(!html.includes('Platform testleri'));
+  });
+}
+
+for (const agent of published.filter((a) => a.sourceType === 'kurcalab')) {
   test(`${agent.slug}: Kurcalab orijinali; kayıt olmadan GitHub, lisans ya da test iddiası yok`, () => {
     const html = read(dist, 'ajanlar', agent.slug, 'index.html');
     assert.ok(html.includes('Kurcalab orijinali'));
@@ -104,12 +115,20 @@ test('karakter görseli derlenip sayfaya ekleniyor', () => {
   assert.match(html, /alt="Kurcalab’ın ağaçkakan maskotu"/);
 });
 
-test('her ajanın kendine ait bir yüzü var', () => {
-  const seen = new Map();
+test('her ajanın bir karakteri var (kendi seçimi ya da kategorisininki) ve görseli mevcut', () => {
+  const yaml = read(root, 'src', 'content', 'categories.yaml').replace(/\r\n/g, '\n');
+  const categoryCharacter = new Map(
+    [...yaml.matchAll(/^- id:\s*(\S+)\n(?:[ \t]+.*\n)*?[ \t]+character:\s*(\S+)/gm)].map((m) => [m[1], m[2]]),
+  );
   for (const agent of published) {
-    assert.ok(agent.face, `${agent.slug}: face alanı yok`);
-    assert.ok(!seen.has(agent.face), `${agent.slug} ile ${seen.get(agent.face)} aynı yüzü kullanıyor`);
-    seen.set(agent.face, agent.slug);
+    const raw = read(agentsDir, agent.file).replace(/\r\n/g, '\n');
+    const own = raw.match(/^character:\s*(\S+)/m)?.[1];
+    const category = raw.match(/^category:\s*(\S+)/m)?.[1];
+    const character = own ?? categoryCharacter.get(category);
+    assert.ok(character, `${agent.slug}: karakter yok (${category} kategorisine character ekle)`);
+    assert.ok(existsSync(join(root, 'src', 'assets', 'characters', `${character}.png`)), `${character}.png bulunamadı`);
+    const html = read(dist, 'ajanlar', agent.slug, 'index.html');
+    assert.match(html, /class="agent-character/, `${agent.slug}: sayfada karakter görseli yok`);
   }
 });
 

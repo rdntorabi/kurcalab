@@ -1,0 +1,46 @@
+---
+/**
+ * Kategori karakterinin görseli (src/assets/characters/<kimlik>.png).
+ * Astro, görseli derleme sırasında WebP'ye çevirip boyutlandırır.
+ */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { CharacterId } from '../lib/characters';
+
+interface Props {
+  id: CharacterId;
+  class?: string;
+  /** Görsel tek başına anlam taşıyorsa açıklama; yanında ajanın adı yazıyorsa boş bırak. */
+  alt?: string;
+  /** Tarayıcıya ekrandaki genişliği söyler. */
+  sizes?: string;
+  eager?: boolean;
+}
+
+const { id, class: className, alt = '', sizes = '200px', eager = false } = Astro.props;
+const images = import.meta.glob<{ default: ImageMetadata }>('../assets/characters/*.png', { eager: true });
+const src = images[`../assets/characters/${id}.png`]?.default;
+if (!src) throw new Error(`Karakter görseli bulunamadı: src/assets/characters/${id}.png`);
+const widths = [...[64, 128, 200, 320, 480].filter((w) => w < src.width), src.width];
+const classes = ['agent-character', className].filter(Boolean).join(' ');
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  class={classes}
+/>
+
+<style is:global>
+  .agent-character {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    user-select: none;
+    pointer-events: none;
+  }
+</style>

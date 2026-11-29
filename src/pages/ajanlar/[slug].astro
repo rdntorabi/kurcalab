@@ -1,6 +1,6 @@
 ---
 import AgentCard from '../../components/AgentCard.astro';
-import AgentFace from '../../components/AgentFace.astro';
+import AgentAvatar from '../../components/AgentAvatar.astro';
 import AgentScene from '../../components/AgentScene.astro';
 import CopyButton from '../../components/CopyButton.astro';
 import Icon from '../../components/Icon.astro';
@@ -18,7 +18,7 @@ interface Props {
 }
 
 const { agent } = Astro.props;
-const { name, outcome, summary, steps, inputs, example, source, license, tools, platformTests, icon, face, lang, draft } =
+const { name, outcome, summary, steps, inputs, example, source, license, tools, platformTests, icon, lang, draft } =
   agent.data;
 const categories = await getCategories();
 const categoryName = getCategoryName(agent, categories);
@@ -88,7 +88,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     </div>
 
     <div class="agent-hero__art">
-      <AgentScene icon={icon} face={face} uid={`detay-${agent.id}`} />
+      <AgentScene agent={agent} uid={`detay-${agent.id}`} eager sizes="(min-width: 64rem) 300px, 60vw" />
     </div>
   </section>
 
@@ -155,7 +155,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
                   <Icon name="user" />
                 ) : (
                   <span class="turn__face">
-                    <AgentFace face={face} uid={`sohbet-${i}`} simple />
+                    <AgentAvatar agent={agent} uid={`sohbet-${i}`} sizes="32px" />
                   </span>
                 )}
                 {turn.who === 'you' ? t.agent.exampleYou : name}

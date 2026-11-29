@@ -12,13 +12,13 @@ interface Props {
 }
 
 const { agent, categoryName, searchText, headingLevel = 3 } = Astro.props;
-const { name, outcome, icon, face, draft } = agent.data;
+const { name, outcome, draft } = agent.data;
 const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 ---
 
 <article class="agent-card" data-agent-card data-search={searchText} data-category={agent.data.category.id}>
   <div class="agent-card__cover">
-    <AgentScene icon={icon} face={face} uid={`kart-${agent.id}`} />
+    <AgentScene agent={agent} uid={`kart-${agent.id}`} />
   </div>
 
   <div class="agent-card__body">

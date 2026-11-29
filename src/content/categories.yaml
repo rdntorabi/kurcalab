@@ -1,10 +1,53 @@
 # Kategoriler. Yeni bir kategori eklemek için bir öğe daha ekle;
 # ajan dosyalarında "category" alanına buradaki "id" değerini yaz.
+#
+# character: kategorinin karakteri. Bu kategorideki her ajanın küçük resminde görünür.
+#   Seçenekler (src/lib/characters.ts): kalem, megafon, kulaklik, buyutec, saat,
+#   tuy-kalem, bere, vr, gozluk
+#
+# Henüz ajanı olmayan kategoriler sitede görünmez; ilk ajan eklendiğinde kendiliğinden çıkar.
 - id: icerik-uretimi
   name: İçerik Üretimi
   description: Fikirden senaryoya, kurgudan yayına kadar içerik işleri.
+  character: kalem
   order: 1
 - id: pazarlama
   name: Pazarlama
   description: Planlama, duyuru ve büyüme işleri.
+  character: megafon
   order: 2
+- id: musteri-iliskileri
+  name: Müşteri İlişkileri
+  description: Yorumlara, mesajlara ve sorulara yanıt işleri.
+  character: kulaklik
+  order: 3
+- id: arastirma
+  name: Araştırma
+  description: Konu, rakip ve kaynak araştırması.
+  character: buyutec
+  order: 4
+- id: verimlilik
+  name: Verimlilik
+  description: Planlama, düzen ve zaman yönetimi.
+  character: saat
+  order: 5
+- id: metin-yazarligi
+  name: Metin Yazarlığı
+  description: Hikâye, açıklama ve reklam metinleri.
+  character: tuy-kalem
+  order: 6
+- id: tasarim
+  name: Tasarım
+  description: Görsel fikirler, kapaklar ve marka görünümü.
+  character: bere
+  order: 7
+- id: teknoloji
+  name: Teknoloji
+  description: Araçlar, otomasyon ve dijital ürünler.
+  character: vr
+  order: 8
+- id: egitim
+  name: Eğitim
+  description: Öğrenme, anlatma ve ders içerikleri.
+  character: gozluk
+  order: 9

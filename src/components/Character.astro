@@ -1,32 +1,43 @@
 ---
 /**
- * Kurcalab'ın ağaçkakan karakteri.
- * Kaynak: brand/kurcalab-karakter-orijinal.webp → zemini temizlenmiş kopya:
- * src/assets/character/kurcalab-karakter.png (769 × 1114, saydam).
- * Astro, görseli derleme sırasında WebP'ye çevirip boyutlandırır.
+ * Kurcalab'ın ağaçkakan karakteri: markanın yüzü (ajanlar kendi yüzleriyle temsil edilir).
+ * Kaynak: brand/kurcalab-karakter-pozlar.webp (dört pozlu, saydam zeminli çizim).
+ * Her poz src/assets/character/ altında ayrı bir PNG olarak duruyor:
+ *   front  → karakter-on.png      (ziyaretçiye bakar)
+ *   side   → karakter-yan.png     (yandan, sağa bakar)
+ *   angled → karakter-capraz.png  (çapraz, sağa bakar)
+ *   back   → karakter-arka.png    (arkası dönük)
+ * Astro, görselleri derleme sırasında WebP'ye çevirip boyutlandırır.
  */
 import { Image } from 'astro:assets';
-import character from '../assets/character/kurcalab-karakter.png';
+import back from '../assets/character/karakter-arka.png';
+import angled from '../assets/character/karakter-capraz.png';
+import front from '../assets/character/karakter-on.png';
+import side from '../assets/character/karakter-yan.png';
+
+const poses = { front, side, angled, back };
 
 interface Props {
+  pose?: keyof typeof poses;
   class?: string;
   /** Görsel tek başına anlam taşıyorsa ver; süs ise boş bırak. */
   alt?: string;
   /** Tarayıcıya ekrandaki genişliği söyler, ör. "(min-width: 64rem) 320px, 50vw". */
   sizes?: string;
-  widths?: number[];
   eager?: boolean;
-  /** Karakteri yatay çevirir (sola bakar). */
+  /** Karakteri yatay çevirir. */
   flip?: boolean;
 }
 
-const { class: className, alt = '', sizes = '240px', widths = [160, 240, 360, 480, 720], eager = false, flip = false } =
-  Astro.props;
-const classes = ['character', flip && 'character--flip', className].filter(Boolean).join(' ');
+const { pose = 'front', class: className, alt = '', sizes = '240px', eager = false, flip = false } = Astro.props;
+const src = poses[pose];
+// Kaynaktan büyük boyut üretme; en büyük seçenek görselin kendi genişliği.
+const widths = [...[120, 180, 240, 320].filter((w) => w < src.width), src.width];
+const classes = ['character', `character--${pose}`, flip && 'character--flip', className].filter(Boolean).join(' ');
 ---
 
 <Image
-  src={character}
+  src={src}
   alt={alt}
   widths={widths}
   sizes={sizes}

@@ -11,7 +11,9 @@ category: icerik-uretimi           # zorunlu · src/content/categories.yaml içi
 outcome: "Gelen yorumlara senin üslubunda yanıt taslakları hazırla."   # zorunlu · tek satır, somut sonuç
 summary: "Ajanın ne yaptığını iki üç cümleyle anlat."                 # zorunlu
 icon: message                      # isteğe bağlı · Icon.astro'daki adlardan biri; clapperboard, scissors, pen ve calendar özel sahne açar
-face:                              # isteğe bağlı · ajanın yüzü; her ajanınki farklı olsun
+# character: kulaklik              # isteğe bağlı · kategori karakteri yerine bu ajana özel karakter
+#                                  # (kalem, megafon, kulaklik, buyutec, saat, tuy-kalem, bere, vr, gozluk)
+face:                              # isteğe bağlı · yalnızca kategorinin karakteri yoksa kullanılan çizilmiş yüz
   shape: heart                     # cloud | square | triangle | flower | heart
   color: lavender                  # violet | ink | lime | lilac | lavender
   eyes: dots                       # dots | pause | sleepy

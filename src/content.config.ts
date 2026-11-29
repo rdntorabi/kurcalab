@@ -11,12 +11,15 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { characterIds } from './lib/characters';
 
 const categories = defineCollection({
   loader: file('src/content/categories.yaml'),
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
+    /** Kategorinin karakteri (src/lib/characters.ts). Bu kategorideki ajanların küçük resminde görünür. */
+    character: z.enum(characterIds).optional(),
     order: z.number().default(100),
   }),
 });
@@ -108,7 +111,9 @@ const agents = defineCollection({
       .default([]),
     /** Ajanın işini anlatan simge ve sahne (clapperboard, scissors, pen, calendar özel sahne açar). */
     icon: z.string().default('bot'),
-    /** Ajanın yüzü (src/components/AgentFace.astro). Her ajanın kendine ait bir yüzü olsun. */
+    /** İsteğe bağlı: kategori karakteri yerine bu ajana özel karakter (src/lib/characters.ts). */
+    character: z.enum(characterIds).optional(),
+    /** Yedek yüz: kategorinin ya da ajanın karakteri yoksa çizilen yüz (src/components/AgentFace.astro). */
     face: z
       .object({
         shape: z.enum(['cloud', 'square', 'triangle', 'flower', 'heart']).default('cloud'),

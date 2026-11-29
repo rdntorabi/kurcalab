@@ -1,27 +1,33 @@
 ---
 /**
- * Ajan sahnesi: ajanın yüzü + işini anlatan nesneler.
- * Zemin rengi, yüzün rengiyle çakışmasın diye yüze göre seçilir.
- * Sahne, ajan dosyasındaki `icon` alanına göre seçilir:
+ * Ajanın küçük resmi (kart kapağı): kategori karakteri + ajanın işini anlatan nesneler.
+ * Zemin rengi karaktere göre seçilir (src/lib/characters.ts); karakter yoksa çizilmiş yedek yüz kullanılır.
+ * Nesneler, ajan dosyasındaki `icon` alanına göre seçilir:
  *   clapperboard → Reels telefonu, üç kanca, klaket (Senarist)
  *   scissors     → kurgu zaman çizelgesi (Kurgucu)
  *   pen          → düzeltilmiş belge (Editör)
  *   calendar     → içerik takvimi (Takvimci)
  *   diğerleri    → ajanın simgesi ve sohbet balonu
  */
+import AgentCharacter from './AgentCharacter.astro';
 import AgentFace from './AgentFace.astro';
 import Icon from './Icon.astro';
-import type { Agent } from '../lib/agents';
+import { characters } from '../lib/characters';
+import { getCategories, getCharacterId, type Agent } from '../lib/agents';
 
 interface Props {
-  icon: string;
-  face: Agent['data']['face'];
+  agent: Agent;
   /** Aynı sayfada birden fazla sahne olduğunda SVG kimlikleri çakışmasın diye. */
   uid: string;
   class?: string;
+  /** Karakter görselinin ekrandaki genişliği (tarayıcıya ipucu). */
+  sizes?: string;
+  eager?: boolean;
 }
 
-const { icon, face, uid, class: className } = Astro.props;
+const { agent, uid, class: className, sizes = '(min-width: 64rem) 220px, 60vw', eager = false } = Astro.props;
+const { icon, face } = agent.data;
+const characterId = getCharacterId(agent, await getCategories());
 const id = (name: string) => `${uid}-${name}`;
 const url = (name: string) => `url(#${id(name)})`;
 
@@ -37,15 +43,15 @@ const scene: Scene =
   ({ clapperboard: 'script', scissors: 'edit', pen: 'editor', calendar: 'calendar' } as Record<string, Scene>)[icon] ??
   'generic';
 
-// Yüzün rengine göre karşıt zemin
-const backdrops: Record<Agent['data']['face']['color'], { from: string; to: string; dark: boolean }> = {
+// Zemin: karakter varsa karaktere göre, yoksa yedek yüzün rengine göre karşıt renk
+const faceBackdrops: Record<Agent['data']['face']['color'], { from: string; to: string; dark: boolean }> = {
   violet: { from: '#f6f2fe', to: '#ddd2f8', dark: false },
   ink: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
   lime: { from: '#8460dc', to: '#5e36be', dark: true },
   lilac: { from: '#45306f', to: '#22173a', dark: true },
   lavender: { from: '#8460dc', to: '#5e36be', dark: true },
 };
-const bd = backdrops[face.color];
+const bd = characterId ? characters[characterId].backdrop : faceBackdrops[face.color];
 const dotColor = bd.dark ? LAVENDER : INK;
 
 /** Dört köşeli pırıltı. */
@@ -81,13 +87,30 @@ const plan: Record<number, string> = { 1: VIOLET, 3: LIME, 5: VIOLET };
       <clipPath id={id('arm')}>
         <rect width="104" height="16" rx="4"></rect>
       </clipPath>
+      <filter id={id('lift')} x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color={INK_DEEP} flood-opacity={bd.dark ? 0.45 : 0.18} />
+      </filter>
+      <radialGradient id={id('bubble')} cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.95"></stop>
+        <stop offset="0.35" stop-color={LIME}></stop>
+        <stop offset="1" stop-color="#a6b812"></stop>
+      </radialGradient>
+      <radialGradient id={id('bubble2')} cx="0.35" cy="0.3" r="0.75">
+        <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"></stop>
+        <stop offset="0.4" stop-color="#9b7be6"></stop>
+        <stop offset="1" stop-color={VIOLET}></stop>
+      </radialGradient>
     </defs>
 
     <rect width="400" height="300" fill={url('bg')}></rect>
     <rect width="400" height="300" fill={url('dots')}></rect>
-    <!-- Yüzün arkasındaki ışık -->
-    <circle cx="300" cy="160" r="104" fill={bd.dark ? LAVENDER : '#ffffff'} fill-opacity={bd.dark ? 0.12 : 0.55}></circle>
-    <g transform="translate(0 26) scale(0.82)">
+    <!-- Karakterin arkasındaki ışık ve zemin gölgesi -->
+    <circle cx="290" cy="150" r="112" fill={bd.dark ? LAVENDER : '#ffffff'} fill-opacity={bd.dark ? 0.12 : 0.6}></circle>
+    <ellipse cx="290" cy="272" rx="88" ry="10" fill={INK_DEEP} fill-opacity={bd.dark ? 0.4 : 0.14}></ellipse>
+    <!-- Parlak küreler: karakterlerin parlak yüzeyleriyle uyumlu süs -->
+    <circle cx="214" cy="40" r="11" fill={url('bubble')}></circle>
+    <circle cx="378" cy="232" r="8" fill={url('bubble2')}></circle>
+    <g transform="translate(0 26) scale(0.78)" filter={url('lift')}>
 
     {
       scene === 'script' && (
@@ -224,13 +247,21 @@ const plan: Record<number, string> = { 1: VIOLET, 3: LIME, 5: VIOLET };
     }
 
     </g>
-    <path d={star(256, 50, 9)} fill={bd.dark ? LIME : VIOLET}></path>
-    <path d={star(372, 40, 6)} fill={bd.dark ? LAVENDER : INK} fill-opacity="0.6"></path>
+    <path d={star(360, 52, 9)} fill={bd.dark ? LIME : VIOLET}></path>
+    <path d={star(176, 28, 6)} fill={bd.dark ? LAVENDER : INK} fill-opacity="0.55"></path>
   </svg>
 
-  <div class="scene__face">
-    <AgentFace face={face} uid={`${uid}-yuz`} />
-  </div>
+  {
+    characterId ? (
+      <div class="scene__character">
+        <AgentCharacter id={characterId} sizes={sizes} eager={eager} />
+      </div>
+    ) : (
+      <div class="scene__face">
+        <AgentFace face={face} uid={`${uid}-yuz`} />
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -245,6 +276,20 @@ const plan: Record<number, string> = { 1: VIOLET, 3: LIME, 5: VIOLET };
     inset: 0;
     width: 100%;
     height: 100%;
+  }
+
+  .scene__character {
+    position: absolute;
+    right: 1%;
+    bottom: 7%;
+    width: 60%;
+    filter: drop-shadow(0 12px 14px rgb(34 23 58 / 0.3));
+  }
+
+  .scene__character :global(img) {
+    width: 100%;
+    max-height: 84%;
+    object-fit: contain;
   }
 
   .scene__face {

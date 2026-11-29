@@ -3,7 +3,7 @@
  * "Ajanlar iş başında": her ajanın örneğinden bir kesit, işin kendi biçiminde gösterilir.
  * Metin, ajan dosyasındaki example.highlight alanından gelir; çerçeve `icon` alanına göre seçilir.
  */
-import AgentFace from '../AgentFace.astro';
+import AgentAvatar from '../AgentAvatar.astro';
 import { t } from '../../i18n';
 import { agentHref, type Agent } from '../../lib/agents';
 
@@ -86,7 +86,7 @@ const tiles = agents
               <p class="tile__foot">
                 <span class="tile__agent">
                   <span class="tile__face">
-                    <AgentFace face={agent.data.face} uid={`vitrin-${agent.id}`} simple />
+                    <AgentAvatar agent={agent} uid={`vitrin-${agent.id}`} sizes="32px" />
                   </span>
                   {agent.data.name}
                 </span>
