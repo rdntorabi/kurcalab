@@ -25,7 +25,7 @@ const firstLine = (sample?.body ?? '').trim().split('\n')[0] ?? '';
             fan.map((agent, i) => (
               <div class:list={['fan__card', `fan__card--${i}`]}>
                 <span class="fan__face">
-                  <AgentAvatar agent={agent} uid={`yelpaze-${agent.id}`} sizes="56px" />
+                  <AgentAvatar agent={agent} sizes="56px" />
                 </span>
                 <span class="fan__name">{agent.data.name}</span>
                 <span class="fan__line" />

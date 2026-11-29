@@ -1,27 +1,15 @@
 ---
-/**
- * Ajanın küçük görseli (rozetler, sohbet etiketleri, akış düğümleri):
- * kategori karakteri; karakter yoksa çizilmiş yedek yüz.
- */
+/** Ajanın küçük görseli (rozetler, sohbet etiketleri, akış düğümleri): ajanın kendi karakteri. */
 import AgentCharacter from './AgentCharacter.astro';
-import AgentFace from './AgentFace.astro';
-import { getCategories, getCharacterId, type Agent } from '../lib/agents';
+import type { Agent } from '../lib/agents';
 
 interface Props {
   agent: Agent;
-  uid: string;
   class?: string;
   sizes?: string;
 }
 
-const { agent, uid, class: className, sizes = '48px' } = Astro.props;
-const characterId = getCharacterId(agent, await getCategories());
+const { agent, class: className, sizes = '48px' } = Astro.props;
 ---
 
-{
-  characterId ? (
-    <AgentCharacter id={characterId} class={className} sizes={sizes} />
-  ) : (
-    <AgentFace face={agent.data.face} uid={uid} class={className} simple />
-  )
-}
+<AgentCharacter id={agent.data.character} class={className} sizes={sizes} />

@@ -33,15 +33,8 @@ function loadAgents() {
       const slug = frontmatter.match(/^slug:\s*(\S+)/m)?.[1];
       const draft = /^draft:\s*true\b/m.test(frontmatter);
       const sourceType = frontmatter.match(/^source:[^\n]*\n[ \t]+type:\s*(\S+)/m)?.[1] ?? 'kurcalab';
-      // face: bloğundaki girintili satırlar → karşılaştırılabilir bir imza
-      const faceBlock = frontmatter.match(/^face:[^\n]*\n((?:[ \t]+[^\n]*\n?)*)/m)?.[1] ?? '';
-      const face = faceBlock
-        .split('\n')
-        .map((line) => line.replace(/#.*/, '').trim())
-        .filter(Boolean)
-        .sort()
-        .join('|');
-      return { file, slug, draft, face, sourceType, body: body.trim() };
+      const character = frontmatter.match(/^character:\s*([^\s#]+)/m)?.[1];
+      return { file, slug, draft, character, sourceType, body: body.trim() };
     });
 }
 
@@ -115,18 +108,16 @@ test('karakter görseli derlenip sayfaya ekleniyor', () => {
   assert.match(html, /alt="Kurcalab’ın ağaçkakan maskotu"/);
 });
 
-test('her ajanın bir karakteri var (kendi seçimi ya da kategorisininki) ve görseli mevcut', () => {
-  const yaml = read(root, 'src', 'content', 'categories.yaml').replace(/\r\n/g, '\n');
-  const categoryCharacter = new Map(
-    [...yaml.matchAll(/^- id:\s*(\S+)\n(?:[ \t]+.*\n)*?[ \t]+character:\s*(\S+)/gm)].map((m) => [m[1], m[2]]),
-  );
+test('her ajanın kendine ait bir karakteri var ve görseli mevcut', () => {
+  const seen = new Map();
   for (const agent of published) {
-    const raw = read(agentsDir, agent.file).replace(/\r\n/g, '\n');
-    const own = raw.match(/^character:\s*(\S+)/m)?.[1];
-    const category = raw.match(/^category:\s*(\S+)/m)?.[1];
-    const character = own ?? categoryCharacter.get(category);
-    assert.ok(character, `${agent.slug}: karakter yok (${category} kategorisine character ekle)`);
-    assert.ok(existsSync(join(root, 'src', 'assets', 'characters', `${character}.png`)), `${character}.png bulunamadı`);
+    assert.ok(agent.character, `${agent.slug}: character alanı yok`);
+    assert.ok(
+      !seen.has(agent.character),
+      `${agent.slug} ile ${seen.get(agent.character)} aynı karakteri (${agent.character}) kullanıyor; yeni bir karakter ekle`,
+    );
+    seen.set(agent.character, agent.slug);
+    assert.ok(existsSync(join(root, 'src', 'assets', 'characters', `${agent.character}.png`)), `${agent.character}.png bulunamadı`);
     const html = read(dist, 'ajanlar', agent.slug, 'index.html');
     assert.match(html, /class="agent-character/, `${agent.slug}: sayfada karakter görseli yok`);
   }

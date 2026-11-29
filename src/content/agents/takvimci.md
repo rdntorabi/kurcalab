@@ -5,10 +5,7 @@ category: pazarlama
 outcome: "Bir aylık içerik takvimini tek oturumda planla."
 summary: "Hedefini ve haftada kaç içerik üretebileceğini söylersin; Takvimci içerik sütunlarını önerir, onayını alır ve dört haftalık, gün gün bir yayın takvimi hazırlar."
 icon: calendar
-face:
-  shape: flower
-  color: lilac
-  eyes: dots
+character: saat
 order: 4
 keywords:
   - takvim

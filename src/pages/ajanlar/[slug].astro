@@ -155,7 +155,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
                   <Icon name="user" />
                 ) : (
                   <span class="turn__face">
-                    <AgentAvatar agent={agent} uid={`sohbet-${i}`} sizes="32px" />
+                    <AgentAvatar agent={agent} sizes="32px" />
                   </span>
                 )}
                 {turn.who === 'you' ? t.agent.exampleYou : name}

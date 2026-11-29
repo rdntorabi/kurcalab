@@ -1,7 +1,7 @@
 ---
 /**
  * Ajanın küçük resmi (kart kapağı): kategori karakteri + ajanın işini anlatan nesneler.
- * Zemin rengi karaktere göre seçilir (src/lib/characters.ts); karakter yoksa çizilmiş yedek yüz kullanılır.
+ * Zemin rengi karaktere göre seçilir (src/lib/characters.ts).
  * Nesneler, ajan dosyasındaki `icon` alanına göre seçilir:
  *   clapperboard → Reels telefonu, üç kanca, klaket (Senarist)
  *   scissors     → kurgu zaman çizelgesi (Kurgucu)
@@ -10,10 +10,9 @@
  *   diğerleri    → ajanın simgesi ve sohbet balonu
  */
 import AgentCharacter from './AgentCharacter.astro';
-import AgentFace from './AgentFace.astro';
 import Icon from './Icon.astro';
 import { characters } from '../lib/characters';
-import { getCategories, getCharacterId, type Agent } from '../lib/agents';
+import type { Agent } from '../lib/agents';
 
 interface Props {
   agent: Agent;
@@ -26,8 +25,7 @@ interface Props {
 }
 
 const { agent, uid, class: className, sizes = '(min-width: 64rem) 220px, 60vw', eager = false } = Astro.props;
-const { icon, face } = agent.data;
-const characterId = getCharacterId(agent, await getCategories());
+const { icon, character } = agent.data;
 const id = (name: string) => `${uid}-${name}`;
 const url = (name: string) => `url(#${id(name)})`;
 
@@ -43,15 +41,8 @@ const scene: Scene =
   ({ clapperboard: 'script', scissors: 'edit', pen: 'editor', calendar: 'calendar' } as Record<string, Scene>)[icon] ??
   'generic';
 
-// Zemin: karakter varsa karaktere göre, yoksa yedek yüzün rengine göre karşıt renk
-const faceBackdrops: Record<Agent['data']['face']['color'], { from: string; to: string; dark: boolean }> = {
-  violet: { from: '#f6f2fe', to: '#ddd2f8', dark: false },
-  ink: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
-  lime: { from: '#8460dc', to: '#5e36be', dark: true },
-  lilac: { from: '#45306f', to: '#22173a', dark: true },
-  lavender: { from: '#8460dc', to: '#5e36be', dark: true },
-};
-const bd = characterId ? characters[characterId].backdrop : faceBackdrops[face.color];
+// Zemin: karakterin rengiyle çakışmayan, karaktere göre seçilmiş renk
+const bd = characters[character].backdrop;
 const dotColor = bd.dark ? LAVENDER : INK;
 
 /** Dört köşeli pırıltı. */
@@ -251,17 +242,9 @@ const plan: Record<number, string> = { 1: VIOLET, 3: LIME, 5: VIOLET };
     <path d={star(176, 28, 6)} fill={bd.dark ? LAVENDER : INK} fill-opacity="0.55"></path>
   </svg>
 
-  {
-    characterId ? (
-      <div class="scene__character">
-        <AgentCharacter id={characterId} sizes={sizes} eager={eager} />
-      </div>
-    ) : (
-      <div class="scene__face">
-        <AgentFace face={face} uid={`${uid}-yuz`} />
-      </div>
-    )
-  }
+  <div class="scene__character">
+    <AgentCharacter id={character} sizes={sizes} eager={eager} />
+  </div>
 </div>
 
 <style>
@@ -292,13 +275,4 @@ const plan: Record<number, string> = { 1: VIOLET, 3: LIME, 5: VIOLET };
     object-fit: contain;
   }
 
-  .scene__face {
-    position: absolute;
-    right: 1%;
-    bottom: 3%;
-    width: 52%;
-    max-height: 92%;
-    aspect-ratio: 1;
-    filter: drop-shadow(0 14px 14px rgb(34 23 58 / 0.25));
-  }
 </style>

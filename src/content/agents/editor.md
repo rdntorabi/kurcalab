@@ -5,10 +5,7 @@ category: icerik-uretimi
 outcome: "Taslağını senin sesini bozmadan toparla."
 summary: "Taslağını ve nerede yayımlayacağını söylersin; Editör önce neyin aksadığını gösterir, sonra metni senin üslubunla toparlar ve her değişikliğin nedenini yazar."
 icon: pen
-face:
-  shape: triangle
-  color: lime
-  accessories: [glasses, bowtie]
+character: gozluk
 order: 3
 keywords:
   - düzenleme

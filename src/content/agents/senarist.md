@@ -5,11 +5,7 @@ category: icerik-uretimi
 outcome: "Bir fikri, kendi üslubunda 30 saniyelik bir Reels metnine dönüştür."
 summary: "Senarist, ham bir video fikrini senin konuşma tarzınla yazılmış, yaklaşık 30 saniyelik bir Reels metnine çevirir. Önce konunu, hedef kitleni ve istersen kısa bir üslup örneğini sorar. Ardından üç farklı açılış kancası önerir ve seçmeni bekler. Seçtiğin kancayla seslendirme metnini ve telefonla çekebileceğin bir çekim listesini hazırlar."
 icon: clapperboard
-face:
-  shape: cloud
-  color: violet
-  eyes: dots
-  accessories: [beret]
+character: bere
 featured: true
 order: 1
 keywords:

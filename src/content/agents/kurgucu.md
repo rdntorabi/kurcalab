@@ -5,10 +5,7 @@ category: icerik-uretimi
 outcome: "Çektiğin görüntülerden saniye saniye bir kurgu planı çıkar."
 summary: "Kliplerini ve hedef süreyi verirsin; Kurgucu hangi görüntünün nereye gireceğini, nerede kesileceğini ve ekrana ne yazılacağını gösteren bir plan hazırlar."
 icon: scissors
-face:
-  shape: square
-  color: ink
-  eyes: pause
+character: vr
 order: 2
 keywords:
   - kurgu

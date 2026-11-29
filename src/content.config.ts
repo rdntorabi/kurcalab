@@ -18,8 +18,6 @@ const categories = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
-    /** Kategorinin karakteri (src/lib/characters.ts). Bu kategorideki ajanların küçük resminde görünür. */
-    character: z.enum(characterIds).optional(),
     order: z.number().default(100),
   }),
 });
@@ -111,17 +109,13 @@ const agents = defineCollection({
       .default([]),
     /** Ajanın işini anlatan simge ve sahne (clapperboard, scissors, pen, calendar özel sahne açar). */
     icon: z.string().default('bot'),
-    /** İsteğe bağlı: kategori karakteri yerine bu ajana özel karakter (src/lib/characters.ts). */
-    character: z.enum(characterIds).optional(),
-    /** Yedek yüz: kategorinin ya da ajanın karakteri yoksa çizilen yüz (src/components/AgentFace.astro). */
-    face: z
-      .object({
-        shape: z.enum(['cloud', 'square', 'triangle', 'flower', 'heart']).default('cloud'),
-        color: z.enum(['violet', 'ink', 'lime', 'lilac', 'lavender']).default('violet'),
-        eyes: z.enum(['dots', 'pause', 'sleepy']).default('dots'),
-        accessories: z.array(z.enum(['beret', 'glasses', 'bowtie'])).default([]),
-      })
-      .prefault({}),
+    /**
+     * Ajanın karakteri (src/lib/characters.ts). Her ajanın kendine ait bir karakteri olur;
+     * iki ajan aynı karakteri kullanamaz (testler denetler). Yeni ajan için yeni karakter ekle.
+     */
+    character: z.enum(characterIds, {
+      error: `Bu ajana bir karakter seç: ${characterIds.join(', ')}`,
+    }),
     /** Aramada eşleşmesi için ek iş/anahtar kelimeler. */
     keywords: z.array(z.string()).default([]),
     /** Ana sayfada öne çıkarılsın mı? Birden fazlaysa sıralamada ilki seçilir. */

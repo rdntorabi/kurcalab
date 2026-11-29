@@ -1,12 +1,12 @@
 /**
- * Kategori karakterleri. Görseller: src/assets/characters/<kimlik>.png
+ * Ajan karakterleri. Görseller: src/assets/characters/<kimlik>.png
  * (asıl dosyalar brand/karakterler/ altında).
  *
- * Her kategori categories.yaml içinde bir karakter seçer; ajanlar kendi kategorisinin
- * karakteriyle görünür. Bir ajan dosyasına `character: <kimlik>` yazılırsa o ajan için
- * kategori karakteri yerine bu kullanılır.
+ * Her ajan, kendi dosyasında `character: <kimlik>` ile bir karakter seçer; iki ajan aynı
+ * karakteri kullanamaz. Yeni ajan için yeni karakter: görseli src/assets/characters/ altına
+ * koy ve buraya bir satır ekle.
  *
- * `backdrop`: küçük resim (ajan kartı) zemini; karakterin rengiyle çakışmayacak şekilde seçildi.
+ * `backdrop`: ajan kartındaki küçük resmin zemini; karakterin rengiyle çakışmayacak şekilde seçildi.
  */
 export const characters = {
   kalem: {
@@ -27,7 +27,7 @@ export const characters = {
   },
   saat: {
     label: 'Saatli mor çark',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    backdrop: { from: '#45306f', to: '#22173a', dark: true },
   },
   'tuy-kalem': {
     label: 'Tüy kalemli pelerinli fasulye',
@@ -35,11 +35,11 @@ export const characters = {
   },
   bere: {
     label: 'Bereli pembe bulut',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
   },
   vr: {
     label: 'Gözlüklü mavi piksel',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
   },
   gozluk: {
     label: 'Gözlüklü limon üçgen',

@@ -19,7 +19,7 @@ const { steps } = Astro.props;
         <li class="workflow__step">
           <a class="workflow__link" href={agentHref(agent)}>
             <span class="workflow__node">
-              <AgentAvatar agent={agent} uid={`akis-${agent.id}`} sizes="88px" />
+              <AgentAvatar agent={agent} sizes="88px" />
               <span class="workflow__num" aria-hidden="true">
                 {i + 1}
               </span>
