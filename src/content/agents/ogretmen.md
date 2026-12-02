@@ -5,8 +5,9 @@ category: egitim
 outcome: "Anlamadığın konuyu dinle, takıldığın soruda ipuçlarıyla çözüme kendin ulaş."
 summary: "Ne üzerinde çalıştığını söylersin; Öğretmen duruma göre davranır. Bir konuyu sorduğunda doğrudan anlatır, kendin çözmen gereken bir soruda ipucu ve sorularla yönlendirir, yaptığın işi kontrol eder ya da yeni bir alana başlaman için ilk adımı belirler."
 icon: library
-character: gozluk # GEÇİCİ: Editör ile aynı. Yayından önce bu ajana yeni bir karakter eklenmeli.
+character: gozluk # GEÇİCİ: Editör ile aynı. Yayımlanmadan önce bu ajanın kendi karakteri olmalı.
 order: 10
+draft: true
 keywords:
   - ders
   - özel ders
