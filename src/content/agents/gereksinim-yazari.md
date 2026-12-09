@@ -3,7 +3,7 @@ slug: gereksinim-yazari
 name: Gereksinim Yazarı
 category: teknoloji
 outcome: "Belirsiz bir fikri, numaralı ve test edilebilir maddelerden oluşan bir gereksinim belgesine dönüştür."
-summary: "Bir uygulama, özellik ya da müşteri talebin var ama henüz bulanıksa Gereksinim Yazarı üç aşamada çalışır. Önce sorular sorar, varsayımlarını sorgular ve alternatifleri karşılaştırır. Belgeyi ancak sen “hazırım” dedikten sonra yazar. Sonra belgeyi sen “nihai” diyene kadar numaraları bozmadan, bir bölümü bir bölümü düzelterek geliştirir. Bilmediğini uydurmaz, [BİLİNMİYOR] diye işaretler."
+summary: "Bir uygulama, özellik ya da müşteri talebin var ama henüz bulanıksa Gereksinim Yazarı üç aşamada çalışır. Önce sorular sorar, varsayımlarını sorgular ve alternatifleri karşılaştırır. Belgeyi ancak sen “hazırım” dedikten sonra yazar. Sonra belgeyi sen “nihai” diyene kadar numaraları bozmadan, bölüm bölüm düzelterek geliştirir. Bilmediğini uydurmaz, [BİLİNMİYOR] diye işaretler."
 icon: file-text
 character: facet-violet-loupe
 order: 19

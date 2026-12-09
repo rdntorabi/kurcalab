@@ -113,13 +113,13 @@ example:
     Başlık: İlk uygulamamı yapay zekâyla yaptım: üç ders
     Gövde: [bilgi ekle: konuşmacı adı] · [bilgi ekle: topluluk adı]
     Görsel: Ortada tek başlık, altında küçük bir konuşmacı satırı.
-    Not özeti: Kendini tanıt, iki haftada bir kitap takas uygulaması yaptığını söyle ve ilk güne geç.
+    Not özeti: Kendini tanıt, iki haftada küçük bir kitap takas uygulaması yaptığını söyle ve ilk güne geç.
 
     SLAYT 2 · Kanca · 1:00
     Başlık: İlk gün yazdırdığım kodu sildim
     Gövde: Her şeyi tek seferde istedim · Çıkan kodu anlayamadım · Sildim, baştan başladım
     Görsel: Üç kısa satır; üçüncüsü büyük ve vurgulu.
-    Not özeti: Hikâyeyi düz anlat. Dinleyiciye sor: “Hiç bir şeyi tek seferde isteyip sonra anlayamadığınız oldu mu?” Geçiş: “Baştan başlayınca üç şey işe yaradı.”
+    Not özeti: Hikâyeyi düz anlat. Dinleyiciye sor: “Tek seferde bir şey isteyip sonra ortaya çıkanı anlayamadığınız hiç oldu mu?” Geçiş: “Baştan başlayınca üç şey işe yaradı.”
 
     SLAYT 3 · Ders 1 · 2:00
     Başlık: Önce bir sayfa yaz
