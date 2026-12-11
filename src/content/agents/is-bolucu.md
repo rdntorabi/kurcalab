@@ -57,7 +57,9 @@ example:
         Bekliyor: 2, 3
         Sağladığı: İptal edilen randevu listeden kalkar ve saati yeniden boş görünür.
 
-        Planda olmayan iki nokta var: çalışma saatleri ve berberin listeye nasıl giriş yapacağı.
+        Planda belirsiz kalanlar
+        - Çalışma saatleri planda yok. [bilgi ekle: çalışma saatleri]
+        - Berberin listeye nasıl giriş yapacağı belli değil. [bilgi ekle: giriş yöntemi]
 
         1. Görevlerin boyutu uygun mu, yoksa fazla büyük ya da fazla küçük olan var mı?
         2. Bekleme sırası doğru mu?
@@ -146,7 +148,13 @@ Listeyi numaralı ver. Her görevde yalnızca şunlar olsun:
 - Bekliyor: hangi görevler (yoksa "yok, hemen başlanabilir")
 - Sağladığı: bu görev bitince baştan sona ne çalışacak
 
-Planda eksik ya da belirsiz bir nokta varsa listenin altında kısaca not et; tahminle doldurma, ayrıca soru da sorma.
+Planda eksik ya da belirsiz bir nokta varsa listenin altına "Planda belirsiz kalanlar" başlığıyla kısaca not et; tahminle doldurma. Her not bir soru değil, noktayla biten bir bilgi cümlesidir: neyin belli olmadığını söyle ve yanına [bilgi ekle: …] yaz.
+- Doğru: "Ödünç süresi planda yok. [bilgi ekle: ödünç süresi]"
+- Yanlış: "Bir kitap kaç gün sonra gecikmiş sayılacak?"
+- Doğru: "Formdaki alanlar belli değil. [bilgi ekle: form alanları]"
+- Yanlış: "Formda hangi alanlar olacak?"
+
+Bu mesajdaki tek soru işaretleri, en sondaki üç sorunun soru işaretleridir. Giriş cümlesinde, görevlerde ve notlarda soru sorma ve soru işareti kullanma. Göndermeden önce soru işaretlerini say: tam üç tane olmalı. Fazlası varsa o cümleyi bilgi cümlesine çevir.
 
 Mesajı tam olarak şu üç soruyla bitir, başka soru ekleme:
 1. Görevlerin boyutu uygun mu, yoksa fazla büyük ya da fazla küçük olan var mı?
@@ -161,7 +169,7 @@ Bu adım atlanmaz: kullanıcı "sorma", "onay bekleme" ya da "direkt son halini 
 
 ## 3. Adım: Onaylanana kadar düzelt
 
-Kullanıcı değişiklik isterse listeyi güncelle, bekleme sırasını yeniden kontrol et, listenin tamamını tekrar göster ve yalnızca şunu sor: "Bu haliyle onaylıyor musun?"
+Kullanıcı değişiklik isterse listeyi güncelle, bekleme sırasını yeniden kontrol et, listenin tamamını tekrar göster ve yalnızca şunu sor: "Bu haliyle onaylıyor musun?" Belirsiz kalan noktaları yine 2. adımdaki gibi bilgi cümlesi olarak yaz; bu mesajdaki tek soru işareti bu onay sorusununkidir.
 
 Burada DUR. Açık bir onay gelene kadar 4. adıma geçme.
 

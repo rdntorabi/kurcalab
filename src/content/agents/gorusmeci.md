@@ -80,7 +80,7 @@ example:
     “Vakit ayırdığınız için teşekkür ederim. Uygulamayı ilk kullandığınızda neler yaşadığınızı anlamaya çalışıyoruz. Doğru ya da yanlış cevap yok. İstemediğiniz soruyu geçebilir, istediğiniz an bitirebilirsiniz. Katılmak sizin için uygun mu?”
 
     1. Isınma (4 dk)
-    “Uygulamayı denediğiniz sıralarda ne tür işlerle uğraşıyordunuz?”
+    “Uygulamayı denediğiniz dönemde ne tür işler üzerinde çalışıyordunuz?”
     - İsteğe bağlı: “O işlerde sizin rolünüz neydi?”
 
     2. Kaydolma hikâyesi (8 dk) · MUTLAKA SOR
