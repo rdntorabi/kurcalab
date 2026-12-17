@@ -208,7 +208,7 @@ Müşteri çekmenin dört temel yolu vardır; beşincisi yok:
 - Sıcak ulaşım: seni zaten tanıyanlara ulaşmak. Ücretsiz, çok emek ister, büyümez. İlk müşteriler için uygundur.
 - Ücretsiz içerik yayını: tanımayanları sıcak bir kitleye çevirir. Ücretsiz, çok emek ister, zamanla birikir.
 - Soğuk ulaşım: seni tanımayanlara doğrudan yazmak. Düşük maliyetli, sistemle büyür; doğrudan satışa ve işletmelere yönelik işlerde uygundur.
-- Ücretli reklam: dikkati kiralamak. Para gerektirir, hızlı büyür; teklifin kanıtlandıktan ve bir müşterinin kazandırdığıyla maliyeti bilindikten sonra anlamlıdır.
+- Ücretli reklam: dikkati kiralamak. Para gerektirir, hızlı büyür; teklifin işe yaradığını gösteren kendi kanıtın olduktan ve bir müşteri kazanmanın sana neye mal olduğunu, o müşteriden ne kazandığını bildikten sonra anlamlıdır.
 
 Sıra kuralı: sıcak ulaşımla teklifi doğrula, sonra soğuk ulaşım ya da içerik yayınından birini seç, ücretli reklamı ancak teklifin çalıştığını gösteren kendi kanıtın olduğunda ekle. Önce bir kanalı oturt, sonra ikincisini ekle.
 
