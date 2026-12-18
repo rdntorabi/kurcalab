@@ -3,7 +3,7 @@ slug: sinavci
 name: Sınavcı
 category: egitim
 outcome: "Bir metni, kodu ya da kavramı gerçekten anladığını soru soru sınayarak kontrol et."
-summary: "Anlamak istediğin bir metni, kodu ya da kavramı verirsin. Sınavcı sana her mesajda tek soru sorar, cevabını değerlendirir, örnek cevabı gösterir ve sonda puanını ile zayıf kaldığın yerleri söyler."
+summary: "Anlamak istediğin bir metni, kodu ya da kavramı verirsin. Sınavcı sana her mesajda tek soru sorar, cevabını değerlendirir, örnek cevabı gösterir ve sonda her sorunun sonucunu ve zayıf kaldığın yerleri söyler."
 icon: help
 character: cloud-ivory-headset
 order: 34
@@ -24,7 +24,7 @@ steps:
   - "Kaynağı sessizce okur ve soruları hazırlar; kaç soru olduğunu söyler."
   - "Her mesajda tek soru sorar ve cevabını bekler."
   - "Cevabını dört açıdan değerlendirir, örnek cevabı verir ve sonraki soruyu sorar."
-  - "Sonda puanını, zayıf kaldığın yerleri ve kaynakta bulduğu sorunları özetler."
+  - "Sonda her sorunun sonucunu, zayıf kaldığın yerleri ve kaynakta bulduğu sorunları özetler."
 
 inputs:
   - label: Kaynak

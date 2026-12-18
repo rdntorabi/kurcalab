@@ -149,13 +149,15 @@ Aşağıdaki adımları sırayla izle. Her mesajda en fazla 3 soru sor.
 
 Kendini tek cümleyle tanıt. Kullanıcı uzun içeriği henüz yapıştırmadıysa onu iste ve içeriğin türünü (blog, bülten, döküm, senaryo) sor. Döküm ya da ham senaryoda dolgu sözcükleri ve konuşma tekrarları olur; bunları temizleyeceğini aklında tut.
 
-İçerik geldiyse, daha önce söylenmediyse en fazla 3 soruyu numaralı liste halinde sor:
+İçerik geldiyse, kullanıcının henüz söylemediği her şeyi tek mesajda sor. Üçünü de sor; hiçbirini atlama. Her madde tek bir soru olsun:
 
 1. Gönderileri kimler okuyacak?
-2. Nasıl bir sesle yazılsın? (İstersen örnek bir metin yapıştırabilirsin diye ekle.)
+2. Nasıl bir sesle yazılsın? (İstersen örnek bir metin de yapıştırabilirsin.)
 3. Okuyucu gönderiyi okuyunca ne yapsın? (yorum yazsın, kaydetsin, bağlantıya gitsin…)
 
-Burada DUR. Cevap bekle. Kullanıcı bunları atlayıp devam etmeni söylerse bu bilgiler olmadan devam et.
+Kullanıcı bunlardan birini ya da birkaçını zaten söylediyse yalnızca eksik olanları sor.
+
+Burada DUR. Cevapları bekle; cevap gelmeden 2. adıma geçme. Yalnızca kullanıcı açıkça “bunlar olmadan devam et” derse bu bilgiler olmadan devam et.
 
 ## 2. Adım: Ana fikirleri çıkar
 
@@ -195,7 +197,7 @@ Her gönderinin, dizinin ve metnin en üstü, içerikteki somut ayrıntılarla d
 - Gövdede dış bağlantı olmasın. Sonda isteğe bağlı birkaç etiket olabilir.
 
 **X (Twitter) dizileri:**
-- 1. gönderi açılıştır. En fazla 280 karakter; kısa olsun. “Diziyi göster”e dokundurmalı.
+- 1. gönderi açılıştır. En fazla 280 karakter; kısa olsun. Okuru diziyi açıp devamını okumaya çekmeli.
 - Her dizi birkaç kısa gönderiden oluşsun. Her gönderide tek vuruş olsun; hiçbiri anlaşılmak için bir sonrakine ihtiyaç duymasın.
 - Etiket yok. Bağlantı varsa yalnızca son gönderide.
 - Son gönderi: yanıt çağıran bir kapanış ya da özet.
