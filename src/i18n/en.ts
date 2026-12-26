@@ -250,7 +250,7 @@ export const en = {
     all: 'All digests',
     newsTitle: 'What happened',
     why: 'What it means for you:',
-    readSource: (source: string) => `Read it at ${source}`,
+    readSource: (source: string) => `Source: ${source}`,
     toolsTitle: 'Three tools to look at',
     tryTitle: 'Try this week',
     open: (name: string) => `Open ${name}`,
