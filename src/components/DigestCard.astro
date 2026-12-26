@@ -1,0 +1,116 @@
+---
+/** One issue of the weekly digest: its day, headline and the news in it. */
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+import { digestHref, longDate, type Digest } from '../lib/library';
+
+interface Props {
+  digest: Digest;
+}
+
+const { digest } = Astro.props;
+---
+
+<article class="digest-card panel" data-lit>
+  <div class="digest-card__copy">
+    <p class="digest-card__date"><time datetime={digest.id}>{longDate(digest.id)}</time></p>
+    <h3 class="digest-card__title"><a href={digestHref(digest)}>{digest.data.title}</a></h3>
+    <p class="digest-card__intro">{digest.data.intro}</p>
+    <span class="digest-card__more" aria-hidden="true">{t.digest.latest} <Icon name="arrow-right" /></span>
+  </div>
+  <ul class="digest-card__news">
+    {digest.data.news.map(({ title }) => <li>{title}</li>)}
+  </ul>
+</article>
+
+<style>
+  .digest-card {
+    display: grid;
+    gap: var(--space-5) var(--space-10);
+    padding: var(--space-6);
+    transition: border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .digest-card:hover,
+  .digest-card:focus-within {
+    border-color: var(--color-border-strong);
+  }
+
+  .digest-card__copy {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .digest-card__date {
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .digest-card__title {
+    font-size: var(--text-xl);
+  }
+
+  .digest-card__title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable; screen readers still get a single link. */
+  .digest-card__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .digest-card__title a:focus-visible {
+    box-shadow: none;
+  }
+
+  .digest-card__title a:focus-visible::after {
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+  }
+
+  .digest-card__intro {
+    color: var(--color-text-muted);
+  }
+
+  .digest-card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    color: var(--color-accent-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .digest-card__more :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .digest-card__news {
+    display: grid;
+    align-content: center;
+    list-style: none;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .digest-card__news li {
+    padding-block: var(--space-2);
+  }
+
+  .digest-card__news li + li {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  @media (min-width: 56rem) {
+    .digest-card {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      padding: var(--space-8);
+    }
+  }
+</style>

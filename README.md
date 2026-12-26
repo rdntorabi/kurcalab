@@ -45,6 +45,14 @@ One file = one card: `src/content/resources/<name>.yaml`. Copy an existing one a
 
 One file = one job: `src/content/sets/<name>.yaml`. Each step lists `agent:` or `resource:` names (file names without the ending). A name that isn't in the library stops the build.
 
+## Adding a weekly digest
+
+One file = one issue: `src/content/digests/<YYYY-MM-DD>.yaml`, named after the day it comes out. The daily team writes it on Saturday.
+
+- 3 to 5 news items, each with the link and date of its original source, in our own words.
+- `tools`: three cards from `src/content/resources`. `tryThis.use`: one agent, card or set. A name that isn't in the library stops the build.
+- “Digest” appears in the menu as soon as there is one issue.
+
 ## More
 
 If you need a new category, add an item to `src/content/categories.yaml`.
@@ -57,6 +65,7 @@ Optional fields (`license`, `tools`, `platformTests`, `steps`, `example.exchange
 | --- | --- |
 | `src/content/agents/*.md` | Agents: one file = one agent |
 | `src/content/resources/*.yaml` | Skills and tools: one file = one card |
+| `src/content/digests/*.yaml` | Weekly digests: one file = one issue |
 | `src/content/sets/*.yaml` | Sets: one file = one job |
 | `src/content/categories.yaml` | Categories |
 | `src/content.config.ts` | Schema of all content fields |

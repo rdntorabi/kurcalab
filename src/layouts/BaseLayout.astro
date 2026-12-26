@@ -7,12 +7,13 @@ import SearchDialog from '../components/SearchDialog.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../config/site';
 import { t } from '../i18n';
+import { getDigests } from '../lib/library';
 
 interface Props {
   title: string;
   description: string;
   /** The item shown as active in the main menu. */
-  current?: 'home' | 'sets' | 'agents' | 'tools';
+  current?: 'home' | 'sets' | 'agents' | 'tools' | 'digest';
   /** Preview image for links shared in chats and on social media (src/pages/og/). */
   image?: string;
 }
@@ -23,12 +24,14 @@ const pages = [
   { href: '/sets/', icon: 'route', label: t.nav.sets, page: 'sets' },
   { href: '/agents/', icon: 'bot', label: t.nav.agents, page: 'agents' },
   { href: '/tools/', icon: 'wrench', label: t.nav.tools, page: 'tools' },
+  // The digest shows up in the menu with its first issue.
+  ...((await getDigests()).length ? [{ href: '/digest/', icon: 'calendar', label: t.nav.digest, page: 'digest' }] : []),
   { href: '/#how-it-works', icon: 'mouse-pointer', label: t.nav.howItWorks },
   { href: '/#rules', icon: 'list-checks', label: t.nav.rules },
   { href: '/#faq', icon: 'help', label: t.nav.faq },
 ];
 // The dock on phones: five places at most.
-const dock = [{ href: '/', icon: 'library', label: t.nav.home, page: 'home' }, ...pages.slice(0, 3), pages[5]];
+const dock = [{ href: '/', icon: 'library', label: t.nav.home, page: 'home' }, ...pages.filter(({ page }) => page), pages[pages.length - 1]].slice(0, 5);
 const year = new Date().getFullYear();
 ---
 
