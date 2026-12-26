@@ -42,13 +42,14 @@ Yeni kategori gerekiyorsa `src/content/categories.yaml` dosyasına bir öğe ekl
 | `src/content/agents/*.md` | Ajanlar: bir dosya = bir ajan |
 | `src/content/categories.yaml` | Kategoriler |
 | `src/content.config.ts` | Ajan alanlarının şeması |
+| `docs/tasarim-sistemi.md` | Tasarım kuralları: yerleşim, düğme önceliği, renk ve karakter kullanımı |
 | `src/styles/tokens.css` | Renk, yazı tipi, boşluk ve hareket ayarlarının tamamı |
 | `src/components/Logo.astro` | Logo |
-| `src/lib/characters.ts` | Ajan karakterleri ve küçük resim zemin renkleri |
-| `src/components/AgentScene.astro` | Ajan küçük resmi (ajanın karakteri + işinin nesneleri) |
+| `src/lib/characters.ts` | Ajan karakterleri |
+| `src/components/AgentScene.astro` | Ajan kapağı (karakter, sakin tek renkli zeminde) |
 | `src/components/Character.astro` | Ağaçkakan: markanın yüzü, dört poz (ajanlarda kullanılmaz) |
-| `src/components/home/` | Ana sayfa bölümleri (kahraman, ajanlar, şerit, akış, örnekler, adımlar, SSS) |
-| `src/config/site.ts` | Limon şeritte tanıtılan ajan (`spotlightAgent`) ve "Fikirden yayına" sırası (`workflow`) |
+| `src/components/home/` | Ana sayfa bölümleri (afiş ve yeni ajan, kütüphane, akış, örnekler, adımlar, SSS) |
+| `src/config/site.ts` | Afişin yanında tanıtılan ajan (`spotlightAgent`) ve "Fikirden yayına" sırası (`workflow`) |
 | `src/i18n/tr.ts` | Arayüz metinleri |
 | `src/pages/index.astro` | Ana sayfa / kütüphane |
 | `src/pages/ajanlar/[slug].astro` | Ajan detay sayfası |
@@ -56,11 +57,14 @@ Yeni kategori gerekiyorsa `src/content/categories.yaml` dosyasına bir öğe ekl
 
 ## Tasarım
 
+Kuralların tamamı: [docs/tasarim-sistemi.md](docs/tasarim-sistemi.md).
+
 - **Palet:** `#38265B` koyu mor · `#7349D3` mor · `#DEF03E` limon · `#FAF8FF` lavanta beyaz. Tüm renkler `src/styles/tokens.css` içinde; koyu mor alanlar `.on-dark` sınıfıyla kendi renklerine geçer.
-- **Koyu tema:** Ziyaretçinin sistem ayarını izler; kenar çubuğundaki "Koyu tema" anahtarı (mobilde üst çubuktaki güneş/ay simgesi) bunu geçersiz kılar ve seçim tarayıcıda saklanır. Koyu renkler `src/styles/tokens.css` içindeki `:root[data-theme='dark']` bölümünde.
+- **Koyu tema:** Ziyaretçinin sistem ayarını izler; araç çubuğundaki güneş/ay düğmesi bunu geçersiz kılar ve seçim tarayıcıda saklanır. Koyu renkler `src/styles/tokens.css` içindeki `:root[data-theme='dark']` bölümünde.
 - **Logo:** `public/brand/kurcalab-logo.png` (saydam, kırpılmış). Asıl dosya `brand/kurcalab-logo-orijinal.png`. Koyu tema için koyu mor kısımları lavanta beyaza çevrilmiş kopya: `public/brand/kurcalab-logo-koyu-tema.png` (resmî bir koyu zemin logosu gelirse onunla değiştir).
-- **Yazı tipleri:** Başlıklar Figtree (`@fontsource-variable/figtree`), gövde Poppins (`@fontsource/poppins`); ikisi de siteyle birlikte sunulur ve Türkçe harflerin tamamını içerir. Figtree, Adelphi PE Variable'ın yerine seçildi: Adobe web projesinin varsayılan karakter seti ğ, ı, İ, ş harflerini içermediği için bu harfler başka yazı tipiyle görünüyordu. Adelphi'ye dönme adımları `src/config/site.ts` içinde.
-- **Marka karakteri:** Ağaçkakan markanın yüzüdür; ajanlarda kullanılmaz. Asıl çizim `brand/kurcalab-karakter-pozlar.webp` (dört poz, saydam zemin). Pozlar `src/assets/character/` altında ayrı PNG'ler: önden (`karakter-on.png`, şimdilik kullanılmıyor), yandan (`karakter-yan.png`, kahraman alanı ve kenar çubuğu), çapraz (`karakter-capraz.png`, kapanış bölümü) ve arkadan (`karakter-arka.png`, 404 sayfası). `src/components/Character.astro` içinde `pose` ile seçilir.
+- **Yazı tipi:** Başlık ve gövde Figtree (`@fontsource-variable/figtree`); siteyle birlikte sunulur ve Türkçe harflerin tamamını içerir. Figtree, Adelphi PE Variable'ın yerine seçildi: Adobe web projesinin varsayılan karakter seti ğ, ı, İ, ş harflerini içermediği için bu harfler başka yazı tipiyle görünüyordu. Adelphi'ye dönme adımları `src/config/site.ts` içinde.
+- **Marka karakteri:** Ağaçkakan markanın yüzüdür; ajanlarda kullanılmaz. Asıl çizim `brand/kurcalab-karakter-pozlar.webp` (dört poz, saydam zemin). Pozlar `src/assets/character/` altında ayrı PNG'ler: önden (`karakter-on.png`, şimdilik kullanılmıyor), yandan (`karakter-yan.png`, ana sayfa afişi), çapraz (`karakter-capraz.png`, şimdilik kullanılmıyor) ve arkadan (`karakter-arka.png`, 404 sayfası). `src/components/Character.astro` içinde `pose` ile seçilir.
 - **Ajan karakterleri:** Her ajanın kendine ait bir karakteri vardır; ajan dosyasında `character: <kimlik>` ile seçilir ve kartta, rozetlerde, akışta ve örnek sohbette görünür. Şu an: Senarist `bere`, Kurgucu `vr`, Editör `gozluk`, Takvimci `saat`. Boştakiler: `kalem`, `megafon`, `kulaklik`, `buyutec`, `tuy-kalem`. Yeni karakter eklemek için görseli `src/assets/characters/<kimlik>.png` olarak koy ve `src/lib/characters.ts` dosyasına bir satır ekle (asıllar `brand/karakterler/`). İki ajan aynı karakteri seçerse ya da bir ajanın karakteri yoksa testler uyarır.
-- **Ajan sahneleri:** `src/components/AgentScene.astro`, ajanın yüzünü işinin nesneleriyle birlikte gösterir. Nesneler `icon` alanına göre seçilir: `clapperboard` (Reels telefonu), `scissors` (kurgu çizelgesi), `pen` (düzeltilmiş belge), `calendar` (takvim); diğer simgeler genel bir sahne açar. Zemin rengi, yüzün rengine göre karşıt seçilir.
-- **Ana sayfa örnekleri:** "Ajanlar iş başında" bölümü, her ajanın `example.highlight` alanını o işin biçiminde gösterir.
+- **Ajan kapakları:** `src/components/AgentScene.astro`, karakteri temaya göre değişen tek renkli zeminde gösterir (`--color-art`). `icon` alanı artık kapağı değiştirmez.
+- **Ana sayfa örnekleri:** "Ajanlar iş başında" bölümü, ilk altı ajanın `example.highlight` alanını satır satır gösterir.
+- **Kategori simgeleri:** `src/content/categories.yaml` içindeki `icon` alanı; adlar `src/components/Icon.astro` listesinden.

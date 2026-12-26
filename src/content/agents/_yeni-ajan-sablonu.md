@@ -10,7 +10,7 @@ name: Yorumcu                      # zorunlu · görevine göre kısa Türkçe a
 category: icerik-uretimi           # zorunlu · src/content/categories.yaml içindeki id
 outcome: "Gelen yorumlara senin üslubunda yanıt taslakları hazırla."   # zorunlu · tek satır, somut sonuç
 summary: "Ajanın ne yaptığını iki üç cümleyle anlat."                 # zorunlu
-icon: message                      # isteğe bağlı · Icon.astro'daki adlardan biri; clapperboard, scissors, pen ve calendar özel sahne açar
+icon: message                      # isteğe bağlı · Icon.astro'daki adlardan biri; şu an sayfalarda gösterilmiyor
 character: kulaklik                # zorunlu · ajanın karakteri; her ajanınki farklı olmalı
                                    # boştakiler: kalem, megafon, kulaklik, buyutec, tuy-kalem
                                    # (yeni karakter: src/lib/characters.ts + src/assets/characters/)

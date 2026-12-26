@@ -18,6 +18,8 @@ const categories = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
+    /** Menüde görünen simge (src/components/Icon.astro). */
+    icon: z.string().default('grid'),
     order: z.number().default(100),
   }),
 });
@@ -107,7 +109,7 @@ const agents = defineCollection({
         }),
       )
       .default([]),
-    /** Ajanın işini anlatan simge ve sahne (clapperboard, scissors, pen, calendar özel sahne açar). */
+    /** Ajanın işini anlatan simge (src/components/Icon.astro). */
     icon: z.string().default('bot'),
     /**
      * Ajanın karakteri (src/lib/characters.ts). Her ajanın kendine ait bir karakteri olur;

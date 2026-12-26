@@ -4,37 +4,46 @@
 # Henüz ajanı olmayan kategoriler sitede görünmez; ilk ajan eklendiğinde kendiliğinden çıkar.
 - id: icerik-uretimi
   name: İçerik Üretimi
+  icon: clapperboard
   description: Fikirden senaryoya, kurgudan yayına kadar içerik işleri.
   order: 1
 - id: pazarlama
   name: Pazarlama
+  icon: megaphone
   description: Planlama, duyuru ve büyüme işleri.
   order: 2
 - id: musteri-iliskileri
   name: Müşteri İlişkileri
+  icon: message
   description: Yorumlara, mesajlara ve sorulara yanıt işleri.
   order: 3
 - id: arastirma
   name: Araştırma
+  icon: flask
   description: Konu, rakip ve kaynak araştırması.
   order: 4
 - id: verimlilik
   name: Verimlilik
+  icon: list-checks
   description: Planlama, düzen ve zaman yönetimi.
   order: 5
 - id: metin-yazarligi
   name: Metin Yazarlığı
+  icon: pen
   description: Hikâye, açıklama ve reklam metinleri.
   order: 6
 - id: tasarim
   name: Tasarım
+  icon: sparkle
   description: Görsel fikirler, kapaklar ve marka görünümü.
   order: 7
 - id: teknoloji
   name: Teknoloji
+  icon: bot
   description: Araçlar, otomasyon ve dijital ürünler.
   order: 8
 - id: egitim
   name: Eğitim
+  icon: book-open
   description: Öğrenme, anlatma ve ders içerikleri.
   order: 9

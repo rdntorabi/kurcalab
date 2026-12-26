@@ -19,6 +19,7 @@ export const tr = {
   },
   nav: {
     library: 'Kütüphane',
+    examples: 'Örnekler',
     howItWorks: 'Nasıl çalışır?',
     faq: 'Sık sorulanlar',
     categories: 'Kategoriler',
@@ -26,17 +27,12 @@ export const tr = {
   theme: {
     dark: 'Koyu tema',
   },
-  sidebar: {
-    noteTitle: 'Hesap yok',
-    noteBody: 'Kopyala, sohbetine yapıştır.',
+  topbar: {
+    fact: 'Hesap ve API anahtarı gerekmez',
   },
   home: {
     title: 'Hazır yapay zekâ ajanlarını kopyala, kendi sohbetinde çalıştır.',
-    facts: [
-      { icon: 'user-x', label: 'Hesap yok' },
-      { icon: 'key', label: 'API anahtarı yok' },
-      { icon: 'message', label: 'Claude veya ChatGPT’ye yapıştır' },
-    ],
+    lead: 'İşini anlatan ajanı bul, talimatını kopyala, Claude ya da ChatGPT’ye yapıştır.',
     explore: 'Ajanları keşfet',
     characterAlt: 'Kurcalab’ın ağaçkakan maskotu',
     seeExample: 'Örneği gör',
@@ -45,8 +41,9 @@ export const tr = {
     filterAll: 'Tümü',
     filterLabel: 'Kategoriye göre süz',
     searchLabel: 'Ne yapmak istiyorsun?',
-    searchPlaceholder: 'ör. Reels metni',
+    searchPlaceholder: 'Ajan ya da iş ara',
     searchResults: (n: number) => (n === 0 ? 'Eşleşen ajan yok.' : `${n} ajan bulundu.`),
+    showAll: 'Tümünü göster',
     emptyTitle: 'Bu iş için henüz bir ajan yok.',
     emptyBody: 'Başka bir kelime dene ya da tüm ajanlara bak.',
     clearSearch: 'Aramayı temizle',
@@ -54,12 +51,12 @@ export const tr = {
     workflowTitle: 'Fikirden yayına dört ajan',
     showcaseTitle: 'Ajanlar iş başında',
     showcaseLink: 'Örneğin tamamı',
-    showcaseBefore: 'Önce',
-    showcaseAfter: 'Sonra',
     howTitle: 'Üç adımda',
-    howSteps: ['Ajanını seç', 'Şablonu kopyala', 'Sohbete yapıştır'],
-    howChatTitle: 'Yeni sohbet',
-    howChatReply: (name: string) => `Merhaba, ben ${name}. Başlamak için birkaç şey soracağım.`,
+    howSteps: [
+      { title: 'Ajanını seç', body: 'İşine uyan ajanı bul, örnek çıktısına bak.' },
+      { title: 'Şablonu kopyala', body: 'Tek düğme, talimatın tamamını panoya alır.' },
+      { title: 'Sohbete yapıştır', body: 'Claude veya ChatGPT’de yeni bir sohbet aç. Ajan gerisini sana sorar.' },
+    ],
     faqTitle: 'Sık sorulanlar',
     faq: [
       {
@@ -87,7 +84,6 @@ export const tr = {
         a: 'Evet. Yapıştırmadan önce metni dilediğin gibi düzenleyebilirsin; örneğin markana özel bir kural ekleyebilirsin.',
       },
     ],
-    finalTitle: 'Sıradaki içeriğin bir şablon uzakta.',
   },
   card: {
     inspect: 'Şablonu incele',
@@ -115,6 +111,7 @@ export const tr = {
     exampleStepAgent: 'Seçenek sunar',
     exampleStepChoice: 'Seçimini yaparsın',
     exampleStepOutput: 'Sonucu teslim eder',
+    copyPanel: 'Şablonu kullan',
     promptTitle: 'Şablonun tamamı',
     promptLead: 'Kopyala düğmesi bu metnin tamamını, olduğu gibi kopyalar.',
     detailsTitle: 'Şablon bilgileri',
