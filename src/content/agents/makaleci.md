@@ -7,6 +7,7 @@ summary: "Ham notlarını sohbete yapıştırırsın. Makaleci önce notları ok
 icon: pen
 character: capsule-orchid-headset
 order: 23
+draft: true
 keywords:
   - makale
   - yazı
