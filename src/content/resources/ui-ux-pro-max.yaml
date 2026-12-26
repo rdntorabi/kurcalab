@@ -1,0 +1,26 @@
+name: "UI/UX Pro Max"
+type: skill
+category: design
+icon: palette
+outcome: "Give your AI agent design rules for colours, fonts and layout."
+summary: "A design skill for coding agents. It looks at what you’re building and suggests a style, colours, fonts and page structure that fit together."
+goodFor:
+  - "A website that looks too generic"
+  - "Choosing colours and fonts without a designer"
+  - "Keeping the same look on every page"
+firstStep:
+  text: "In Claude Code, type these two commands, one after the other."
+  command: "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill"
+link: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
+maker: "Next Level Builder"
+license: "MIT"
+cost: free
+costNote: "The skill is free. Your coding agent may need a paid plan."
+worksWith: [claude, chatgpt, gemini]
+worksWithNote: "Made for coding agents: Claude Code, Codex CLI and Gemini CLI, among others."
+level: medium
+goodToKnow:
+  - "Its suggestions are a start. Check that your text is easy to read on a phone."
+keywords: ["design", "website", "colours", "fonts", "ui", "ux"]
+checked: 2026-12-26
+order: 12

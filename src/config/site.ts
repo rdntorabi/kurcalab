@@ -14,11 +14,10 @@ export const site = {
   adobeFontsKitId: '' as string,
   /** The agent shown in the panel next to the home page banner (slug). */
   spotlightAgent: 'content-planner' as string,
-  /** Order of "From idea to published": the agent and the verb for that step. */
-  workflow: [
-    { slug: 'content-planner', verb: 'Plan' },
-    { slug: 'scriptwriter', verb: 'Write' },
-    { slug: 'video-editor', verb: 'Cut' },
-    { slug: 'editor', verb: 'Polish' },
-  ],
+  /**
+   * Visitor counter (goatcounter.com, no cookies). Put your site code here: for
+   * https://kurcalab.goatcounter.com the code is 'kurcalab'. While empty, nothing is counted
+   * and no outside file is loaded.
+   */
+  goatcounterCode: '' as string,
 } as const;

@@ -1,0 +1,27 @@
+name: "Reuse Your Content"
+category: content-creation
+outcome: "Turn one finished piece into posts, a newsletter and natural-sounding text."
+summary: "You already have an article, a video or a talk. This set helps you share it in more places without starting again."
+need:
+  - "One finished piece: an article, a script or notes from a talk"
+  - "The two or three places where you really post"
+result: "Posts for your platforms and a newsletter issue, all from the same piece."
+steps:
+  - title: "Turn it into posts"
+    text: "Paste your piece into Content Repurposer and name your platforms."
+    use:
+      - { agent: content-repurposer }
+  - title: "Make a newsletter issue"
+    text: "Give the same piece to Newsletter Writer. It drafts three subject lines and the full text."
+    use:
+      - { agent: newsletter-writer }
+  - title: "Make it sound like you"
+    text: "Paste any part that sounds stiff into Natural Writer."
+    use:
+      - { agent: natural-writer }
+  - title: "Go further"
+    text: "If you use a coding agent, these skills add structure for emails, ads and launches."
+    use:
+      - { resource: marketing-skills, optional: true }
+keywords: ["repurpose", "posts", "newsletter", "social media"]
+order: 2

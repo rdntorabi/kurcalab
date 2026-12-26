@@ -116,6 +116,10 @@ const {
         return;
       }
 
+      // Count the copy if the visitor counter is on (src/config/site.ts). Only the page address is sent.
+      const counter = (window as { goatcounter?: { count?: (event: object) => void } }).goatcounter;
+      counter?.count?.({ path: `copy${location.pathname}`, title: 'Copy', event: true });
+
       button.dataset.state = 'copied';
       window.clearTimeout(timers.get(button));
       timers.set(

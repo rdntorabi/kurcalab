@@ -1,0 +1,26 @@
+name: "Context7"
+type: skill
+category: technology
+icon: book-open
+outcome: "Give your coding agent today’s documentation, not last year’s."
+summary: "AI assistants often know old versions of a code library. Context7 looks up the current documentation and gives it to your agent while it works."
+goodFor:
+  - "Apps that use a new or fast-changing library"
+  - "Fixing “this function doesn’t exist” errors"
+  - "Setting up a service from its official docs"
+firstStep:
+  text: "Install Node.js 22.13 or later. Then run this command and follow the questions."
+  command: "npx ctx7 setup"
+link: https://github.com/upstash/context7
+maker: "Upstash"
+license: "MIT"
+cost: mixed
+costNote: "You can start with a free API key. Check the website for higher limits."
+worksWith: [claude, chatgpt]
+worksWithNote: "The project offers buttons to add it to Claude and to ChatGPT, and it works with coding agents that support MCP."
+level: medium
+goodToKnow:
+  - "Anyone can add documentation to it, so check important code yourself."
+keywords: ["mcp", "documentation", "coding", "library", "api"]
+checked: 2026-12-26
+order: 10

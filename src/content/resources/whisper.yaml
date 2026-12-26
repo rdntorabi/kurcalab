@@ -1,0 +1,27 @@
+name: "Whisper"
+type: tool
+category: productivity
+icon: mic
+outcome: "Turn speech in audio and video files into text."
+summary: "OpenAI’s open-source speech recognition model. It runs on your own computer, handles many languages, and can translate speech into English."
+goodFor:
+  - "Captions for your videos"
+  - "Text from meeting recordings and voice notes"
+  - "Turning a talk into a first draft"
+firstStep:
+  text: "Install Python and FFmpeg first. Then run this command in your terminal."
+  command: "pip install -U openai-whisper"
+link: https://github.com/openai/whisper
+maker: "OpenAI"
+license: "MIT"
+cost: free
+costNote: "Free. It uses your own computer’s power."
+worksWith: [any]
+worksWithNote: "It runs on its own. Paste the text it makes into any chat."
+level: technical
+goodToKnow:
+  - "Bigger models are slower and need a stronger computer."
+  - "Check names and numbers: speech recognition makes mistakes."
+keywords: ["transcribe", "transcription", "captions", "subtitles", "audio", "speech to text", "meeting"]
+checked: 2026-12-26
+order: 2

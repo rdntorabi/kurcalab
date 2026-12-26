@@ -1,0 +1,27 @@
+name: "Gemini Notebook"
+type: tool
+category: research
+icon: book-open
+outcome: "Ask questions about your own documents and see where each answer comes from."
+summary: "Google’s research tool, formerly called NotebookLM. You add your sources, such as PDFs, websites and notes, and it answers from them."
+goodFor:
+  - "Reading a pile of reports for one topic"
+  - "Preparing for an exam or a meeting"
+  - "Comparing what several sources say"
+firstStep:
+  text: "Open the website, sign in with a Google account, and add two or three sources."
+  url: https://notebook.google.com/
+link: https://notebook.google.com/
+maker: "Google"
+license: "Closed source"
+cost: mixed
+costNote: "There is a free tier with limits, and paid plans with higher limits."
+worksWith: [any]
+worksWithNote: "It runs on its own, with Google’s Gemini models inside."
+level: easy
+goodToKnow:
+  - "Don’t upload private or client documents before you read Google’s privacy terms."
+  - "The limits change, so look at Google’s help page for today’s numbers."
+keywords: ["notebooklm", "sources", "pdf", "research", "study", "summary"]
+checked: 2026-12-26
+order: 4

@@ -1,0 +1,14 @@
+---
+import Library from '../../components/Library.astro';
+import PageHead from '../../components/PageHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { getItems } from '../../lib/library';
+
+const items = (await getItems()).filter((item) => item.type !== 'agent');
+---
+
+<BaseLayout title={t.meta.toolsTitle} description={t.meta.toolsDescription} current="tools">
+  <PageHead title={t.toolsPage.title} lead={t.toolsPage.lead} />
+  <Library items={items} title={t.home.filterAll} />
+</BaseLayout>

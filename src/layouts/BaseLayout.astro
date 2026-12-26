@@ -6,24 +6,27 @@ import Logo from '../components/Logo.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../config/site';
 import { t } from '../i18n';
-import { getLibrary } from '../lib/agents';
+import { getUsedCategories } from '../lib/library';
 
 interface Props {
   title: string;
   description: string;
   /** The item shown as active in the main menu. */
-  current?: 'library';
-  /** The category shown as active in the menu (on agent pages). */
+  current?: 'home' | 'sets' | 'agents' | 'tools';
+  /** The category shown as active in the menu (on agent and tool pages). */
   currentCategory?: string;
+  /** Preview image for links shared in chats and on social media (src/pages/og/). */
+  image?: string;
 }
 
-const { title, description, current, currentCategory } = Astro.props;
-const { groups } = await getLibrary();
+const { title, description, current, currentCategory, image = '/og/default.jpg' } = Astro.props;
+const categories = await getUsedCategories();
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const pages = [
-  { href: '/', icon: 'library', label: t.nav.library, page: 'library' },
-  { href: '/#examples', icon: 'file-text', label: t.nav.examples },
-  { href: '/#how-it-works', icon: 'route', label: t.nav.howItWorks },
+  { href: '/', icon: 'library', label: t.nav.home, page: 'home' },
+  { href: '/sets/', icon: 'route', label: t.nav.sets, page: 'sets' },
+  { href: '/agents/', icon: 'bot', label: t.nav.agents, page: 'agents' },
+  { href: '/tools/', icon: 'wrench', label: t.nav.tools, page: 'tools' },
   { href: '/#faq', icon: 'help', label: t.nav.faq },
 ];
 const year = new Date().getFullYear();
@@ -73,6 +76,11 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={site.locale} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={new URL(image, Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {
       site.adobeFontsKitId && (
@@ -107,13 +115,13 @@ const year = new Date().getFullYear();
           </ul>
 
           {
-            groups.length > 0 && (
+            categories.length > 0 && (
               <div class="nav-group">
                 <p class="nav-group__title" id="nav-categories">
                   {t.nav.categories}
                 </p>
                 <ul class="nav-list" role="list" aria-labelledby="nav-categories">
-                  {groups.map(({ category, agents }) => (
+                  {categories.map(({ category, count }) => (
                     <li>
                       <a
                         class="nav-link"
@@ -124,8 +132,8 @@ const year = new Date().getFullYear();
                         <Icon name={category.data.icon} />
                         <span>{category.data.name}</span>
                         <span class="nav-count">
-                          <span aria-hidden="true">{agents.length}</span>
-                          <span class="sr-only">({t.home.agentCount(agents.length)})</span>
+                          <span aria-hidden="true">{count}</span>
+                          <span class="sr-only">({t.home.itemCount(count)})</span>
                         </span>
                       </a>
                     </li>
@@ -169,11 +177,21 @@ const year = new Date().getFullYear();
         </main>
 
         <footer class="site-footer">
-          <p>{t.footer.disclaimer}</p>
+          <p>{t.footer.disclaimer} {site.goatcounterCode && t.footer.counter}</p>
           <p>© {year} {site.name}. {t.footer.mascot}</p>
         </footer>
       </div>
     </div>
+    {
+      site.goatcounterCode && (
+        <script
+          is:inline
+          async
+          data-goatcounter={`https://${site.goatcounterCode}.goatcounter.com/count`}
+          src="https://gc.zgo.at/count.js"
+        />
+      )
+    }
   </body>
 </html>
 

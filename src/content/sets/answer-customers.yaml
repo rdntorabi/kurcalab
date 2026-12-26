@@ -1,0 +1,23 @@
+name: "Answer Customers"
+category: customer-relations
+outcome: "Reply to questions, complaints and reviews without starting from zero."
+summary: "Drafts for the messages you don’t like writing, and a way to learn from your reviews. You always read a reply before you send it."
+need:
+  - "The customer’s message or your reviews"
+  - "What you can really offer: a refund, a new date, a discount"
+result: "Reply drafts you can check and send, and a list of what customers mention most."
+steps:
+  - title: "Answer one message"
+    text: "Paste the message into Reply Writer and say what you can offer."
+    use:
+      - { agent: reply-writer }
+  - title: "Work through your reviews"
+    text: "Paste your reviews into Review Keeper. It finds themes and drafts a reply to each one."
+    use:
+      - { agent: review-keeper }
+  - title: "Handle many messages"
+    text: "Do you get messages every day? The customer support plugin helps Claude sort them."
+    use:
+      - { resource: knowledge-work-plugins, optional: true }
+keywords: ["support", "complaint", "reviews", "messages", "email"]
+order: 6

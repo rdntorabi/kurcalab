@@ -1,0 +1,27 @@
+name: "Build a Website"
+category: copywriting
+outcome: "Get the message, the page text and a design direction for a simple site."
+summary: "Words come first, design second. You decide what to say, write the page, and then choose a look that fits."
+need:
+  - "What you offer, and to whom"
+  - "A website builder or a coding agent"
+result: "Page text that is ready to use, a design direction and a list of search fixes."
+steps:
+  - title: "Find your message"
+    text: "Positioning Guide helps you say who it’s for and what makes it different."
+    use:
+      - { agent: positioning-guide }
+  - title: "Write the page"
+    text: "Landing Page Writer turns that message into a page, with other headlines and buttons to choose from."
+    use:
+      - { agent: landing-page-writer }
+  - title: "Choose the look"
+    text: "With a coding agent, this skill suggests colours, fonts and a layout."
+    use:
+      - { resource: ui-ux-pro-max, optional: true }
+  - title: "Check it for search"
+    text: "Paste the text of an article or page into SEO Auditor and fix the most important points first."
+    use:
+      - { agent: seo-auditor }
+keywords: ["website", "landing page", "homepage", "seo", "design"]
+order: 5

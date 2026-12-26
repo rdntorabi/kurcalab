@@ -1,0 +1,17 @@
+---
+import PageHead from '../../components/PageHead.astro';
+import SetGrid from '../../components/SetGrid.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { getItems, getSets } from '../../lib/library';
+
+const [items, sets] = await Promise.all([getItems(), getSets()]);
+---
+
+<BaseLayout title={t.meta.setsTitle} description={t.meta.setsDescription} current="sets">
+  <PageHead title={t.sets.title} lead={t.sets.lead} />
+  <section class="section" aria-label={t.nav.sets}>
+    <h2 class="sr-only">{t.sets.all}</h2>
+    <SetGrid sets={sets} items={items} />
+  </section>
+</BaseLayout>

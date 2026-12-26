@@ -1,0 +1,28 @@
+name: "Sort Out Meetings and Documents"
+category: productivity
+outcome: "Turn recordings, notes and long files into decisions and tasks."
+summary: "For the day after a long meeting, or when you have a folder full of files to read."
+need:
+  - "Your notes, a recording or the documents"
+  - "Permission from the others if you record a meeting"
+result: "A clear record of decisions and tasks, and text you can search and reuse."
+steps:
+  - title: "Turn the recording into text"
+    text: "Whisper writes down what was said, on your own computer. Skip this if you have notes."
+    use:
+      - { resource: whisper, optional: true }
+  - title: "Write the record"
+    text: "Paste the notes into Note Taker. It lists decisions, tasks and open questions."
+    use:
+      - { agent: note-taker }
+  - title: "Read the long files"
+    text: "MarkItDown is enough for normal files. Docling is better for scans and tables."
+    use:
+      - { resource: markitdown, optional: true }
+      - { resource: docling, optional: true }
+  - title: "Ask your documents"
+    text: "Add the files to Gemini Notebook and ask what you need to know."
+    use:
+      - { resource: gemini-notebook, optional: true }
+keywords: ["meeting", "minutes", "notes", "pdf", "documents", "transcript"]
+order: 8

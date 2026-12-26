@@ -1,0 +1,32 @@
+name: "Build an App"
+category: technology
+outcome: "Move from a rough idea to a plan that a coding agent can follow."
+summary: "Most app projects go wrong before the first line of code. This set gets the plan right first, and then helps your coding agent build and check it."
+need:
+  - "An idea for a small app"
+  - "A coding agent such as Claude Code or Codex for the building steps"
+result: "An approved design, a step-by-step build plan, and an agent set up to follow it."
+steps:
+  - title: "Decide what it does"
+    text: "Planner asks you questions until the idea is clear. You approve the design."
+    use:
+      - { agent: planner }
+  - title: "Sketch the screens"
+    text: "Draw the main screens roughly. A simple sketch shows missing steps early."
+    use:
+      - { resource: excalidraw, optional: true }
+  - title: "Make the build plan"
+    text: "Give the approved design to Architect. It writes the plan in small steps."
+    use:
+      - { agent: architect }
+  - title: "Set up your coding agent"
+    text: "Superpowers makes it plan and test. Context7 gives it current documentation."
+    use:
+      - { resource: superpowers }
+      - { resource: context7, optional: true }
+  - title: "Check that it works"
+    text: "Playwright MCP lets your agent open the app and click through it like a visitor."
+    use:
+      - { resource: playwright-mcp, optional: true }
+keywords: ["app", "software", "coding", "saas", "mvp"]
+order: 4

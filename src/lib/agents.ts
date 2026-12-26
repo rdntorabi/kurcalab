@@ -22,19 +22,6 @@ export async function getCategories(): Promise<Category[]> {
   return categories.sort(byOrder);
 }
 
-/** Categories that have at least one agent, together with their agents. */
-export async function getLibrary() {
-  const [agents, categories] = await Promise.all([getPublishedAgents(), getCategories()]);
-  const groups = categories
-    .map((category) => ({
-      category,
-      agents: agents.filter((agent) => agent.data.category.id === category.id),
-    }))
-    .filter((group) => group.agents.length > 0);
-  const featured = agents.find((agent) => agent.data.featured) ?? agents[0];
-  return { agents, groups, featured };
-}
-
 export function getCategoryName(agent: Agent, categories: Category[]): string {
   return categories.find((c) => c.id === agent.data.category.id)?.data.name ?? agent.data.category.id;
 }

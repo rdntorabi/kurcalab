@@ -1,0 +1,33 @@
+name: "Make a Reel"
+category: content-creation
+outcome: "Go from an idea to a script, an edit plan and a finished video."
+summary: "Four agents take you from planning to polishing. Two optional tools help with captions and the edit itself."
+need:
+  - "A topic, or a goal for your account"
+  - "A phone to film with"
+  - "An editing app you already know, or HyperFrames"
+result: "A script, an editing plan and a caption that are ready for your last check."
+steps:
+  - title: "Plan what to post"
+    text: "Tell Content Planner about your account. Choose one idea from the plan for your first Reel."
+    use:
+      - { agent: content-planner }
+  - title: "Write the script"
+    text: "Give that idea to Scriptwriter. Read the script out loud and change what doesn’t sound like you."
+    use:
+      - { agent: scriptwriter }
+  - title: "Film and plan the edit"
+    text: "Film your clips and describe them to Video Editor. You get an edit plan, second by second."
+    use:
+      - { agent: video-editor }
+  - title: "Edit and add captions"
+    text: "Make the edit in your own app. Whisper can write down what you say, and HyperFrames can build titles and captions."
+    use:
+      - { resource: hyperframes, optional: true }
+      - { resource: whisper, optional: true }
+  - title: "Polish the caption"
+    text: "Paste your caption into Editor, so it’s clear and still in your voice."
+    use:
+      - { agent: editor }
+keywords: ["reels", "instagram", "tiktok", "shorts", "video"]
+order: 1

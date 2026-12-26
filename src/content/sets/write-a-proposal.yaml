@@ -1,0 +1,27 @@
+name: "Write a Proposal"
+category: marketing
+outcome: "Turn a client’s brief into a clear offer with a structure and a summary."
+summary: "Read the brief properly, decide your main points, then write. You add the prices and the promises yourself."
+need:
+  - "The client’s brief or your meeting notes"
+  - "Your prices, dates and past work"
+result: "A proposal outline and a one-page summary that you complete with your own numbers."
+steps:
+  - title: "Collect what the client said"
+    text: "Give your meeting notes to Note Taker, so no request gets lost."
+    use:
+      - { agent: note-taker }
+  - title: "Get the brief into text"
+    text: "If the brief is a long PDF or presentation, MarkItDown turns it into text for your chat."
+    use:
+      - { resource: markitdown, optional: true }
+  - title: "Build the proposal"
+    text: "Proposal Writer finds the main themes and drafts the outline and the summary."
+    use:
+      - { agent: proposal-writer }
+  - title: "Read it once more"
+    text: "Editor makes the text shorter and clearer. Check every number yourself."
+    use:
+      - { agent: editor }
+keywords: ["proposal", "offer", "quote", "client", "brief", "freelance"]
+order: 7

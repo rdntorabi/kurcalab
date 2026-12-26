@@ -38,6 +38,24 @@ function loadAgents() {
     });
 }
 
+/** Every built page. */
+function htmlFiles(folder) {
+  return readdirSync(folder, { recursive: true })
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => join(folder, file));
+}
+
+/** The names of the .yaml files in a content folder, with their text. */
+function loadYaml(folder) {
+  const dir = join(root, 'src', 'content', folder);
+  return readdirSync(dir)
+    .filter((file) => file.endsWith('.yaml') && !file.startsWith('_'))
+    .map((file) => ({ id: file.replace(/\.yaml$/, ''), raw: read(dir, file) }))
+    .filter(({ raw }) => !/^draft:\s*true\b/m.test(raw));
+}
+
+const resources = loadYaml('resources');
+const sets = loadYaml('sets');
 const agents = loadAgents();
 const published = agents.filter((a) => !a.draft);
 
@@ -45,11 +63,11 @@ test('the build output exists', () => {
   assert.ok(existsSync(join(dist, 'index.html')), 'Run `npm run build` first.');
 });
 
-test('home page: English, a one-sentence description and "View template" for every agent', () => {
+test('home page: English, one question as the headline and every agent has a card', () => {
   const html = read(dist, 'index.html');
   assert.match(html, /<html lang="en"/);
   const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '');
-  assert.equal(heading, 'Copy ready-made AI agents and run them in your own chat.');
+  assert.equal(heading, 'What do you want to do?');
   for (const agent of published) {
     assert.ok(html.includes(`href="/agents/${agent.slug}/"`), `${agent.slug} has no card`);
   }
@@ -147,10 +165,87 @@ test('old Turkish addresses lead to a page that exists', () => {
 test('no Turkish left in the published pages', () => {
   // Names of people in the examples are fine; Turkish function words are not.
   const turkish = /(?<![\p{L}’'])(ve|için|bir|şablon\p{L}*|ajan(?!s)\p{L}*|değil|kullanıcı\p{L}*)(?![\p{L}])/iu;
-  const pages = [join(dist, 'index.html'), join(dist, '404.html'), ...published.map((a) => join(dist, 'agents', a.slug, 'index.html'))];
+  const pages = htmlFiles(dist);
   for (const page of pages) {
     const text = decodeEntities(read(page).replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' '));
     const found = text.match(turkish);
     assert.ok(!found, `${page}: "${found?.[0]}"`);
   }
+});
+
+test('home page: every set, skill and tool has a card', () => {
+  const html = read(dist, 'index.html');
+  for (const { id } of sets) assert.ok(html.includes(`href="/sets/${id}/"`), `${id} has no card`);
+  for (const { id } of resources) assert.ok(html.includes(`href="/tools/${id}/"`), `${id} has no card`);
+});
+
+test('list pages show their own kind only', () => {
+  const cards = (page) => [...read(dist, page, 'index.html').matchAll(/data-item-card[^>]*data-type="(\w+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(cards('agents'))], ['agent']);
+  assert.equal(cards('agents').length, published.length);
+  assert.deepEqual([...new Set(cards('tools'))].sort(), ['skill', 'tool']);
+  assert.equal(cards('tools').length, resources.length);
+});
+
+for (const { id, raw } of resources) {
+  test(`${id}: cost, license, level, check date, official link and the exact command are shown`, () => {
+    const html = decodeEntities(read(dist, 'tools', id, 'index.html'));
+    const link = raw.match(/^link: (\S+)/m)[1];
+    assert.ok(html.includes(`href="${link}"`), 'the official link is missing');
+    for (const label of ['Cost', 'Works with', 'Level', 'License', 'Checked']) assert.match(html, new RegExp(`<dt[^>]*>${label}</dt>`));
+    assert.ok(html.includes('We haven’t tested it ourselves.'));
+    const command = raw.match(/^ {2}command: (".*")$/m);
+    if (command) assert.equal(html.match(/<pre id="command-text"[^>]*>([\s\S]*?)<\/pre>/)?.[1], JSON.parse(command[1]));
+  });
+}
+
+for (const { id, raw } of sets) {
+  test(`${id}: every step leads to a page that exists`, () => {
+    const html = read(dist, 'sets', id, 'index.html');
+    const used = [...raw.matchAll(/\{ (agent|resource): ([a-z0-9-]+)/g)];
+    assert.ok(used.length >= 2);
+    for (const [, kind, name] of used) {
+      const path = kind === 'agent' ? 'agents' : 'tools';
+      assert.ok(html.includes(`href="/${path}/${name}/"`), `${name} is not on the page`);
+      assert.ok(existsSync(join(dist, path, name, 'index.html')), `${name} has no page`);
+    }
+  });
+}
+
+test('every page has a title, a description, its own address and a preview image that exists', () => {
+  const titles = new Map();
+  for (const page of htmlFiles(dist)) {
+    const html = read(page);
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    assert.ok(title, page);
+    assert.ok(!titles.has(title), `${page} and ${titles.get(title)} have the same title`);
+    titles.set(title, page);
+    assert.match(html, /<meta name="description" content="[^"]{20,}/, page);
+    assert.match(html, /<link rel="canonical" href="https:\/\/kurcalab\.netlify\.app\//, page);
+    const image = html.match(/property="og:image" content="https:\/\/kurcalab\.netlify\.app([^"]+)"/)?.[1];
+    assert.ok(image && existsSync(join(dist, image)), `${page}: preview image ${image}`);
+  }
+});
+
+test('links inside the site lead to pages that exist', () => {
+  for (const page of htmlFiles(dist)) {
+    for (const [, href] of read(page).matchAll(/<a[^>]+href="(\/[^"#?]*)/g)) {
+      assert.ok(existsSync(join(dist, href, 'index.html')), `${page}: ${href}`);
+    }
+  }
+});
+
+test('sitemap and robots.txt list every page', () => {
+  const sitemap = read(dist, 'sitemap.xml');
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/kurcalab\.netlify\.app(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const built = htmlFiles(dist).filter((file) => file.endsWith('index.html'));
+  assert.equal(new Set(listed).size, listed.length);
+  assert.equal(listed.length, built.length);
+  for (const path of listed) assert.ok(existsSync(join(dist, path, 'index.html')), path);
+  assert.match(read(dist, 'robots.txt'), /Sitemap: https:\/\/kurcalab\.netlify\.app\/sitemap\.xml/);
+});
+
+test('the visitor counter loads only with a site code', () => {
+  const code = read(root, 'src', 'config', 'site.ts').match(/goatcounterCode: '([^']*)'/)[1];
+  assert.equal(read(dist, 'index.html').includes('gc.zgo.at'), code !== '');
 });

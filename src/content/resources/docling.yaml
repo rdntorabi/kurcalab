@@ -1,0 +1,27 @@
+name: "Docling"
+type: tool
+category: productivity
+icon: file-text
+outcome: "Pull text and tables out of difficult PDFs and scanned pages."
+summary: "An open-source document reader. It understands page layout, reading order and tables, and it can read scanned pages. It can work on your own computer without sending files away."
+goodFor:
+  - "Invoices, forms and reports with tables"
+  - "Scanned documents"
+  - "Files that must stay on your computer"
+firstStep:
+  text: "Install Python 3.10 or later. Then run this command in your terminal."
+  command: "pip install docling"
+link: https://github.com/docling-project/docling
+maker: "Docling project"
+license: "MIT"
+cost: free
+costNote: "Free."
+worksWith: [any]
+worksWithNote: "It runs on its own, and it can connect to any assistant that supports MCP."
+level: technical
+goodToKnow:
+  - "The models inside have their own licenses. Check them before you use it in a product."
+  - "Check important numbers against the original page."
+keywords: ["pdf", "ocr", "scan", "tables", "invoice", "documents"]
+checked: 2026-12-26
+order: 7

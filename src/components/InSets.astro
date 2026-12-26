@@ -1,0 +1,28 @@
+---
+/** On an agent, skill or tool page: the sets that use it. Shows nothing if there are none. */
+import SetGrid from './SetGrid.astro';
+import { t } from '../i18n';
+import { getItems, getSets, resolveSteps } from '../lib/library';
+
+interface Props {
+  itemId: string;
+}
+
+const items = await getItems();
+const sets = (await getSets()).filter((set) =>
+  resolveSteps(set, items).some((step) => step.items.some(({ item }) => item.id === Astro.props.itemId)),
+);
+---
+
+{
+  sets.length > 0 && (
+    <section class="section" aria-labelledby="in-sets-title">
+      <div class="section__head">
+        <h2 id="in-sets-title" class="section__title">
+          {t.sets.usedInTitle}
+        </h2>
+      </div>
+      <SetGrid sets={sets} items={items} />
+    </section>
+  )
+}

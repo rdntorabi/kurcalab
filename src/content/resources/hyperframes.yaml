@@ -1,0 +1,27 @@
+name: "HyperFrames"
+type: tool
+category: content-creation
+icon: clapperboard
+outcome: "Describe a video or bring your footage, and get an edit you can keep changing."
+summary: "An open-source video editor made for people and AI agents. You say what you want, and it builds a video project you can change down to the frame: a bigger title, a faster cut, new captions."
+goodFor:
+  - "Title cards, captions and short animated clips"
+  - "Editing footage you already shot"
+  - "Making several versions of one video"
+firstStep:
+  text: "Open the Studio in your browser and sign in with a free HeyGen account. There is nothing to install."
+  url: https://hyperframes.studio
+link: https://github.com/heygen-com/hyperframes
+maker: "HeyGen"
+license: "Apache-2.0"
+cost: mixed
+costNote: "The framework is free. The Studio has a free plan and a paid plan."
+worksWith: [claude, chatgpt, gemini]
+worksWithNote: "Works with Claude Code, Codex and Gemini CLI. There is also a beta connector for the Claude and ChatGPT chats; in ChatGPT it needs a Business, Enterprise or Edu workspace."
+level: easy
+goodToKnow:
+  - "Using it on your own computer needs Node.js and FFmpeg."
+  - "The free plan has a credit limit, so check the pricing page before a big project."
+keywords: ["video", "reels", "captions", "editing", "animation", "subtitles"]
+checked: 2026-12-26
+order: 1
