@@ -1,0 +1,38 @@
+title: "New Claude models, sound in ChatGPT and a 3D design tool"
+intro: "Claude got two new models, ChatGPT can now make sound, and Claude can design 3D parts. Meta also launched a way for AI helpers to plan with friends."
+news:
+  - title: "Anthropic launches two upgraded Claude models"
+    what: "Anthropic released two new Claude models. Opus 5.6 is aimed at long, complex jobs and at reading charts and diagrams. Sonnet 5.6 is aimed at everyday work like drafting reports and filling in forms. Paid plans get both, and the Free plan gets Sonnet 5.6."
+    why: "If you use Claude, you may see the new models in your model list. Enterprise accounts have their own start rules, so ask your admin there."
+    source: "Claude changelog"
+    url: https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6
+    date: 2026-12-21
+  - title: "ChatGPT can now add sound to projects"
+    what: "ChatGPT can now make audio from a written request: noises, atmosphere, music without singing, or spoken voice. You can put it on top of a project you already have. OpenAI says it is rolling out to paid plans on web and desktop, and ChatGPT needs higher reasoning for it."
+    why: "If you make videos, stories or presentations, you can try describing the sounds you want and see what comes back. Free plans are not included."
+    source: "ChatGPT release notes"
+    url: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+    date: 2026-12-23
+  - title: "Claude 3D Builds opens in beta for paid plans"
+    what: "Tell Claude what you want to make, or start from a photo, sketch or CAD file, and it builds a 3D model that you can adjust. It can simulate the part and export files for 3D printing. This is a beta for Pro, Max and Ultra plans. Anthropic says the strength test is only an estimate."
+    why: "If you design small parts or crafts, you may get a quick first version. Anything that carries weight or touches safety still needs a real-life check."
+    source: "Claude changelog"
+    url: https://claude.com/changelog/design-3d-parts-in-claude
+    date: 2026-12-21
+  - title: "ChatGPT can follow meetings and list action items"
+    what: "With everyone’s permission, ChatGPT can listen to your computer’s audio during a meeting, without joining as a participant. When you stop recording, it gives you notes and action items. OpenAI says it is rolling out to eligible Business and Enterprise users in the macOS desktop app."
+    why: "If you are on a Business plan, you may be able to skip writing minutes by hand. Ask everyone first, and on Enterprise an admin must switch it on."
+    source: "ChatGPT release notes"
+    url: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+    date: 2026-12-22
+  - title: "Meta lets personal AI helpers plan together"
+    what: "Meta added Muse Network, which links your Muse AI helper to the helpers of people you trust. They can match up schedules and send reminders for you. Meta says you pick the connections and what gets shared, and you can read their chat. Spaces can also be shared now."
+    why: "If you use Muse, it may save back-and-forth when planning trips or projects. Check what each connection is allowed to share."
+    source: "Meta"
+    url: https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/
+    date: 2026-12-21
+tools: [gemini-notebook, whisper, excalidraw]
+tryThis:
+  title: "Turn meeting notes into action items"
+  text: "Open the Note Taker agent and copy it into a new chat in the AI you use. Paste the rough notes from your last meeting, or a transcript. It gives you back a clear record of decisions, tasks and open questions. Check the names and dates before you share it."
+  use: { agent: note-taker }

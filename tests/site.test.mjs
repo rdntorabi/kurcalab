@@ -274,3 +274,23 @@ test('home page rules: sources and licenses are shown; nothing claims to be test
   assert.match(rules, /MIT|Apache-2\.0/);
   assert.ok(!/\btested\b/.test(rules.replaceAll('We haven’t tested it ourselves.', '')));
 });
+
+const digests = loadYaml('digests');
+
+test('weekly digest: in the menu once there is an issue, newest first', () => {
+  const menu = read(dist, 'index.html').match(/<header class="topbar"[\s\S]*?<\/header>/)?.[0] ?? '';
+  assert.equal(menu.includes('href="/digest/"'), digests.length > 0);
+  const listed = [...read(dist, 'digest', 'index.html').matchAll(/<a href="\/digest\/([\d-]+)\/"/g)].map((m) => m[1]);
+  assert.deepEqual(listed, digests.map(({ id }) => id).sort().reverse());
+});
+
+for (const { id, raw } of digests) {
+  test(`digest ${id}: every news item links to its source, every tool to its card`, () => {
+    const html = decodeEntities(read(dist, 'digest', id, 'index.html'));
+    const urls = [...raw.matchAll(/^\s+url: "?(https:\/\/[^"\s]+)/gm)].map((m) => m[1]);
+    assert.ok(urls.length >= 3 && urls.length <= 5);
+    for (const url of urls) assert.ok(html.includes(`href="${url}"`), url);
+    assert.equal([...html.matchAll(/data-item-card/g)].length, 3);
+    assert.ok(html.includes('We haven’t tried the products ourselves.'));
+  });
+}

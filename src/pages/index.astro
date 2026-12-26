@@ -1,4 +1,5 @@
 ---
+import DigestCard from '../components/DigestCard.astro';
 import Library from '../components/Library.astro';
 import SetGrid from '../components/SetGrid.astro';
 import Faq from '../components/home/Faq.astro';
@@ -10,9 +11,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 import { t } from '../i18n';
 import { getPublishedAgents } from '../lib/agents';
-import { getItems, getResources, getSets } from '../lib/library';
+import { getDigests, getItems, getResources, getSets } from '../lib/library';
 
-const [agents, items, sets, resources] = await Promise.all([getPublishedAgents(), getItems(), getSets(), getResources()]);
+const [agents, items, sets, resources, digests] = await Promise.all([
+  getPublishedAgents(),
+  getItems(),
+  getSets(),
+  getResources(),
+  getDigests(),
+]);
 const demo = agents.find((agent) => agent.id === site.demoAgent) ?? agents[0];
 ---
 
@@ -27,6 +34,16 @@ const demo = agents.find((agent) => agent.id === site.demoAgent) ?? agents[0];
   </section>
   <HowItWorks agent={demo} agents={agents} />
   <Rules agents={agents} resources={resources} />
+  {
+    digests.length > 0 && (
+      <section class="section" aria-labelledby="digest-title">
+        <div class="section__head section__head--center">
+          <h2 id="digest-title" class="section__title section__title--xl title-xl">{t.digest.title}</h2>
+        </div>
+        <DigestCard digest={digests[0]} />
+      </section>
+    )
+  }
   <Library items={items} title={t.home.libraryTitle} everything />
   <Faq />
 </BaseLayout>

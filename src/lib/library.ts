@@ -7,6 +7,7 @@ import { normalizeForSearch } from './search';
 
 export type Resource = CollectionEntry<'resources'>;
 export type JobSet = CollectionEntry<'sets'>;
+export type Digest = CollectionEntry<'digests'>;
 export type ItemType = 'agent' | 'skill' | 'tool';
 
 export interface LibraryItem {
@@ -40,6 +41,15 @@ export async function getResources(): Promise<Resource[]> {
 export async function getSets(): Promise<JobSet[]> {
   return (await getCollection('sets', visible)).sort(byOrder);
 }
+
+/** The weekly digests, newest first. */
+export async function getDigests(): Promise<Digest[]> {
+  return (await getCollection('digests', visible)).sort((a, b) => b.id.localeCompare(a.id));
+}
+
+export const digestHref = (digest: Digest) => `/digest/${digest.id}/`;
+export const longDate = (day: Date | string) =>
+  new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(day));
 
 export const resourceHref = (resource: Resource) => `/tools/${resource.id}/`;
 export const setHref = (set: JobSet) => `/sets/${set.id}/`;
@@ -122,4 +132,24 @@ export function resolveSteps(set: JobSet, items: LibraryItem[]): SetStep[] {
 /** The agents of a set, once each, in the order of the steps. */
 export function setAgents(steps: SetStep[]): Agent[] {
   return [...new Set(steps.flatMap((step) => step.items.flatMap(({ item }) => (item.agent ? [item.agent] : []))))];
+}
+
+/** The three tool cards of a digest and the page behind "Try this". A name that isn't in the library stops the build. */
+export function resolveDigest(digest: Digest, items: LibraryItem[], sets: JobSet[]) {
+  const missing = (name: string) => new Error(`Digest "${digest.id}": "${name}" is not in the library.`);
+  const tools = digest.data.tools.map((id) => {
+    const item = items.find((i) => i.id === id && i.type !== 'agent');
+    if (!item) throw missing(id);
+    return item;
+  });
+  const { use } = digest.data.tryThis;
+  if ('set' in use) {
+    const set = sets.find((s) => s.id === use.set);
+    if (!set) throw missing(use.set);
+    return { tools, target: { name: set.data.name, href: setHref(set) } };
+  }
+  const id = 'agent' in use ? use.agent : use.resource;
+  const item = items.find((i) => i.id === id && ('agent' in use ? i.type === 'agent' : i.type !== 'agent'));
+  if (!item) throw missing(id);
+  return { tools, target: { name: item.name, href: item.href } };
 }

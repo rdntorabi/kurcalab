@@ -1,0 +1,205 @@
+---
+import Icon from '../../components/Icon.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { getDigests, getItems, getSets, longDate, resolveDigest, type Digest } from '../../lib/library';
+
+export async function getStaticPaths() {
+  return (await getDigests()).map((digest) => ({ params: { date: digest.id }, props: { digest } }));
+}
+
+interface Props {
+  digest: Digest;
+}
+
+const { digest } = Astro.props;
+const { title, intro, news, tryThis } = digest.data;
+const { tools, target } = resolveDigest(digest, ...(await Promise.all([getItems(), getSets()])));
+const day = longDate(digest.id);
+---
+
+<BaseLayout title={t.meta.digestTitle(day)} description={`${title}. ${intro}`} current="digest">
+  <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
+    <ol role="list">
+      <li><a href="/digest/">{t.nav.digest}</a></li>
+      <li><span aria-current="page">{day}</span></li>
+    </ol>
+  </nav>
+
+  <header class="head">
+    <p class="head__date">{t.digest.title} · <time datetime={digest.id}>{day}</time></p>
+    <h1 class="head__title title-xl">{title}</h1>
+    <p class="head__intro">{intro}</p>
+  </header>
+
+  <section class="section" aria-labelledby="news-title">
+    <h2 id="news-title" class="section__title">{t.digest.newsTitle}</h2>
+    <div class="news">
+      {
+        news.map((item) => (
+          <article class="news__item">
+            <h3 class="news__title">{item.title}</h3>
+            <div class="news__copy">
+              <p>{item.what}</p>
+              <p>
+                <strong>{t.digest.why}</strong> {item.why}
+              </p>
+              <p class="news__source">
+                <a href={item.url} rel="noopener">
+                  {t.digest.readSource(item.source)} <Icon name="external-link" />
+                </a>
+                <time datetime={item.date.toISOString().slice(0, 10)}>{longDate(item.date)}</time>
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="note">{t.digest.note}</p>
+  </section>
+
+  <section class="section" aria-labelledby="tools-title">
+    <h2 id="tools-title" class="section__title">{t.digest.toolsTitle}</h2>
+    <ul class="tools" role="list">
+      {tools.map((item) => <li><ItemCard item={item} /></li>)}
+    </ul>
+  </section>
+
+  <section class="section try panel" aria-labelledby="try-title">
+    <div class="try__copy">
+      <h2 id="try-title" class="try__label">{t.digest.tryTitle}</h2>
+      <p class="try__title">{tryThis.title}</p>
+      <p class="try__text">{tryThis.text}</p>
+    </div>
+    <a class="btn btn--primary btn--lg" href={target.href}>{t.digest.open(target.name)}</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 52rem;
+    padding-top: var(--space-4);
+  }
+
+  .head__date {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .head__title {
+    font-size: var(--text-3xl);
+    line-height: 1.06;
+  }
+
+  .head__intro {
+    max-width: var(--prose-max);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+  }
+
+  .news {
+    margin-top: var(--space-4);
+  }
+
+  .news__item {
+    display: grid;
+    gap: var(--space-3) var(--space-10);
+    padding-block: var(--space-6);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .news__title {
+    font-size: var(--text-lg);
+  }
+
+  .news__copy {
+    display: grid;
+    gap: var(--space-3);
+    max-width: var(--prose-max);
+    color: var(--color-text-muted);
+  }
+
+  .news__copy strong {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .news__source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-4);
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .news__source a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+  }
+
+  .news__source :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .note {
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-5);
+    list-style: none;
+  }
+
+  .try {
+    display: grid;
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-5) var(--space-10);
+    padding: clamp(var(--space-6), 3.5vw, var(--space-10));
+    background: var(--gradient-glow), var(--color-surface);
+  }
+
+  .try__copy {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .try__label {
+    color: var(--color-accent-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    letter-spacing: 0;
+  }
+
+  .try__title {
+    font-size: var(--text-xl);
+    font-weight: var(--weight-display);
+    line-height: var(--leading-tight);
+  }
+
+  .try__text {
+    max-width: var(--prose-max);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 56rem) {
+    .news__item {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .try {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+</style>

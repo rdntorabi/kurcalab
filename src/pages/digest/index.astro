@@ -1,0 +1,27 @@
+---
+import DigestCard from '../../components/DigestCard.astro';
+import PageHead from '../../components/PageHead.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { getDigests } from '../../lib/library';
+
+const digests = await getDigests();
+---
+
+<BaseLayout title={t.meta.digestsTitle} description={t.meta.digestsDescription} current="digest">
+  <PageHead title={t.digest.title} lead={t.digest.lead} />
+  <section class="section" aria-label={t.digest.all}>
+    <h2 class="sr-only">{t.digest.all}</h2>
+    <ul class="digests" role="list">
+      {digests.map((digest) => <li><DigestCard digest={digest} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .digests {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+  }
+</style>

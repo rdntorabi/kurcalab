@@ -5,6 +5,7 @@
  * - Agents:      src/content/agents/<slug>.md  (one file = one agent)
  * - Resources:   src/content/resources/<slug>.yaml  (one file = one skill or tool card)
  * - Sets:        src/content/sets/<slug>.yaml  (one job, with its agents, skills and tools in order)
+ * - Digests:     src/content/digests/<YYYY-MM-DD>.yaml  (the week in AI; the file name is the day it came out)
  *
  * The frontmatter fields of an agent file must match the schema below; the body
  * is the whole template (the instructions) that the visitor copies.
@@ -205,4 +206,39 @@ const sets = defineCollection({
   }),
 });
 
-export const collections = { categories, agents, resources, sets };
+const libraryItem = z.union([
+  z.strictObject({ agent: z.string() }),
+  z.strictObject({ resource: z.string() }),
+  z.strictObject({ set: z.string() }),
+]);
+
+const digests = defineCollection({
+  loader: glob({ pattern: '[0-9]*.yaml', base: './src/content/digests' }),
+  schema: z.object({
+    /** The most useful news of the week, as a headline. */
+    title: z.string().min(10).max(70),
+    intro: z.string().min(20),
+    news: z
+      .array(
+        z.object({
+          title: z.string().min(10),
+          /** In our own words; never copied from the article. */
+          what: z.string(),
+          /** What it means for someone who uses AI for everyday work. */
+          why: z.string(),
+          source: z.string(),
+          url: z.url(),
+          /** The day the source published it. */
+          date: z.coerce.date(),
+        }),
+      )
+      .min(3)
+      .max(5),
+    /** File names of three skill or tool cards. A wrong or hidden one stops the build (src/lib/library.ts). */
+    tools: z.array(z.string()).length(3),
+    tryThis: z.object({ title: z.string(), text: z.string(), use: libraryItem }),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { categories, agents, resources, sets, digests };
