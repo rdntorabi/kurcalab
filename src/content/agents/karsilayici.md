@@ -7,6 +7,7 @@ summary: "Uygulamanı ya da SaaS ürününü anlatırsın. Karşılayıcı, yeni
 icon: wrench
 character: cloud-lime-quill
 order: 24
+draft: true
 keywords:
   - onboarding
   - karşılama
