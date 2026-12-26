@@ -21,7 +21,7 @@ npm run dev      # http://localhost:4321
 | `npm run check` | Checks types and the content schema. |
 | `npm run verify` | Check + build + tests (run it before publishing). |
 
-The site is hosted on Netlify; any other static host works too.
+The site is hosted on Cloudflare: every change on `main` goes live by itself. `netlify.toml` only forwards the old address, kurcalab.netlify.app.
 
 ## Adding an agent
 
