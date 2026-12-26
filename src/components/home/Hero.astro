@@ -67,6 +67,15 @@ const { spotlight } = Astro.props;
     transform: translateX(-56%);
   }
 
+  /* Geniş ekranda karakter kendi sütununda kalır; başlığın üstüne binmez. */
+  @media (min-width: 48rem) {
+    .banner__art :global(.hero__character) {
+      top: auto;
+      bottom: -9%;
+      height: min(100%, 26rem);
+    }
+  }
+
   .spotlight {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
