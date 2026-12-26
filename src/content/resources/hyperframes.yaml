@@ -3,7 +3,7 @@ type: tool
 category: content-creation
 icon: clapperboard
 outcome: "Describe a video or bring your footage, and get an edit you can keep changing."
-summary: "An open-source video editor made for people and AI agents. You say what you want, and it builds a video project you can change down to the frame: a bigger title, a faster cut, new captions."
+summary: "An open-source video editor that you and your AI agent can share. Tell it what the video should show. It builds the first version, and you ask for small changes until it fits."
 goodFor:
   - "Title cards, captions and short animated clips"
   - "Editing footage you already shot"
