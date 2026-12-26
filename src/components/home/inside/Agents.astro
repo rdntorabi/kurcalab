@@ -48,15 +48,19 @@ const [first] = agents;
 </article>
 
 <script>
+  import { rise } from '../../../lib/motion';
+
   const card = document.querySelector<HTMLElement>('[data-cast]')!;
   const faces = card.querySelectorAll<HTMLAnchorElement>('.cast__face');
   const name = card.querySelector('[data-cast-name]')!;
   const line = card.querySelector('[data-cast-line]')!;
   for (const face of faces) {
     const show = () => {
+      if (face.hasAttribute('data-on')) return;
       for (const other of faces) other.toggleAttribute('data-on', other === face);
       name.textContent = face.dataset.name!;
       line.textContent = face.dataset.line!;
+      rise(line.parentElement!);
     };
     face.addEventListener('pointerenter', show);
     face.addEventListener('focus', show);

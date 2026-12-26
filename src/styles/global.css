@@ -149,7 +149,8 @@ button {
   cursor: pointer;
   transition:
     background-color var(--duration-fast) var(--ease-out),
-    border-color var(--duration-fast) var(--ease-out);
+    border-color var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
 }
 
 .btn:hover {
@@ -476,6 +477,8 @@ button {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
@@ -500,7 +503,14 @@ button {
   transition:
     border-color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
-    color var(--duration-fast) var(--ease-out);
+    color var(--duration-fast) var(--ease-out),
+    scale var(--duration-fast) var(--ease-out);
+}
+
+/* A pressed button dips. */
+.btn:active,
+.chip:active {
+  scale: 0.97;
 }
 
 .chip:hover {
@@ -513,4 +523,70 @@ button {
   border-color: var(--color-accent);
   background: var(--color-accent-soft);
   color: var(--color-text);
+}
+
+/* ---- Hidden means hidden, also where a component sets its own display. ---- */
+[hidden] {
+  display: none !important;
+}
+
+/* ---- Glide: one highlight that moves to the chosen item (src/lib/motion.ts). Without JavaScript the items show it themselves. ---- */
+[data-glide] {
+  position: relative;
+  isolation: isolate;
+}
+
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    translate var(--duration-base) var(--ease-out),
+    width var(--duration-base) var(--ease-out),
+    height var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
+    opacity var(--duration-fast) var(--ease-out);
+}
+
+.glide[data-on] {
+  opacity: 1;
+}
+
+/* Chips have a surface of their own, so the highlight lies over them and carries the edge. */
+.glide:has(~ .chip) {
+  z-index: 1;
+  border-color: var(--color-accent);
+}
+
+[data-gliding] > .chip[aria-pressed='true'] {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+/* ---- Unfold: an answer opens to its height. Browsers that can't do this simply open it. ---- */
+@supports selector(::details-content) and (interpolate-size: allow-keywords) {
+  .unfold {
+    interpolate-size: allow-keywords;
+  }
+
+  .unfold::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height var(--duration-move) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      content-visibility var(--duration-move) allow-discrete;
+  }
+
+  .unfold[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
 }

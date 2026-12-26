@@ -11,7 +11,7 @@ const { id } = Astro.props;
 ---
 
 <div class="results" data-finder-box hidden>
-  <div class="results__list" id={id} role="listbox" aria-label={t.finder.title} data-finder-list></div>
+  <div class="results__list" id={id} role="listbox" aria-label={t.finder.title} data-finder-list data-glide="hover"></div>
   <p class="results__status" role="status" data-finder-status></p>
 </div>
 <template>
@@ -31,8 +31,17 @@ const { id } = Astro.props;
 
 {/* Global: the rows are made by the script. */}
 <style is:global>
-  .results[hidden] {
-    display: none;
+  /* Opens once; while the visitor types on, the list stays still. */
+  .results:not([hidden]) {
+    transform-origin: 50% 0;
+    animation: results-in var(--duration-base) var(--ease-out);
+  }
+
+  @keyframes results-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
   }
 
   .results__list {
@@ -56,13 +65,12 @@ const { id } = Astro.props;
     text-decoration: none;
   }
 
-  .result:hover,
-  .result[aria-selected='true'] {
+  .results .glide {
     background: var(--color-surface-hover);
   }
 
-  .result[aria-selected='true'] {
-    box-shadow: inset 0 0 0 1px var(--color-accent);
+  .results .glide[data-on='chosen'] {
+    border-color: var(--color-accent);
   }
 
   .result__face {

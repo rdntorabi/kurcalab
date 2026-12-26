@@ -148,19 +148,39 @@ const {
     align-items: center;
     justify-content: center;
     gap: var(--space-2);
-    transition: opacity var(--duration-base) var(--ease-out);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      filter var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
   }
 
+  /* One label leaves upwards, the other comes from below. */
   .copy-btn__state--done {
     opacity: 0;
+    filter: blur(3px);
+    transform: translateY(35%);
   }
 
   .copy-btn[data-state='copied'] .copy-btn__state--idle {
     opacity: 0;
+    filter: blur(3px);
+    transform: translateY(-35%);
   }
 
   .copy-btn[data-state='copied'] .copy-btn__state--done {
     opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .copy-btn[data-state='copied'] .copy-btn__state--done :global(svg) {
+    animation: tick 360ms var(--ease-spring);
+  }
+
+  @keyframes tick {
+    from {
+      transform: scale(0.4) rotate(-12deg);
+    }
   }
 
   .copy-btn[data-state='copied']:not(.btn--primary) {

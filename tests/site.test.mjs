@@ -294,3 +294,15 @@ for (const { id, raw } of digests) {
     assert.ok(html.includes('We haven’t tried the products ourselves.'));
   });
 }
+
+test('motion: hidden parts stay hidden, and "reduce motion" stops everything', () => {
+  const css = readdirSync(join(dist, '_astro'))
+    .filter((file) => file.endsWith('.css'))
+    .map((file) => read(dist, '_astro', file))
+    .join('\n');
+  assert.match(css, /\[hidden\]\s*\{\s*display:\s*none\s*!important/);
+  assert.match(css, /prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?animation-delay:\s*0s\s*!important/);
+  // The build tool must not drop the parts that need a new browser.
+  assert.match(css, /::details-content/);
+  assert.match(css, /@starting-style/);
+});
