@@ -1,150 +1,277 @@
 ---
-/** First row of the home page: the banner and the featured agent next to it (src/config/site.ts → spotlightAgent). */
-import AgentScene from '../AgentScene.astro';
+/**
+ * First screen: one question, and a box to answer it in. The woodpecker sits on the box and pecks while you type.
+ * The faint text behind it is made of the words of our own agent templates.
+ */
 import Character from '../Character.astro';
+import FinderResults from '../FinderResults.astro';
+import Icon from '../Icon.astro';
 import { t } from '../../i18n';
-import { agentHref, type Agent } from '../../lib/agents';
+import type { Agent } from '../../lib/agents';
 
 interface Props {
-  spotlight?: Agent;
+  agents: Agent[];
 }
 
-const { spotlight } = Astro.props;
+const texture = Astro.props.agents
+  .map((agent) => (agent.body ?? '').slice(0, 900))
+  .join(' ')
+  .replace(/[#*`>\s]+/g, ' ')
+  .slice(0, 7000);
 ---
 
-<div class:list={[{ 'lead-row': spotlight }]}>
-  <section class="banner on-dark" aria-labelledby="hero-title">
-    <div class="banner__copy">
-      <h1 id="hero-title" class="banner__title hero__title">{t.home.title}</h1>
-      <p class="banner__text">{t.home.lead}</p>
-      <div class="banner__actions">
-        <a class="btn btn--primary btn--lg" href="#sets">{t.home.explore}</a>
-        <a class="btn btn--lg" href="#library">{t.home.browse}</a>
-      </div>
-    </div>
-    <div class="banner__art">
-      <Character pose="side" class="hero__character" alt={t.home.characterAlt} eager sizes="(min-width: 48rem) 380px, 60vw" />
-    </div>
-  </section>
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero__texture" data-text={texture} aria-hidden="true"></div>
+  <h1 id="hero-title" class="hero__title title-xl">{t.home.title}</h1>
+  <p class="hero__lead">{t.home.lead}</p>
 
-  {
-    spotlight && (
-      <aside class="spotlight panel" aria-labelledby="spotlight-name">
-        <div class="spotlight__art">
-          <AgentScene agent={spotlight} sizes="260px" eager />
-          <span class="spotlight__badge">{t.home.spotlightBadge}</span>
-        </div>
-        <div class="spotlight__body">
-          <h2 id="spotlight-name" class="spotlight__name">{spotlight.data.name}</h2>
-          <p class="spotlight__outcome">{spotlight.data.outcome}</p>
-          <div class="spotlight__actions">
-            <a class="btn btn--secondary btn--block" href={agentHref(spotlight)}>
-              {t.card.inspect}
-              <span class="sr-only">: {spotlight.data.name}</span>
-            </a>
-            <a class="btn btn--block" href={`${agentHref(spotlight)}#example`}>
-              {t.home.seeExample}
-              <span class="sr-only">: {spotlight.data.name}</span>
-            </a>
-          </div>
-        </div>
-      </aside>
-    )
+  <form class="ask" role="search" action="/#library" data-finder data-ask>
+    <div class="ask__perch">
+      <Character pose="side" class="hero__character" alt={t.home.characterAlt} eager sizes="130px" />
+    </div>
+    <div class="ask__field">
+      <input
+        class="ask__input"
+        type="text"
+        role="combobox"
+        aria-label={t.finder.label}
+        aria-expanded="false"
+        aria-controls="ask-results"
+        aria-autocomplete="list"
+        autocomplete="off"
+        enterkeyhint="go"
+        placeholder={t.home.askPlaceholder}
+        data-finder-input
+      />
+      <button class="btn btn--primary btn--lg ask__go" type="submit">
+        <Icon name="search" />
+        <span>{t.finder.submit}</span>
+      </button>
+    </div>
+    <div class="ask__drop"><FinderResults id="ask-results" /></div>
+  </form>
+
+  <p class="hero__examples">
+    <span id="examples-label">{t.home.askExamplesLabel}</span>
+    {
+      t.home.askExamples.map((example) => (
+        <button type="button" class="chip" data-example>
+          {example}
+        </button>
+      ))
+    }
+  </p>
+</section>
+
+<script>
+  import { setupFinder } from '../../lib/finder';
+
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  const form = hero.querySelector<HTMLFormElement>('[data-ask]')!;
+  const bird = hero.querySelector<HTMLElement>('.hero__character')!;
+  const { input, update } = setupFinder(form);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  let pecking: Animation | undefined;
+  const peck = () => {
+    if (still.matches || pecking?.playState === 'running') return;
+    pecking = bird.animate(
+      [
+        { transform: 'rotate(0)' },
+        { transform: 'rotate(24deg) translateY(2%)', offset: 0.45, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+        { transform: 'rotate(0)' },
+      ],
+      { duration: 190, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
+    );
+  };
+  input.addEventListener('input', peck);
+
+  for (const example of hero.querySelectorAll<HTMLButtonElement>('[data-example]')) {
+    example.addEventListener('click', () => {
+      input.value = example.textContent!.trim();
+      input.focus();
+      peck();
+      void update();
+    });
   }
-</div>
+
+  if (matchMedia('(hover: hover)').matches) {
+    hero.addEventListener(
+      'pointermove',
+      (event) => {
+        const box = hero.getBoundingClientRect();
+        hero.style.setProperty('--px', `${event.clientX - box.left}px`);
+        hero.style.setProperty('--py', `${event.clientY - box.top}px`);
+      },
+      { passive: true },
+    );
+  }
+</script>
 
 <style>
-  .hero__title {
-    max-width: 20ch;
+  .hero {
+    --px: 50%;
+    --py: 40%;
+    position: relative;
+    z-index: 1; /* the results lie over the cards below */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: clamp(2.5rem, 9vh, 6.5rem) 0 clamp(2rem, 6vh, 4rem);
+    text-align: center;
   }
 
-  /* The character runs off the bottom edge of the banner; no disc or frame. */
-  .banner__art :global(.hero__character) {
+  .hero__texture {
     position: absolute;
-    left: 50%;
-    top: 9%;
-    height: 100%;
-    transform: translateX(-56%);
+    inset: -7rem calc(50% - 50vw) 0;
+    z-index: -1;
+    overflow: hidden;
+    font: 0.8125rem/1.7 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-align: left;
+    mask-image: radial-gradient(60% 62% at 50% 52%, transparent 30%, #000 100%), linear-gradient(#000 62%, transparent);
+    mask-composite: intersect;
+    pointer-events: none;
+    user-select: none;
   }
 
-  /* On wide screens the character stays in its own column and never covers the headline. */
-  @media (min-width: 48rem) {
-    .banner__art :global(.hero__character) {
-      top: auto;
-      bottom: -9%;
-      height: min(100%, 26rem);
+  .hero__texture::before,
+  .hero__texture::after {
+    content: attr(data-text);
+    content: attr(data-text) / '';
+    position: absolute;
+    inset: 0;
+    color: var(--color-texture);
+    word-break: break-all;
+  }
+
+  .hero__texture::after {
+    color: var(--color-texture-lit);
+    mask-image: radial-gradient(13rem circle at calc(var(--px) + 50vw - 50%) calc(var(--py) + 7rem), #000, transparent);
+    opacity: 0;
+    transition: opacity var(--duration-slow) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .hero:hover .hero__texture::after {
+      opacity: 1;
     }
   }
 
-  .spotlight {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    overflow: hidden;
+  .hero__title {
+    max-width: 13ch;
+    font-size: var(--text-hero);
+    line-height: 1;
   }
 
-  .spotlight__art {
+  .hero__lead {
+    max-width: 35rem;
+    margin-top: var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-md);
+  }
+
+  /* ---- Ask box ---- */
+  .ask {
     position: relative;
-    min-height: 11rem;
+    width: min(100%, 42rem);
+    margin-top: clamp(5.5rem, 13vh, 7.5rem);
   }
 
-  .spotlight__art :global(.scene) {
+  .ask__perch {
     position: absolute;
-    inset: 0;
-    padding: var(--space-5);
+    bottom: calc(100% - 3px);
+    left: clamp(1.25rem, 6%, 2.5rem);
   }
 
-  .spotlight__badge {
-    position: absolute;
-    top: var(--space-3);
-    left: var(--space-3);
-    padding: 0.125rem var(--space-2);
-    border-radius: var(--radius-sm);
-    background: var(--brand-ink);
-    color: var(--brand-lavender);
-    font-size: var(--text-xs);
-    font-weight: var(--weight-medium);
+  .ask__perch :global(.hero__character) {
+    width: auto;
+    height: clamp(5rem, 13vh, 7rem);
+    transform-origin: 48% 96%;
   }
 
-  .spotlight__body {
-    display: grid;
-    gap: var(--space-1);
-    padding: var(--space-4);
+  .ask__field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-header);
+    backdrop-filter: blur(16px);
+    transition: border-color var(--duration-base) var(--ease-out);
   }
 
-  .spotlight__name {
+  .ask__field:hover {
+    border-color: var(--color-accent);
+  }
+
+  .ask__field:focus-within {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 4px var(--color-accent-soft);
+  }
+
+  .ask__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 3.25rem;
+    padding-inline: var(--space-4);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
     font-size: var(--text-lg);
   }
 
-  .spotlight__outcome {
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    line-height: var(--leading-snug);
+  .ask__input:focus {
+    outline: none;
+    box-shadow: none;
   }
 
-  .spotlight__actions {
-    display: grid;
+  .ask__input::placeholder {
+    color: var(--color-text-subtle);
+    opacity: 1;
+  }
+
+  .ask__go {
+    min-height: 3.25rem;
+  }
+
+  .ask__drop {
+    position: absolute;
+    inset: calc(100% + var(--space-2)) 0 auto;
+    z-index: var(--z-raised);
+  }
+
+  .ask__drop :global(.results) {
+    padding: var(--space-2) var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-solid);
+  }
+
+  .hero__examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
     gap: var(--space-2);
-    margin-top: var(--space-3);
+    margin-top: var(--space-5);
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
   }
 
-  @media (min-width: 40rem) and (max-width: 74.99rem) {
-    .spotlight {
-      grid-template: auto / 16rem minmax(0, 1fr);
+  @media (max-width: 40rem) {
+    .ask__go span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
 
-    .spotlight__actions {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  /* On phones the sets come right after the question: a smaller bird, and no spotlight (it is in the library). */
-  @media (max-width: 39.99rem) {
-    .banner__art {
-      min-height: 9rem;
-    }
-
-    .spotlight {
-      display: none;
+    .hero__examples > span {
+      width: 100%;
     }
   }
 </style>

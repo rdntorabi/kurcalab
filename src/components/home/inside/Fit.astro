@@ -1,0 +1,156 @@
+---
+/** A small counter: how much of the library fits what the visitor uses. Same rules as the library filters. */
+import Icon from '../../Icon.astro';
+import { t } from '../../../i18n';
+import type { LibraryItem } from '../../../lib/library';
+
+interface Props {
+  items: LibraryItem[];
+}
+
+const { items } = Astro.props;
+const x = t.home.inside;
+const { any, ...assistants } = t.assistants;
+const facts = items.map(({ worksWith, cost, level }) => ({ worksWith, cost, level }));
+// The first view: Claude, easy only.
+const start = items.filter(({ worksWith, level }) => level === 'easy' && (worksWith.includes('claude') || worksWith.includes('any'))).length;
+---
+
+<article class="card card--fit panel" data-lit data-fit={JSON.stringify(facts)}>
+  <h3 class="card__title">{x.fitTitle}</h3>
+  <p class="card__body">{x.fitBody}</p>
+
+  <div class="dial" style={`--share: ${start / items.length}`} data-dial>
+    <svg viewBox="0 0 120 120" aria-hidden="true">
+      <circle class="dial__track" cx="60" cy="60" r="52" pathLength="100"></circle>
+      <circle class="dial__value" cx="60" cy="60" r="52" pathLength="100"></circle>
+    </svg>
+    <p class="dial__text" role="status">
+      <strong data-fit-count>{start}</strong>
+      <span>{x.fitOf(items.length)}</span>
+    </p>
+  </div>
+
+  <div class="fit__row" role="group" aria-label={x.fitWith}>
+    {
+      Object.entries(assistants).map(([id, name], i) => (
+        <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-fit-with={id}>
+          {name}
+        </button>
+      ))
+    }
+  </div>
+  <div class="fit__row">
+    <button type="button" class="chip" aria-pressed="false" data-fit-cost>{x.fitFree}</button>
+    <button type="button" class="chip" aria-pressed="true" data-fit-level>{x.fitEasy}</button>
+  </div>
+  <a class="card__link fit__link" href="/?with=claude&level=easy#library" data-fit-link>
+    {x.fitLink}
+    <Icon name="arrow-right" />
+  </a>
+</article>
+
+<script>
+  interface Fact {
+    worksWith: string[];
+    cost: string;
+    level: string;
+  }
+  const card = document.querySelector<HTMLElement>('[data-fit]')!;
+  const facts = JSON.parse(card.dataset.fit!) as Fact[];
+  const assistants = card.querySelectorAll<HTMLButtonElement>('[data-fit-with]');
+  const free = card.querySelector<HTMLButtonElement>('[data-fit-cost]')!;
+  const easy = card.querySelector<HTMLButtonElement>('[data-fit-level]')!;
+  const pressed = (button: Element) => button.getAttribute('aria-pressed') === 'true';
+
+  const show = () => {
+    const assistant = Array.from(assistants).find(pressed)!.dataset.fitWith!;
+    const count = facts.filter(
+      (fact) =>
+        (fact.worksWith.includes(assistant) || fact.worksWith.includes('any')) &&
+        (!pressed(free) || fact.cost === 'free') &&
+        (!pressed(easy) || fact.level === 'easy'),
+    ).length;
+    card.querySelector('[data-fit-count]')!.textContent = String(count);
+    card.querySelector<HTMLElement>('[data-dial]')!.style.setProperty('--share', String(count / facts.length));
+    const params = new URLSearchParams({ with: assistant });
+    if (pressed(free)) params.set('cost', 'free');
+    if (pressed(easy)) params.set('level', 'easy');
+    card.querySelector<HTMLAnchorElement>('[data-fit-link]')!.href = `/?${params}#library`;
+  };
+
+  for (const button of assistants) {
+    button.addEventListener('click', () => {
+      for (const other of assistants) other.setAttribute('aria-pressed', String(other === button));
+      show();
+    });
+  }
+  for (const button of [free, easy]) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-pressed', String(!pressed(button)));
+      show();
+    });
+  }
+</script>
+
+<style>
+  .dial {
+    position: relative;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    margin-block: var(--space-5);
+  }
+
+  .dial svg {
+    width: min(100%, 11.5rem);
+    transform: rotate(-90deg);
+  }
+
+  .dial circle {
+    fill: none;
+    stroke-width: 7;
+  }
+
+  .dial__track {
+    stroke: var(--color-surface-hover);
+  }
+
+  .dial__value {
+    stroke: var(--brand-violet);
+    stroke-dasharray: 100;
+    stroke-dashoffset: calc(100 - 100 * var(--share));
+    transition: stroke-dashoffset var(--duration-slow) var(--ease-out);
+  }
+
+  .dial__text {
+    position: absolute;
+    display: grid;
+    text-align: center;
+  }
+
+  .dial__text strong {
+    font-size: 2.75rem;
+    font-weight: var(--weight-light);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .dial__text span {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  .fit__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .bento .fit__link {
+    margin-top: var(--space-1);
+  }
+</style>

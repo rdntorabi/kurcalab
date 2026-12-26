@@ -1,0 +1,123 @@
+---
+/** Every agent's face; the one you point at shows a line from its example. */
+import AgentAvatar from '../../AgentAvatar.astro';
+import Icon from '../../Icon.astro';
+import { t } from '../../../i18n';
+import { agentHref, type Agent } from '../../../lib/agents';
+
+interface Props {
+  agents: Agent[];
+}
+
+const { agents } = Astro.props;
+const line = (agent: Agent) => agent.data.example.highlight ?? agent.data.outcome;
+const [first] = agents;
+---
+
+<article class="card card--agents panel" data-lit data-cast>
+  <h3 class="card__title">{t.home.inside.agentsTitle}</h3>
+  <p class="card__body">{t.home.inside.agentsBody(agents.length)}</p>
+
+  <ul class="cast" role="list">
+    {
+      agents.map((agent, i) => (
+        <li>
+          <a
+            class="cast__face"
+            href={agentHref(agent)}
+            aria-label={agent.data.name}
+            data-name={agent.data.name}
+            data-line={line(agent)}
+            data-on={i === 0 ? '' : undefined}
+          >
+            <AgentAvatar agent={agent} sizes="64px" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="line" aria-hidden="true">
+    <strong data-cast-name>{first.data.name}</strong>
+    <p data-cast-line>{line(first)}</p>
+  </div>
+  <a class="card__link" href="/agents/">
+    {t.home.inside.agentsLink}
+    <Icon name="arrow-right" />
+  </a>
+</article>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-cast]')!;
+  const faces = card.querySelectorAll<HTMLAnchorElement>('.cast__face');
+  const name = card.querySelector('[data-cast-name]')!;
+  const line = card.querySelector('[data-cast-line]')!;
+  for (const face of faces) {
+    const show = () => {
+      for (const other of faces) other.toggleAttribute('data-on', other === face);
+      name.textContent = face.dataset.name!;
+      line.textContent = face.dataset.line!;
+    };
+    face.addEventListener('pointerenter', show);
+    face.addEventListener('focus', show);
+  }
+</script>
+
+<style>
+  .cast {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    list-style: none;
+  }
+
+  .cast__face {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    padding: 12%;
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-raised);
+    transition: background-color var(--duration-base) var(--ease-out);
+  }
+
+  .cast__face :global(img) {
+    height: 100%;
+    min-height: 0;
+    object-fit: contain;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .cast__face[data-on] {
+    border-color: var(--color-accent);
+    background: var(--color-art-light);
+  }
+
+  .cast__face[data-on] :global(img) {
+    transform: scale(1.14);
+  }
+
+  .line {
+    min-height: 7.75rem;
+    margin-top: auto;
+    padding-top: var(--space-5);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .line strong {
+    font-weight: var(--weight-medium);
+  }
+
+  .line p {
+    display: -webkit-box;
+    margin-top: var(--space-1);
+    overflow: hidden;
+    color: var(--color-text-muted);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+</style>

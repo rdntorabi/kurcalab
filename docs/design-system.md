@@ -1,53 +1,64 @@
 # Kurcalab design system
 
-Goal: a calm resource that is quick to scan and that anyone interested in AI can use with confidence. The palette and the characters belong to the brand; everything else steps back for the content.
+Goal: a calm, modern place where anyone interested in AI finds the right agent, skill or tool. It should feel like a precise instrument, not a toy. The palette and the characters belong to the brand; everything else steps back for the content.
+
+## The idea
+
+The home page asks one question, "What do you want to do?", and the visitor can answer it on the spot. Everything on the page is a working sample of the library, not a picture of one: the cards read the same files as the real pages, so a new agent or tool shows up in them by itself.
+
+The one bold element is the ask box with the woodpecker on its edge. It pecks while you type. Nothing else on the page competes with it.
 
 ## What we took from the references
 
-| Pattern in the reference | Why it works | Its place in Kurcalab |
-| --- | --- | --- |
-| Fixed menu with labels on the left; the active item has a frame | A visible menu is easier to find; people always know where they are | Sidebar: pages + categories. The categories are also filters |
-| Thin toolbar at the top | Tools that stay in the same place on every page are learned | Search (`/` key) on the left, theme button on the right |
-| Banner with text on the left and a large character on the right; action at the bottom left | The eye goes from the headline to the button in one line | `.banner`: home page, agent page and 404 |
-| Narrow action panel beside the banner (filled button on top, outlined one below) | The decision is in one place and doesn't compete with the content | New agent on the home page; "Copy template" on the agent page, visible while scrolling |
-| Horizontal cards with a small picture | More options can be scanned at a glance | Agent library |
-| Tall boxes with an info bar and a square button at the bottom | A few highlighted paths | "From idea to published" steps |
-| Line-by-line list | Easy to compare | "Agents at work" |
+| Pattern in the reference | Its place in Kurcalab |
+| --- | --- |
+| Dark canvas with diagonal beams of light | The background of every page, in the brand purple instead of blue |
+| Binary code behind the headline | The words of our own agent templates; they light up near the pointer |
+| Floating glass menu | The same bar on every page; on phones a dock at the bottom |
+| Large, light, centred headline with a silver fade | Home and list pages. Agent, tool and set pages stay left-aligned, because people read there |
+| Bento of glass cards with small working displays | "What is inside": sets, agents, tools, "What fits you", "No sign-up" |
+| Three cards in a fan, the middle one in front | "How it works": pick, copy, paste. This really is a sequence, so the cards are numbered |
+| Open list on the left, live panel on the right | "What gets in": the rules of the library, each with a real example |
 
-**What we left out on purpose:** countdowns, online counters, reward and balance displays, carousels that turn on their own, icon-only menus. The first group rushes people and lowers trust; an icon-only menu hides the meaning.
+**What we left out on purpose:** invented numbers and charts, customer logos, countdowns, sliders that move on their own.
 
 ## Rules
 
-1. **One lime button per screen.** Lime (`.btn--primary`) is only the main action of the page: explore or copy. The second most important action is purple (`.btn--secondary`), the others are outlined (`.btn`).
-2. **Purple = place and interaction.** Active menu item, chosen filter, link, hover.
-3. **Surfaces are flat.** A 1-pixel line separates panels, not a shadow. Gradients only in `.banner` and behind characters.
-4. **Corners are small.** 4 / 6 / 10 px. No pill-shaped buttons or tags.
-5. **One font.** Figtree; hierarchy comes from size and the weights 500/600. No labels in all capitals.
-6. **Characters stand alone.** On a calm, single-colour background, without stars, spheres or decoration. The woodpecker stands only for the brand: home page banner and 404.
-7. **Motion is a response.** No animation plays on its own.
+1. **One lime button per screen.** Lime (`.btn--primary`) is only the main action: find, copy, start. The others are glass (`.btn`) or purple (`.btn--secondary`).
+2. **Purple = place and interaction.** Active menu item, chosen filter, link, hover, the light behind the page.
+3. **Depth comes from light, not shadow.** Panels are glass with a 1-pixel edge. The edge lights up near the pointer. A glow at the bottom means "this one is active".
+4. **Corners follow size.** 8 px small parts, 12 px buttons and fields, 20 px panels and the menu.
+5. **One font.** Figtree. Large headlines are light (350), card titles medium (550). No labels in all capitals. The monospace font is only for text you copy: templates and commands.
+6. **The woodpecker stands for the brand,** on the ask box and the 404 page. Every agent keeps its own character. Skills and tools get an icon.
+7. **Motion is an answer.** Things move when you type, point, click or choose. Nothing starts on its own, and everything stands still with "reduce motion".
 8. **Touch targets are at least 44 px;** the focus ring is always visible; text contrast is at least 4.5:1 in both themes.
+9. **Only true facts.** Numbers are counted from the content files. The public text never says a template or a tool was "tested".
+
+## Themes
+
+Dark is the default. The sun/moon button switches to light, and the choice is saved in the browser. Both use the same variables.
 
 ## Layout
 
 ```
-≥ 64rem                                      < 64rem
-┌────────┬───────────────────────────────┐   ┌──────────────────────┐
-│ logo   │ search                  theme │   │ logo  search   theme │
-│ pages  ├──────────────────────┬────────┤   ├──────────────────────┤
-│        │ banner               │ action │   │ banner               │
-│ cate-  ├──────────────────────┴────────┤   │ action panel         │
-│ gories │ content                       │   │ content              │
-└────────┴───────────────────────────────┘   ├──────────────────────┤
-                                             │ bottom menu (5 items)│
-                                             └──────────────────────┘
+≥ 64rem                                       < 64rem
+   ┌───────────────────────────────────┐      ┌──────────────────────┐
+   │ logo   sets agents tools …  ⌕  ☼  │      │ logo          ⌕   ☼  │
+   └───────────────────────────────────┘      ├──────────────────────┤
+              What do you want                │ question + ask box   │
+                 to do?                       │ cards, one per row   │
+         ┌───────ask box────────┐             │ …                    │
+   ┌──────────┐┌──────────────────────┐       │ ┌──────────────────┐ │
+   │ bento    ││                      │       │ │ dock: 5 items    │ │
+   └──────────┘└──────────────────────┘       └─┴──────────────────┴─┘
 ```
 
-The library has buttons for the type and lists for category, assistant, level and cost. On phones the lists stand two by two.
-
-Cards: `ItemCard.astro` for agents (character), skills and tools (icon); `SetCard.astro` for sets. Skills and tools never get a character.
+Search opens everywhere with the search button, `/` or `Ctrl K`. The library keeps its own filters: type, category, assistant, level and cost.
 
 ## Files
 
 - Variables: `src/styles/tokens.css`
 - Shared parts (`.btn`, `.panel`, `.banner`, `.section`, `.tag`): `src/styles/global.css`
-- Shell (sidebar, toolbar, bottom menu): `src/layouts/BaseLayout.astro`
+- Shell (menu, dock, search window): `src/layouts/BaseLayout.astro`, `src/components/SearchDialog.astro`
+- Search logic for the ask box and the search window: `src/lib/finder.ts`; its data: `src/pages/search.json.ts`
+- Home page cards: `src/components/home/`

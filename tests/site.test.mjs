@@ -249,3 +249,28 @@ test('the visitor counter loads only with a site code', () => {
   const code = read(root, 'src', 'config', 'site.ts').match(/goatcounterCode: '([^']*)'/)[1];
   assert.equal(read(dist, 'index.html').includes('gc.zgo.at'), code !== '');
 });
+
+test('search data: every agent, skill, tool and set once, and each address exists', () => {
+  const entries = JSON.parse(read(dist, 'search.json'));
+  assert.equal(entries.length, published.length + resources.length + sets.length);
+  assert.equal(new Set(entries.map((entry) => entry.href)).size, entries.length);
+  for (const entry of entries) {
+    assert.ok(existsSync(join(dist, entry.href, 'index.html')), entry.href);
+    if (entry.image) assert.ok(existsSync(join(dist, entry.image)), entry.image);
+  }
+});
+
+test('home page cards: the numbers come from the library, and "Copy template" copies a whole template', () => {
+  const html = decodeEntities(read(dist, 'index.html'));
+  assert.ok(html.includes(`${published.length} agents, each made for one job.`));
+  assert.ok(html.includes(`of ${published.length + resources.length} fit`));
+  const text = html.match(/<pre id="demo-template"[^>]*>([\s\S]*?)<\/pre>/)?.[1];
+  assert.ok(published.some((agent) => agent.body.replace(/\r\n/g, '\n') === text?.replace(/\r\n/g, '\n')));
+});
+
+test('home page rules: sources and licenses are shown; nothing claims to be tested', () => {
+  const rules = read(dist, 'index.html').match(/<section id="rules"[\s\S]*?<\/section>/)?.[0] ?? '';
+  assert.equal([...rules.matchAll(/<details/g)].length, 5);
+  assert.match(rules, /MIT|Apache-2\.0/);
+  assert.ok(!/\btested\b/.test(rules.replaceAll('We haven’t tested it ourselves.', '')));
+});

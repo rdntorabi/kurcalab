@@ -1,0 +1,177 @@
+---
+/** One tool card at a time, with the facts we write down for every tool. */
+import Icon from '../../Icon.astro';
+import { t } from '../../../i18n';
+import { resourceHref, type Resource } from '../../../lib/library';
+
+interface Props {
+  resources: Resource[];
+}
+
+const { resources } = Astro.props;
+const x = t.home.inside;
+const date = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<article class="card card--tools panel" data-lit data-tools>
+  <h3 class="card__title">{x.toolsTitle}</h3>
+  <p class="card__body">{x.toolsBody}</p>
+
+  <div class="deck" aria-live="polite">
+    {
+      resources.map((resource, i) => (
+        <div class="sheet" hidden={i !== 0} data-sheet>
+          <p class="sheet__head">
+            <span class="sheet__icon">
+              <Icon name={resource.data.icon} />
+            </span>
+            <a href={resourceHref(resource)}>{resource.data.name}</a>
+          </p>
+          <p class="sheet__outcome">{resource.data.outcome}</p>
+          <dl class="sheet__facts">
+            <div>
+              <dt>{t.tool.cost}</dt>
+              <dd>{t.costs[resource.data.cost]}</dd>
+            </div>
+            <div>
+              <dt>{t.tool.level}</dt>
+              <dd>{t.levels[resource.data.level]}</dd>
+            </div>
+            <div>
+              <dt>{t.tool.checked}</dt>
+              <dd>{date.format(resource.data.checked)}</dd>
+            </div>
+          </dl>
+        </div>
+      ))
+    }
+  </div>
+  <button type="button" class="btn deck__next" data-next-tool>{x.toolsNext}</button>
+</article>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-tools]')!;
+  const sheets = Array.from(card.querySelectorAll<HTMLElement>('[data-sheet]'));
+  let current = 0;
+  card.querySelector('[data-next-tool]')?.addEventListener('click', () => {
+    current = (current + 1) % sheets.length;
+    sheets.forEach((sheet, i) => {
+      sheet.hidden = i !== current;
+    });
+    sheets[current].dataset.dealt = '';
+  });
+</script>
+
+<style>
+  .deck {
+    position: relative;
+    flex: 1;
+    margin: var(--space-6) 0 var(--space-4);
+    padding-top: var(--space-3);
+  }
+
+  /* The edges of the cards underneath */
+  .deck::before,
+  .deck::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 8%;
+    left: 8%;
+    height: 2rem;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .deck::after {
+    top: 0.375rem;
+    right: 4%;
+    left: 4%;
+  }
+
+  .sheet {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 13.5rem;
+    padding: var(--space-4);
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-solid);
+  }
+
+  .sheet[hidden] {
+    display: none;
+  }
+
+  .sheet[data-dealt] {
+    animation: deal 320ms var(--ease-out);
+  }
+
+  @keyframes deal {
+    from {
+      opacity: 0;
+      transform: translateY(-0.75rem) scale(0.96);
+    }
+  }
+
+  .sheet__head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: var(--weight-medium);
+  }
+
+  .sheet__head a {
+    color: var(--color-text);
+  }
+
+  .sheet__icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-art);
+    color: var(--color-accent-strong);
+  }
+
+  .sheet__icon :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .sheet__outcome {
+    margin-block: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .sheet__facts {
+    display: grid;
+    margin: auto 0 0;
+    font-size: var(--text-xs);
+  }
+
+  .sheet__facts div {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.375rem;
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .sheet__facts dt {
+    color: var(--color-text-subtle);
+  }
+
+  .sheet__facts dd {
+    margin: 0;
+  }
+
+  .deck__next {
+    align-self: start;
+  }
+</style>

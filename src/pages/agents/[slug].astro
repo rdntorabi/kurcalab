@@ -47,7 +47,7 @@ const rawTurns: Turn[] = [
 const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
 ---
 
-<BaseLayout title={t.meta.agentTitle(name)} description={outcome} current="agents" currentCategory={agent.data.category.id} image={`/og/agents/${agent.id}.jpg`}>
+<BaseLayout title={t.meta.agentTitle(name)} description={outcome} current="agents" image={`/og/agents/${agent.id}.jpg`}>
   <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
     <ol role="list">
       <li><a href="/agents/">{t.nav.agents}</a></li>
@@ -57,10 +57,10 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
   </nav>
 
   <div class="agent">
-    <section class="banner on-dark agent__banner" aria-labelledby="agent-title">
+    <section class="banner agent__banner" aria-labelledby="agent-title">
       <div class="banner__copy">
         {draft && <span class="tag tag--quiet">{t.agent.draft}</span>}
-        <h1 id="agent-title" class="banner__title">{name}</h1>
+        <h1 id="agent-title" class="banner__title title-xl">{name}</h1>
         <p class="agent__outcome">{outcome}</p>
         <p class="banner__text agent__summary">{summary}</p>
       </div>
@@ -73,7 +73,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     <aside class="agent__aside" aria-label={t.agent.copyPanel}>
       <div class="use panel">
         <CopyButton target="template-text" status="copy-status-top" message={t.agent.copySuccess} size="lg" />
-        <a class="btn btn--block" href="#example">{t.home.seeExample}</a>
+        <a class="btn btn--block" href="#example">{t.agent.seeExample}</a>
         <p id="copy-status-top" class="copy-status" role="status"></p>
         <p class="use__next"><strong>{t.agent.nextStepLabel}:</strong> {t.agent.nextStep}</p>
       </div>

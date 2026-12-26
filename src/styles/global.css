@@ -15,6 +15,8 @@ html {
 }
 
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-height: 100dvh;
   background: var(--color-bg);
@@ -25,6 +27,22 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   touch-action: manipulation;
+}
+
+/* Beams of light that fall across the top of every page. They stand still. */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(64rem, 100%);
+  background:
+    linear-gradient(112deg, transparent 20%, var(--beam-soft) 27%, transparent 33%),
+    linear-gradient(112deg, transparent 38%, var(--beam) 50%, transparent 56%),
+    linear-gradient(112deg, transparent 60%, var(--beam-soft) 68%, transparent 71%),
+    radial-gradient(60rem 26rem at 72% -4rem, var(--beam), transparent 70%);
+  mask-image: linear-gradient(#000 10%, transparent 92%);
+  pointer-events: none;
 }
 
 ::selection {
@@ -110,7 +128,7 @@ button {
    .btn--secondary purple, the action of one panel
    .btn--primary   lime, the ONE main action of the page */
 .btn {
-  --btn-bg: transparent;
+  --btn-bg: var(--color-surface);
   --btn-fg: var(--color-text);
   --btn-border: var(--color-border-strong);
   display: inline-flex;
@@ -195,6 +213,23 @@ button {
   color: var(--color-text-muted);
 }
 
+/* ---- Large headlines: light weight, fading like brushed metal ---- */
+.title-xl {
+  padding-bottom: 0.1em; /* keeps the tails of g and y inside the gradient */
+  background: var(--gradient-title);
+  background-clip: text;
+  color: transparent;
+  font-weight: var(--weight-light);
+  letter-spacing: -0.035em;
+}
+
+@media (forced-colors: active) {
+  .title-xl {
+    background: none;
+    color: CanvasText;
+  }
+}
+
 /* ---- Sections ------------------------------------------------------------- */
 .section {
   margin-top: var(--section-gap);
@@ -205,27 +240,65 @@ button {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-6);
-  margin-bottom: var(--space-5);
+  gap: var(--space-3) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+/* Home page: the headline in the middle, one line below it */
+.section__head--center {
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  margin-bottom: var(--space-10);
+  text-align: center;
 }
 
 .section__title {
   font-size: var(--text-xl);
 }
 
-.section__lead {
-  margin-top: var(--space-1);
-  max-width: var(--prose-max);
-  color: var(--color-text-muted);
+.section__title--xl {
+  font-size: var(--text-3xl);
 }
 
+.section__lead {
+  max-width: 42rem;
+  color: var(--color-text-muted);
+  text-wrap: balance;
+}
+
+/* ---- Panel: glass with a thin edge ----
+   With data-lit, the edge lights up near the pointer (script in BaseLayout). */
 .panel {
+  position: relative;
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
 
-/* Banner + the narrow panel beside it: the first row of every page */
+[data-lit]::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 0%), var(--color-edge-light), transparent 70%);
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity var(--duration-base) var(--ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  [data-lit]:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Banner + the narrow panel beside it: the first row of a detail page */
 .lead-row {
   display: grid;
   gap: var(--space-4);
@@ -237,33 +310,14 @@ button {
   }
 }
 
-/* Banner: text on the left, character on the right; two light bands from the beak behind it */
+/* Banner: text on the left, character on the right, lit from below */
 .banner {
   position: relative;
-  isolation: isolate;
   display: grid;
   overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--gradient-banner);
-}
-
-.banner::before,
-.banner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--brand-violet);
-}
-
-.banner::before {
-  opacity: 0.45;
-  clip-path: polygon(74% 0, 100% 0, 100% 100%, 46% 100%);
-}
-
-.banner::after {
-  opacity: 0.55;
-  clip-path: polygon(92% 0, 100% 0, 100% 100%, 70% 100%);
+  background: var(--gradient-glow), var(--color-surface);
 }
 
 .banner__copy {
@@ -281,7 +335,7 @@ button {
 
 .banner__text {
   max-width: 34rem;
-  color: #ddd5f3; /* at least 4.5:1 on the purple band too */
+  color: var(--color-text-muted);
 }
 
 .banner__actions {
@@ -299,21 +353,13 @@ button {
 @media (min-width: 48rem) {
   .banner {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    min-height: 24rem;
+    min-height: 23rem;
   }
 }
 
 @media (max-width: 47.99rem) {
   .btn--lg {
     padding-inline: var(--space-4);
-  }
-
-  .banner::before {
-    clip-path: polygon(60% 50%, 100% 38%, 100% 100%, 20% 100%);
-  }
-
-  .banner::after {
-    clip-path: polygon(88% 60%, 100% 54%, 100% 100%, 62% 100%);
   }
 }
 
@@ -338,7 +384,7 @@ button {
 .breadcrumb a {
   display: inline-flex;
   align-items: center;
-  min-height: 2rem;
+  min-height: var(--tap-target);
   color: var(--color-text-muted);
   text-decoration: none;
 }
@@ -433,4 +479,38 @@ button {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ---- Chip: a small choice. aria-pressed shows whether it is on. ---- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: var(--space-1) var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out);
+}
+
+.chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.chip[aria-pressed='true'],
+.chip[aria-current] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+  color: var(--color-text);
 }

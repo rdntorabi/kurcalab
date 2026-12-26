@@ -15,7 +15,7 @@ const steps = resolveSteps(set, items);
 const agents = setAgents(steps);
 ---
 
-<article class="set-card">
+<article class="set-card" data-lit>
   <h3 class="set-card__name"><a href={setHref(set)}>{set.data.name}</a></h3>
   <p class="set-card__outcome">{set.data.outcome}</p>
   <div class="set-card__foot">
@@ -36,7 +36,7 @@ const agents = setAgents(steps);
     flex-direction: column;
     gap: var(--space-2);
     height: 100%;
-    padding: var(--space-5);
+    padding: var(--space-6);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
@@ -47,7 +47,7 @@ const agents = setAgents(steps);
 
   .set-card:hover,
   .set-card:focus-within {
-    border-color: var(--color-accent);
+    border-color: var(--color-border-strong);
     background: var(--color-surface-raised);
   }
 
