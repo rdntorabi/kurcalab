@@ -54,7 +54,7 @@ example:
     - agent: |
         Notları baştan sona okudum. Elimde üç şey var: bir sorun (her sabah ne çekeceğine karar vermek), bir yöntem (tema günleri) ve iki ders (çok katı olmamalı, tablo karmaşıklaşınca işe yaramadı). Yorum sayısına dair bir ölçümün yok; bunu makalede kesin bir sonuç gibi yazmayacağım, “bana öyle geldi” diye geçeceğim.
 
-        Okur bu konuda neleri zaten biliyor? Mesela içerik takvimi kavramını biliyor mu, “tema günü”nü?
+        Okur bu konuda neleri zaten biliyor, örneğin içerik takvimi kavramını ya da “tema günü”nü?
       user: |
         Okurlarım içerik üreten insanlar. İçerik takvimini biliyorlar, ama “tema günü” kavramını bilmiyorlar.
     - agent: |
