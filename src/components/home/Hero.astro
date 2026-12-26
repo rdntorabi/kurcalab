@@ -1,5 +1,5 @@
 ---
-/** Ana sayfanın ilk satırı: afiş ve yanında tanıtılan ajan (src/config/site.ts → spotlightAgent). */
+/** First row of the home page: the banner and the featured agent next to it (src/config/site.ts → spotlightAgent). */
 import AgentScene from '../AgentScene.astro';
 import Character from '../Character.astro';
 import { t } from '../../i18n';
@@ -18,8 +18,8 @@ const { spotlight } = Astro.props;
       <h1 id="hero-title" class="banner__title hero__title">{t.home.title}</h1>
       <p class="banner__text">{t.home.lead}</p>
       <div class="banner__actions">
-        <a class="btn btn--primary btn--lg" href="#kutuphane">{t.home.explore}</a>
-        <a class="btn btn--lg" href="#nasil-calisir">{t.nav.howItWorks}</a>
+        <a class="btn btn--primary btn--lg" href="#library">{t.home.explore}</a>
+        <a class="btn btn--lg" href="#how-it-works">{t.nav.howItWorks}</a>
       </div>
     </div>
     <div class="banner__art">
@@ -42,7 +42,7 @@ const { spotlight } = Astro.props;
               {t.card.inspect}
               <span class="sr-only">: {spotlight.data.name}</span>
             </a>
-            <a class="btn btn--block" href={`${agentHref(spotlight)}#ornek`}>
+            <a class="btn btn--block" href={`${agentHref(spotlight)}#example`}>
               {t.home.seeExample}
               <span class="sr-only">: {spotlight.data.name}</span>
             </a>
@@ -58,7 +58,7 @@ const { spotlight } = Astro.props;
     max-width: 20ch;
   }
 
-  /* Karakter afişin alt kenarından taşar; disk ya da çerçeve yok. */
+  /* The character runs off the bottom edge of the banner; no disc or frame. */
   .banner__art :global(.hero__character) {
     position: absolute;
     left: 50%;
@@ -67,7 +67,7 @@ const { spotlight } = Astro.props;
     transform: translateX(-56%);
   }
 
-  /* Geniş ekranda karakter kendi sütununda kalır; başlığın üstüne binmez. */
+  /* On wide screens the character stays in its own column and never covers the headline. */
   @media (min-width: 48rem) {
     .banner__art :global(.hero__character) {
       top: auto;

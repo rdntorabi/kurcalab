@@ -11,9 +11,9 @@ import { getLibrary } from '../lib/agents';
 interface Props {
   title: string;
   description: string;
-  /** Ana menüde etkin görünecek öğe. */
+  /** The item shown as active in the main menu. */
   current?: 'library';
-  /** Menüde etkin görünecek kategori (ajan sayfalarında). */
+  /** The category shown as active in the menu (on agent pages). */
   currentCategory?: string;
 }
 
@@ -22,9 +22,9 @@ const { groups } = await getLibrary();
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const pages = [
   { href: '/', icon: 'library', label: t.nav.library, page: 'library' },
-  { href: '/#ornekler', icon: 'file-text', label: t.nav.examples },
-  { href: '/#nasil-calisir', icon: 'route', label: t.nav.howItWorks },
-  { href: '/#sss', icon: 'help', label: t.nav.faq },
+  { href: '/#examples', icon: 'file-text', label: t.nav.examples },
+  { href: '/#how-it-works', icon: 'route', label: t.nav.howItWorks },
+  { href: '/#faq', icon: 'help', label: t.nav.faq },
 ];
 const year = new Date().getFullYear();
 ---
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content={site.themeColor} />
-    <!-- Tema: kayıtlı tercih, yoksa sistem ayarı. Sayfa çizilmeden önce uygulanır (beyaz parlama olmaz). -->
+    <!-- Theme: the saved choice, or else the system setting. Applied before the page is drawn (no white flash). -->
     <script is:inline define:vars={{ light: site.themeColor, dark: site.themeColorDark }}>
       (function () {
         var key = 'kurcalab-tema';
@@ -117,7 +117,7 @@ const year = new Date().getFullYear();
                     <li>
                       <a
                         class="nav-link"
-                        href={`/?kategori=${category.id}#kutuphane`}
+                        href={`/?category=${category.id}#library`}
                         data-category-link={category.id}
                         aria-current={currentCategory === category.id ? 'true' : undefined}
                       >
@@ -142,14 +142,14 @@ const year = new Date().getFullYear();
           <a class="topbar__brand" href="/" aria-label={t.a11y.home}>
             <Logo />
           </a>
-          <form class="search" role="search" action="/#kutuphane" method="get" data-search-form>
+          <form class="search" role="search" action="/#library" method="get" data-search-form>
             <label class="sr-only" for="agent-search">{t.home.searchLabel}</label>
             <Icon name="search" />
             <input
               id="agent-search"
               class="search__input"
               type="search"
-              name="ara"
+              name="q"
               autocomplete="off"
               enterkeyhint="search"
               placeholder={t.home.searchPlaceholder}
@@ -178,7 +178,7 @@ const year = new Date().getFullYear();
 </html>
 
 <script>
-  // "/" tuşu her sayfada aramaya götürür.
+  // The "/" key goes to the search box on every page.
   const search = document.querySelector<HTMLInputElement>('[data-search-input]');
   document.addEventListener('keydown', (event) => {
     if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
@@ -206,7 +206,7 @@ const year = new Date().getFullYear();
     padding-bottom: calc(var(--tabbar-height) + env(safe-area-inset-bottom));
   }
 
-  /* ---- Araç çubuğu ---- */
+  /* ---- Top bar ---- */
   .topbar {
     position: sticky;
     top: 0;
@@ -285,7 +285,7 @@ const year = new Date().getFullYear();
     display: none;
   }
 
-  /* ---- Menü: dar ekranda altta, başparmağın altında ---- */
+  /* ---- Menu: at the bottom on narrow screens, within reach of the thumb ---- */
   .sidebar__brand,
   .nav-group {
     display: none;
@@ -467,7 +467,7 @@ const year = new Date().getFullYear();
       background: var(--color-accent-soft);
     }
 
-    /* Bir kategori seçiliyken yalnızca o çerçevelenir. */
+    /* When a category is selected, only that one is outlined. */
     .sidebar__nav:has([data-category-link][aria-current]) .nav-list--main .nav-link[aria-current] {
       border-color: transparent;
       background: none;

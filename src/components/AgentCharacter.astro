@@ -1,7 +1,7 @@
 ---
 /**
- * Kategori karakterinin görseli (src/assets/characters/<kimlik>.png).
- * Astro, görseli derleme sırasında WebP'ye çevirip boyutlandırır.
+ * The picture of an agent's character (src/assets/characters/<id>.png).
+ * Astro converts it to WebP and resizes it at build time.
  */
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
@@ -10,9 +10,9 @@ import type { CharacterId } from '../lib/characters';
 interface Props {
   id: CharacterId;
   class?: string;
-  /** Görsel tek başına anlam taşıyorsa açıklama; yanında ajanın adı yazıyorsa boş bırak. */
+  /** A description if the picture stands alone; leave empty if the agent's name is next to it. */
   alt?: string;
-  /** Tarayıcıya ekrandaki genişliği söyler. */
+  /** Tells the browser the width on screen. */
   sizes?: string;
   eager?: boolean;
 }
@@ -20,7 +20,7 @@ interface Props {
 const { id, class: className, alt = '', sizes = '200px', eager = false } = Astro.props;
 const images = import.meta.glob<{ default: ImageMetadata }>('../assets/characters/*.png', { eager: true });
 const src = images[`../assets/characters/${id}.png`]?.default;
-if (!src) throw new Error(`Karakter görseli bulunamadı: src/assets/characters/${id}.png`);
+if (!src) throw new Error(`Character picture not found: src/assets/characters/${id}.png`);
 const widths = [...[64, 128, 200, 320, 480].filter((w) => w < src.width), src.width];
 const classes = ['agent-character', className].filter(Boolean).join(' ');
 ---

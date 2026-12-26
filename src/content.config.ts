@@ -1,12 +1,12 @@
 /**
- * Kurcalab içerik modeli.
+ * Kurcalab content model.
  *
- * - Kategoriler:  src/content/categories.yaml
- * - Ajanlar:      src/content/agents/<slug>.md  (bir dosya = bir ajan)
+ * - Categories:  src/content/categories.yaml
+ * - Agents:      src/content/agents/<slug>.md  (one file = one agent)
  *
- * Ajan dosyasında üst bilgi (frontmatter) alanları aşağıdaki şemaya uymalı;
- * dosyanın gövdesi, ziyaretçinin kopyalayacağı şablonun (talimatların) tamamıdır.
- * "_" ile başlayan dosyalar yayınlanmaz (ör. _yeni-ajan-sablonu.md).
+ * The frontmatter fields of an agent file must match the schema below; the body
+ * is the whole template (the instructions) that the visitor copies.
+ * Files that start with "_" are not published (e.g. _new-agent-template.md).
  */
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
@@ -18,7 +18,7 @@ const categories = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string().optional(),
-    /** Menüde görünen simge (src/components/Icon.astro). */
+    /** Icon shown in the menu (src/components/Icon.astro). */
     icon: z.string().default('grid'),
     order: z.number().default(100),
   }),
@@ -27,19 +27,19 @@ const categories = defineCollection({
 const agents = defineCollection({
   loader: glob({ pattern: '**/[^_]*.md', base: './src/content/agents' }),
   schema: z.object({
-    /** Adres çubuğunda görünür: /ajanlar/<slug>/ — küçük harf, rakam ve tire. */
-    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'Slug yalnızca küçük harf, rakam ve tire içerebilir.'),
-    /** Görevine göre kısa Türkçe ad: Senarist, Kurgucu, Editör… */
+    /** Shown in the address: /agents/<slug>/ (lower-case letters, digits and hyphens). */
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, 'A slug may only contain lower-case letters, digits and hyphens.'),
+    /** A short English name for the job: Scriptwriter, Video Editor, Editor… */
     name: z.string().min(2),
-    /** categories.yaml içindeki bir kimlik. */
+    /** An id from categories.yaml. */
     category: reference('categories'),
-    /** Tek satırlık somut sonuç. İlk kez gelen ziyaretçi ne işe yaradığını buradan anlar. */
+    /** One line with a concrete result. This tells a first-time visitor what it is for. */
     outcome: z.string().min(10),
-    /** Ajanın ne yaptığını anlatan kısa paragraf. */
+    /** A short paragraph on what the agent does. */
     summary: z.string(),
-    /** Ajanın çalışma adımları (isteğe bağlı). */
+    /** The steps the agent works in (optional). */
     steps: z.array(z.string()).default([]),
-    /** Ziyaretçinin yanında getirmesi gerekenler. */
+    /** What the visitor needs to bring. */
     inputs: z
       .array(
         z.object({
@@ -49,7 +49,7 @@ const agents = defineCollection({
         }),
       )
       .min(1),
-    /** Gerçekçi örnek: ziyaretçinin girdisi, varsa ara yazışma ve sonuç. */
+    /** A realistic example: the input, the chat in between (if any) and the result. */
     example: z.object({
       title: z.string(),
       input: z.string(),
@@ -62,10 +62,10 @@ const agents = defineCollection({
         )
         .default([]),
       output: z.string(),
-      /** Ana sayfadaki önizlemede gösterilecek kısa alıntı (isteğe bağlı). */
+      /** A short quote for the preview on the home page (optional). */
       highlight: z.string().optional(),
     }),
-    /** Kaynak: Kurcalab orijinali ya da uyarlanan GitHub deposu. */
+    /** Source: a Kurcalab original or the GitHub repository it was adapted from. */
     source: z.discriminatedUnion('type', [
       z.object({
         type: z.literal('kurcalab'),
@@ -79,14 +79,14 @@ const agents = defineCollection({
         note: z.string().optional(),
       }),
     ]),
-    /** Lisans bilgisi (isteğe bağlı; yalnızca doldurulursa gösterilir). */
+    /** License (optional; shown only if filled in). */
     license: z
       .object({
         name: z.string(),
         url: z.url().optional(),
       })
       .optional(),
-    /** Sohbet dışında gereken araçlar (isteğe bağlı). */
+    /** Tools needed besides the chat (optional). */
     tools: z
       .array(
         z.object({
@@ -97,7 +97,7 @@ const agents = defineCollection({
         }),
       )
       .default([]),
-    /** Gerçekten yapılmış platform testleri (isteğe bağlı; yalnızca kayıt varsa gösterilir). */
+    /** Platform tests that were really done (optional; shown only if there is a record). */
     platformTests: z
       .array(
         z.object({
@@ -109,24 +109,24 @@ const agents = defineCollection({
         }),
       )
       .default([]),
-    /** Ajanın işini anlatan simge (src/components/Icon.astro). */
+    /** Icon for the agent’s job (src/components/Icon.astro). */
     icon: z.string().default('bot'),
     /**
-     * Ajanın karakteri (src/lib/characters.ts). Her ajanın kendine ait bir karakteri olur;
-     * iki ajan aynı karakteri kullanamaz (testler denetler). Yeni ajan için yeni karakter ekle.
+     * The agent’s character (src/lib/characters.ts). Every agent has its own;
+     * two agents can’t share one (the tests check this). Add a new character for a new agent.
      */
     character: z.enum(characterIds, {
-      error: `Bu ajana bir karakter seç: ${characterIds.join(', ')}`,
+      error: `Choose a character for this agent: ${characterIds.join(', ')}`,
     }),
-    /** Aramada eşleşmesi için ek iş/anahtar kelimeler. */
+    /** Extra job words and keywords for the search. */
     keywords: z.array(z.string()).default([]),
-    /** Ana sayfada öne çıkarılsın mı? Birden fazlaysa sıralamada ilki seçilir. */
+    /** Feature it on the home page? If there are several, the first in the order is used. */
     featured: z.boolean().default(false),
-    /** Kütüphanedeki sıra (küçük olan önce). */
+    /** Place in the library (smaller comes first). */
     order: z.number().default(100),
-    /** Şablonun dili. */
-    lang: z.string().default('tr'),
-    /** Taslaklar yalnızca geliştirme sunucusunda görünür, yayına çıkmaz. */
+    /** Language of the template. */
+    lang: z.string().default('en'),
+    /** Drafts are visible only on the development server and are never published. */
     draft: z.boolean().default(false),
   }),
 });

@@ -22,12 +22,12 @@ const { name, outcome, summary, steps, inputs, example, source, license, tools, 
   agent.data;
 const categories = await getCategories();
 const categoryName = getCategoryName(agent, categories);
-const categoryHref = `/?kategori=${agent.data.category.id}#kutuphane`;
+const categoryHref = `/?category=${agent.data.category.id}#library`;
 const prompt = (agent.body ?? '').trim();
 const others = (await getPublishedAgents()).filter((other) => other.id !== agent.id).slice(0, 3);
-const formatDate = new Intl.DateTimeFormat('tr-TR', { dateStyle: 'long' });
+const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
 
-// Örnek sohbetin adımları: girdi → (ajan önerisi → senin seçimin)* → sonuç
+// Steps of the example chat: input → (agent suggestion → your choice)* → result
 type Turn = { who: 'you' | 'agent'; step: string; text: string };
 const rawTurns: Turn[] = [
   { who: 'you', step: t.agent.exampleStepInput, text: example.input },
@@ -62,12 +62,12 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
       </div>
     </section>
 
-    {/* Eylem paneli: geniş ekranda kaydırırken görünür kalır. */}
+    {/* Action panel: stays visible while scrolling on wide screens. */}
     <aside class="agent__aside" aria-label={t.agent.copyPanel}>
       <div class="use panel">
-        <CopyButton target="sablon-metni" status="kopyalama-durumu-ust" message={t.agent.copySuccess} size="lg" />
-        <a class="btn btn--block" href="#ornek">{t.home.seeExample}</a>
-        <p id="kopyalama-durumu-ust" class="copy-status" role="status"></p>
+        <CopyButton target="template-text" status="copy-status-top" message={t.agent.copySuccess} size="lg" />
+        <a class="btn btn--block" href="#example">{t.home.seeExample}</a>
+        <p id="copy-status-top" class="copy-status" role="status"></p>
         <p class="use__next"><strong>{t.agent.nextStepLabel}:</strong> {t.agent.nextStep}</p>
       </div>
       <dl class="details panel" aria-label={t.agent.detailsTitle}>
@@ -210,7 +210,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
         }
       </div>
 
-      <section id="ornek" class="section" aria-labelledby="example-title">
+      <section id="example" class="section" aria-labelledby="example-title">
         <div class="section__head">
           <div>
             <h2 id="example-title" class="section__title">{t.agent.exampleTitle}: {example.title}</h2>
@@ -238,16 +238,16 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
         </ol>
       </section>
 
-      <section id="sablon" class="section" aria-labelledby="prompt-title">
+      <section id="template" class="section" aria-labelledby="prompt-title">
         <div class="section__head">
           <div>
             <h2 id="prompt-title" class="section__title">{t.agent.promptTitle}</h2>
             <p class="section__lead">{t.agent.promptLead}</p>
           </div>
-          <CopyButton target="sablon-metni" status="kopyalama-durumu-alt" variant="secondary" />
+          <CopyButton target="template-text" status="copy-status-bottom" variant="secondary" />
         </div>
-        <p id="kopyalama-durumu-alt" class="copy-status copy-status--below" role="status"></p>
-        <pre id="sablon-metni" class="prompt panel" lang={lang} tabindex="0" aria-labelledby="prompt-title">{prompt}</pre>
+        <p id="copy-status-bottom" class="copy-status copy-status--below" role="status"></p>
+        <pre id="template-text" class="prompt panel" lang={lang} tabindex="0" aria-labelledby="prompt-title">{prompt}</pre>
       </section>
     </div>
   </div>
@@ -259,7 +259,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
           <h2 id="more-title" class="section__title">
             {t.agent.moreTitle}
           </h2>
-          <a class="btn" href="/#kutuphane">
+          <a class="btn" href="/#library">
             {t.agent.backToLibrary}
           </a>
         </div>
@@ -284,7 +284,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
 </BaseLayout>
 
 <style>
-  /* ---- Konum ---- */
+  /* ---- Breadcrumb ---- */
   .breadcrumb ol {
     display: flex;
     flex-wrap: wrap;
@@ -319,7 +319,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     color: var(--color-text);
   }
 
-  /* ---- İskelet: afiş + eylem paneli, altında içerik ---- */
+  /* ---- Skeleton: banner + action panel, content below ---- */
   .agent {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -345,7 +345,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     object-fit: contain;
   }
 
-  /* Telefonda "Şablonu kopyala" ilk ekrana sığsın diye afiş sıkışır. */
+  /* On phones the banner is compact so that "Copy template" fits on the first screen. */
   @media (max-width: 47.99rem) {
     .agent__banner .banner__copy {
       gap: var(--space-2);
@@ -411,7 +411,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     }
   }
 
-  /* ---- Kopyalama onayı (boşken yer kaplamaz) ---- */
+  /* ---- Copy confirmation (takes no space when empty) ---- */
   .copy-status {
     color: var(--color-success);
     font-size: var(--text-sm);
@@ -439,7 +439,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     margin-bottom: var(--space-3);
   }
 
-  /* ---- Şablon bilgileri ---- */
+  /* ---- Template details ---- */
   .details {
     display: grid;
     align-content: start;
@@ -480,7 +480,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     color: var(--color-text-muted);
   }
 
-  /* ---- Yanında getir / ne yapar ---- */
+  /* ---- What to bring / what it does ---- */
   .prep {
     display: grid;
     gap: var(--space-4);
@@ -537,7 +537,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     }
   }
 
-  /* ---- Örnek sohbet: baloncuk yerine okunaklı döküm ---- */
+  /* ---- Example chat: a readable transcript instead of bubbles ---- */
   .convo {
     overflow: hidden;
     list-style: none;
@@ -607,7 +607,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     }
   }
 
-  /* ---- Şablon metni ---- */
+  /* ---- Template text ---- */
   .prompt {
     max-height: min(36rem, 70dvh);
     margin: 0;

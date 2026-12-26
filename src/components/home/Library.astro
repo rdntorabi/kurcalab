@@ -12,7 +12,7 @@ const { agents, categories } = Astro.props;
 const usedCategories = categories.filter((c) => agents.some((a) => a.data.category.id === c.id));
 ---
 
-<section id="kutuphane" class="section library" aria-labelledby="library-title">
+<section id="library" class="section library" aria-labelledby="library-title">
   <div class="section__head library__head">
     <h2 id="library-title" class="section__title">
       {t.home.libraryTitle}
@@ -21,7 +21,7 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
     <button class="btn library__all" type="button" data-search-clear hidden>{t.home.showAll}</button>
   </div>
 
-  {/* Dar ekranda kenar çubuğundaki kategorilerin yerini tutar. */}
+  {/* Replaces the sidebar categories on narrow screens. */}
   {
     usedCategories.length > 1 && (
       <div class="filters" role="group" aria-label={t.home.filterLabel} data-filters hidden>
@@ -70,8 +70,8 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
   import { normalizeForSearch } from '../../lib/search';
   import { t } from '../../i18n';
 
-  // Arama alanı araç çubuğunda, kategori bağlantıları kenar çubuğunda (BaseLayout).
-  const library = document.querySelector<HTMLElement>('#kutuphane');
+  // The search box is in the top bar and the category links are in the sidebar (BaseLayout).
+  const library = document.querySelector<HTMLElement>('#library');
   const input = document.querySelector<HTMLInputElement>('[data-search-input]');
   const form = document.querySelector<HTMLFormElement>('[data-search-form]');
   const status = document.querySelector<HTMLElement>('[data-search-status]');
@@ -87,9 +87,9 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
     if (filterBar) filterBar.hidden = false;
     const params = new URLSearchParams(location.search);
     const known = (id: string) => cards.some((card) => card.dataset.category === id);
-    let category = params.get('kategori') ?? '';
+    let category = params.get('category') ?? '';
     if (!known(category)) category = '';
-    input.value = params.get('ara') ?? '';
+    input.value = params.get('q') ?? '';
     let timer: number | undefined;
 
     const apply = () => {
@@ -118,12 +118,12 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
           status.textContent = filtered ? t.home.searchResults(visible) : '';
         }, 400);
       }
-      // Adres, görünen sonuçla aynı kalsın: paylaşılabilir ve yenilenebilir.
+      // Keep the address in step with the visible results, so it can be shared and reloaded.
       const url = new URL(location.href);
-      if (category) url.searchParams.set('kategori', category);
-      else url.searchParams.delete('kategori');
-      if (input.value.trim()) url.searchParams.set('ara', input.value.trim());
-      else url.searchParams.delete('ara');
+      if (category) url.searchParams.set('category', category);
+      else url.searchParams.delete('category');
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
       if (url.href !== location.href) history.replaceState(null, '', url);
     };
 
@@ -163,8 +163,8 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
       });
     }
     apply();
-    // Başka sayfadan aramayla ya da kategoriyle gelindiyse sonuçlar hemen görünsün.
-    if (location.hash === '#kutuphane') showLibrary();
+    // Show the results at once when arriving from another page with a search or a category.
+    if (location.hash === '#library') showLibrary();
   }
 </script>
 
@@ -181,7 +181,7 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
     letter-spacing: 0;
   }
 
-  /* Tek satır; sığmayınca yana kayar. */
+  /* One line; scrolls sideways when it does not fit. */
   .filters {
     display: flex;
     gap: var(--space-2);

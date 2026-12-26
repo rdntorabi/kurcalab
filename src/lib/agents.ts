@@ -8,7 +8,7 @@ export type Category = CollectionEntry<'categories'>;
 const byOrder = <T extends { data: { order: number; name: string } }>(a: T, b: T) =>
   a.data.order - b.data.order || a.data.name.localeCompare(b.data.name, site.lang);
 
-/** Yayındaki ajanlar. Taslaklar yalnızca geliştirme sunucusunda listelenir. */
+/** Published agents. Drafts are listed only on the development server. */
 export async function getPublishedAgents(): Promise<Agent[]> {
   const agents = await getCollection(
     'agents',
@@ -22,7 +22,7 @@ export async function getCategories(): Promise<Category[]> {
   return categories.sort(byOrder);
 }
 
-/** En az bir ajanı olan kategoriler, ajanlarıyla birlikte. */
+/** Categories that have at least one agent, together with their agents. */
 export async function getLibrary() {
   const [agents, categories] = await Promise.all([getPublishedAgents(), getCategories()]);
   const groups = categories
@@ -44,5 +44,5 @@ export function agentSearchText(agent: Agent, categoryName: string): string {
   return normalizeForSearch([name, categoryName, outcome, summary, ...keywords].join(' '));
 }
 
-export const agentHref = (agent: Agent) => `/ajanlar/${agent.id}/`;
+export const agentHref = (agent: Agent) => `/agents/${agent.id}/`;
 

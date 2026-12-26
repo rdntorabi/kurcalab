@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Yayına alırken gerçek alan adını buraya yaz (kanonik bağlantılar ve paylaşım kartları için):
-  // site: 'https://alanadin.com',
+  // The live address (used for canonical links).
+  site: 'https://kurcalab.netlify.app',
   devToolbar: { enabled: false },
 });

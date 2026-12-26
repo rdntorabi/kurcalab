@@ -1,14 +1,14 @@
 ---
 /**
- * Satır içi SVG simgeler (Lucide çizgi stili, ISC lisansı).
- * Yeni simge eklemek için aşağıdaki listeye <path> içeriğini ekle.
+ * Inline SVG icons (Lucide line style, ISC license).
+ * To add an icon, add its <path> content to the list below.
  */
 interface Props {
   name: string;
-  /** Simge tek başına anlam taşıyorsa erişilebilir ad ver; metnin yanındaysa boş bırak. */
+  /** Give an accessible name if the icon stands alone; leave empty if it is next to text. */
   label?: string;
   class?: string;
-  /** Başka bir SVG'nin içine yerleştirirken konum ve boyut. */
+  /** Position and size when placed inside another SVG. */
   x?: number;
   y?: number;
   size?: number;

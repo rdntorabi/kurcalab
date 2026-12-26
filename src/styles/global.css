@@ -1,6 +1,6 @@
 @import './tokens.css';
 
-/* ---- Temel ---------------------------------------------------------------- */
+/* ---- Base ---------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -105,10 +105,10 @@ button {
   transform: none;
 }
 
-/* ---- Düğmeler ------------------------------------------------------------
-   .btn            çerçeveli, sıradan eylem
-   .btn--secondary mor, bir panelin kendi eylemi
-   .btn--primary   limon, sayfanın TEK ana eylemi */
+/* ---- Buttons ------------------------------------------------------------
+   .btn            outlined, an ordinary action
+   .btn--secondary purple, the action of one panel
+   .btn--primary   lime, the ONE main action of the page */
 .btn {
   --btn-bg: transparent;
   --btn-fg: var(--color-text);
@@ -177,7 +177,7 @@ button {
   width: 100%;
 }
 
-/* ---- Etiket ---------------------------------------------------------------- */
+/* ---- Tag ---------------------------------------------------------------- */
 .tag {
   display: inline-block;
   padding: 0.125rem var(--space-2);
@@ -195,7 +195,7 @@ button {
   color: var(--color-text-muted);
 }
 
-/* ---- Bölümler ------------------------------------------------------------- */
+/* ---- Sections ------------------------------------------------------------- */
 .section {
   margin-top: var(--section-gap);
 }
@@ -225,7 +225,7 @@ button {
   background: var(--color-surface);
 }
 
-/* Afiş + yanındaki dar panel: her sayfanın ilk satırı */
+/* Banner + the narrow panel beside it: the first row of every page */
 .lead-row {
   display: grid;
   gap: var(--space-4);
@@ -237,7 +237,7 @@ button {
   }
 }
 
-/* Afiş: metin solda, karakter sağda; arkada gagadan çıkan iki ışık bandı */
+/* Banner: text on the left, character on the right; two light bands from the beak behind it */
 .banner {
   position: relative;
   isolation: isolate;
@@ -281,7 +281,7 @@ button {
 
 .banner__text {
   max-width: 34rem;
-  color: #ddd5f3; /* mor bandın üstünde de en az 4,5:1 */
+  color: #ddd5f3; /* at least 4.5:1 on the purple band too */
 }
 
 .banner__actions {

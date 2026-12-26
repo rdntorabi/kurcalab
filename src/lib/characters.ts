@@ -1,188 +1,188 @@
 /**
- * Ajan karakterleri. Görseller: src/assets/characters/<kimlik>.png
- * (asıl dosyalar brand/karakterler/ altında).
+ * Agent characters. Pictures: src/assets/characters/<id>.png
+ * (the originals are in brand/karakterler/).
  *
- * Her ajan, kendi dosyasında `character: <kimlik>` ile bir karakter seçer; iki ajan aynı
- * karakteri kullanamaz. Yeni ajan için yeni karakter: görseli src/assets/characters/ altına
- * koy ve buraya bir satır ekle.
+ * Each agent picks one with `character: <id>` in its own file; two agents can't use
+ * the same one. New character: put its picture in src/assets/characters/ and add a
+ * line here.
  */
 export const characters = {
   kalem: {
-    label: 'Kalemli mor bulut',
+    label: 'Purple cloud with a pencil',
   },
   megafon: {
-    label: 'Megafonlu limon yıldız',
+    label: 'Lime star with a megaphone',
   },
   kulaklik: {
-    label: 'Kulaklıklı pembe kalp',
+    label: 'Pink heart with headphones',
   },
   buyutec: {
-    label: 'Büyüteçli lila elmas',
+    label: 'Lilac diamond with a magnifying glass',
   },
   saat: {
-    label: 'Saatli mor çark',
+    label: 'Purple gear with a watch',
   },
   'tuy-kalem': {
-    label: 'Tüy kalemli pelerinli fasulye',
+    label: 'Caped bean with a quill',
   },
   bere: {
-    label: 'Bereli pembe bulut',
+    label: 'Pink cloud with a beanie',
   },
   vr: {
-    label: 'Gözlüklü mavi piksel',
+    label: 'Blue pixel with glasses',
   },
   gozluk: {
-    label: 'Gözlüklü limon üçgen',
+    label: 'Lime triangle with glasses',
   },
   'capsule-ivory-scarf': {
-    label: 'Atkılı krem kapsül',
+    label: 'Cream capsule with a scarf',
   },
   'capsule-lime-watch': {
-    label: 'Saatli limon kapsül',
+    label: 'Lime capsule with a watch',
   },
   'capsule-orchid-headset': {
-    label: 'Kulaklıklı pembe kapsül',
+    label: 'Pink capsule with headphones',
   },
   'capsule-periwinkle-glasses': {
-    label: 'Gözlüklü mavi kapsül',
+    label: 'Blue capsule with glasses',
   },
   'capsule-violet-quill': {
-    label: 'Tüy kalemli mor kapsül',
+    label: 'Purple capsule with a quill',
   },
   'cloud-ivory-headset': {
-    label: 'Kulaklıklı krem bulut',
+    label: 'Cream cloud with headphones',
   },
   'cloud-lime-quill': {
-    label: 'Tüy kalemli limon bulut',
+    label: 'Lime cloud with a quill',
   },
   'cloud-orchid-glasses': {
-    label: 'Gözlüklü pembe bulut',
+    label: 'Pink cloud with glasses',
   },
   'cloud-periwinkle-watch': {
-    label: 'Saatli mavi bulut',
+    label: 'Blue cloud with a watch',
   },
   'cloud-violet-beret': {
-    label: 'Bereli mor bulut',
+    label: 'Purple cloud with a beanie',
   },
   'cog-ivory-pencil': {
-    label: 'Kalemli krem çark',
+    label: 'Cream gear with a pencil',
   },
   'cog-lime-glasses': {
-    label: 'Gözlüklü limon çark',
+    label: 'Lime gear with glasses',
   },
   'cog-orchid-scarf': {
-    label: 'Atkılı pembe çark',
+    label: 'Pink gear with a scarf',
   },
   'cog-periwinkle-headset': {
-    label: 'Kulaklıklı mavi çark',
+    label: 'Blue gear with headphones',
   },
   'cog-violet-watch': {
-    label: 'Saatli koyu mor çark',
+    label: 'Dark purple gear with a watch',
   },
   'facet-ivory-watch': {
-    label: 'Saatli krem elmas',
+    label: 'Cream diamond with a watch',
   },
   'facet-lime-visor': {
-    label: 'Vizörlü limon elmas',
+    label: 'Lime diamond with a visor',
   },
   'facet-orchid-quill': {
-    label: 'Tüy kalemli pembe elmas',
+    label: 'Pink diamond with a quill',
   },
   'facet-periwinkle-beret': {
-    label: 'Bereli mavi elmas',
+    label: 'Blue diamond with a beanie',
   },
   'facet-violet-loupe': {
-    label: 'Büyüteçli mor elmas',
+    label: 'Purple diamond with a magnifying glass',
   },
   'folio-ivory-visor': {
-    label: 'Vizörlü krem kitap',
+    label: 'Cream book with a visor',
   },
   'folio-lime-pencil': {
-    label: 'Kalemli limon kitap',
+    label: 'Lime book with a pencil',
   },
   'folio-orchid-loupe': {
-    label: 'Büyüteçli pembe kitap',
+    label: 'Pink book with a magnifying glass',
   },
   'folio-periwinkle-megaphone': {
-    label: 'Megafonlu mavi kitap',
+    label: 'Blue book with a megaphone',
   },
   'folio-violet-scarf': {
-    label: 'Atkılı mor kitap',
+    label: 'Purple book with a scarf',
   },
   'heart-ivory-loupe': {
-    label: 'Büyüteçli krem kalp',
+    label: 'Cream heart with a magnifying glass',
   },
   'heart-lime-scarf': {
-    label: 'Atkılı limon kalp',
+    label: 'Lime heart with a scarf',
   },
   'heart-orchid-megaphone': {
-    label: 'Megafonlu pembe kalp',
+    label: 'Pink heart with a megaphone',
   },
   'heart-periwinkle-pencil': {
-    label: 'Kalemli mavi kalp',
+    label: 'Blue heart with a pencil',
   },
   'heart-violet-headset': {
-    label: 'Kulaklıklı mor kalp',
+    label: 'Purple heart with headphones',
   },
   'peak-ivory-megaphone': {
-    label: 'Megafonlu krem üçgen',
+    label: 'Cream triangle with a megaphone',
   },
   'peak-lime-headset': {
-    label: 'Kulaklıklı limon üçgen',
+    label: 'Lime triangle with headphones',
   },
   'peak-orchid-pencil': {
-    label: 'Kalemli pembe üçgen',
+    label: 'Pink triangle with a pencil',
   },
   'peak-periwinkle-scarf': {
-    label: 'Atkılı mavi üçgen',
+    label: 'Blue triangle with a scarf',
   },
   'peak-violet-glasses': {
-    label: 'Gözlüklü mor üçgen',
+    label: 'Purple triangle with glasses',
   },
   'petal-ivory-beret': {
-    label: 'Bereli krem çiçek',
+    label: 'Cream flower with a beanie',
   },
   'petal-lime-megaphone': {
-    label: 'Megafonlu limon çiçek',
+    label: 'Lime flower with a megaphone',
   },
   'petal-orchid-visor': {
-    label: 'Vizörlü pembe çiçek',
+    label: 'Pink flower with a visor',
   },
   'petal-periwinkle-loupe': {
-    label: 'Büyüteçli mavi çiçek',
+    label: 'Blue flower with a magnifying glass',
   },
   'petal-violet-pencil': {
-    label: 'Kalemli mor çiçek',
+    label: 'Purple flower with a pencil',
   },
   'pixel-ivory-glasses': {
-    label: 'Gözlüklü krem piksel',
+    label: 'Cream pixel with glasses',
   },
   'pixel-lime-beret': {
-    label: 'Bereli limon piksel',
+    label: 'Lime pixel with a beanie',
   },
   'pixel-orchid-watch': {
-    label: 'Saatli pembe piksel',
+    label: 'Pink pixel with a watch',
   },
   'pixel-periwinkle-quill': {
-    label: 'Tüy kalemli mavi piksel',
+    label: 'Blue pixel with a quill',
   },
   'pixel-violet-visor': {
-    label: 'Vizörlü mor piksel',
+    label: 'Purple pixel with a visor',
   },
   'ray-ivory-quill': {
-    label: 'Tüy kalemli krem yıldız',
+    label: 'Cream star with a quill',
   },
   'ray-lime-loupe': {
-    label: 'Büyüteçli limon yıldız',
+    label: 'Lime star with a magnifying glass',
   },
   'ray-orchid-beret': {
-    label: 'Bereli pembe yıldız',
+    label: 'Pink star with a beanie',
   },
   'ray-periwinkle-visor': {
-    label: 'Vizörlü mavi yıldız',
+    label: 'Blue star with a visor',
   },
   'ray-violet-megaphone': {
-    label: 'Megafonlu mor yıldız',
+    label: 'Purple star with a megaphone',
   },
 } as const;
 

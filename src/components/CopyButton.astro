@@ -1,18 +1,18 @@
 ---
 /**
- * Şablonu panoya kopyalayan düğme.
- * `target`, kopyalanacak metni içeren öğenin id'sidir; metin olduğu gibi (textContent) kopyalanır.
- * Aynı hedefe bağlı tüm düğmeler aynı durum mesajını paylaşır (`status` id'si).
+ * Button that copies the template to the clipboard.
+ * `target` is the id of the element with the text; the text is copied as it is (textContent).
+ * All buttons with the same target share one status message (the `status` id).
  */
 import Icon from './Icon.astro';
 import { t } from '../i18n';
 
 interface Props {
   target: string;
-  /** Başarı/hata mesajının yazılacağı öğenin id'si. */
+  /** Id of the element that shows the success or error message. */
   status: string;
   label?: string;
-  /** Başarılı kopyalamadan sonra gösterilecek mesaj. */
+  /** Message shown after a successful copy. */
   message?: string;
   variant?: 'primary' | 'secondary';
   size?: 'md' | 'lg';
@@ -50,7 +50,7 @@ const {
 <script>
   const RESET_AFTER_MS = 3000;
 
-  /** Eski tarayıcılar ve güvenli olmayan bağlantılar (http) için yedek yöntem. */
+  /** Fallback for old browsers and insecure (http) connections. */
   function legacyCopy(text: string): boolean {
     const area = document.createElement('textarea');
     area.value = text;
@@ -77,7 +77,7 @@ const {
         await navigator.clipboard.writeText(text);
         return true;
       } catch {
-        // Yedek yönteme düş.
+        // Fall back to the other method.
       }
     }
     return legacyCopy(text);
@@ -104,7 +104,7 @@ const {
 
       if (status) {
         status.dataset.state = ok ? 'success' : 'error';
-        // Mesajı yeniden yaz: aynı metin tekrar kopyalandığında da duyurulsun.
+        // Write the message again, so it is announced when the same text is copied twice.
         status.textContent = '';
         window.setTimeout(() => {
           status.textContent = ok ? button.dataset.msgSuccess ?? '' : button.dataset.msgFallback ?? '';
@@ -133,7 +133,7 @@ const {
     display: inline-grid;
   }
 
-  /* İki durum üst üste durur; genişlik değişmez, yerleşim kaymaz. */
+  /* The two states are stacked, so the width stays the same and nothing shifts. */
   .copy-btn__state {
     grid-area: 1 / 1;
     display: inline-flex;

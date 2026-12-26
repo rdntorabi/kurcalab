@@ -1,7 +1,7 @@
 import { site } from '../config/site';
-import { tr, type Strings } from './tr';
+import { en, type Strings } from './en';
 
-const dictionaries: Record<string, Strings> = { tr };
+const dictionaries: Record<string, Strings> = { en };
 
-/** Sitenin varsayılan dilindeki arayüz metinleri. */
-export const t: Strings = dictionaries[site.lang] ?? tr;
+/** Interface texts in the site's default language. */
+export const t: Strings = dictionaries[site.lang] ?? en;

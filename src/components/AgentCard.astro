@@ -7,7 +7,7 @@ import { agentHref, type Agent } from '../lib/agents';
 interface Props {
   agent: Agent;
   categoryName: string;
-  /** Arama betiğinin kullandığı sadeleştirilmiş metin. */
+  /** Simplified text used by the search script. */
   searchText: string;
   headingLevel?: 2 | 3 | 4;
 }
@@ -84,7 +84,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
     text-decoration: none;
   }
 
-  /* Tüm kart tıklanabilir; ekran okuyucular için tek bağlantı kalır. */
+  /* The whole card is clickable; screen readers still get a single link. */
   .agent-card__name a::after {
     content: '';
     position: absolute;

@@ -1,7 +1,7 @@
 ---
 /**
- * "Ajanlar iş başında": gerçek örnek çıktılardan kesitler, satır satır.
- * Metin, ajan dosyasındaki example.highlight alanından gelir.
+ * "Agents at work": excerpts from the example outputs, row by row.
+ * The text comes from the example.highlight field in the agent file.
  */
 import AgentAvatar from '../AgentAvatar.astro';
 import Icon from '../Icon.astro';
@@ -15,7 +15,7 @@ interface Props {
 const rows = Astro.props.agents.filter((agent) => agent.data.example.highlight).slice(0, 6);
 ---
 
-<section id="ornekler" class="section" aria-labelledby="showcase-title">
+<section id="examples" class="section" aria-labelledby="showcase-title">
   <div class="section__head">
     <h2 id="showcase-title" class="section__title">{t.home.showcaseTitle}</h2>
   </div>
@@ -23,7 +23,7 @@ const rows = Astro.props.agents.filter((agent) => agent.data.example.highlight).
     {
       rows.map((agent) => (
         <li>
-          <a class="row" href={`${agentHref(agent)}#ornek`}>
+          <a class="row" href={`${agentHref(agent)}#example`}>
             <span class="row__face">
               <AgentAvatar agent={agent} sizes="40px" />
             </span>

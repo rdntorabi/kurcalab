@@ -1,6 +1,6 @@
 ---
 /**
- * Ajanın kapak görseli: karakteri, sakin ve tek renkli bir zeminde.
+ * The agent's cover picture: its character on a calm, single-colour background.
  * Zemin rengi temadan gelir (tokens.css → --color-art); kutunun boyutunu kullanan yer belirler.
  */
 import AgentCharacter from './AgentCharacter.astro';
@@ -9,7 +9,7 @@ import type { Agent } from '../lib/agents';
 interface Props {
   agent: Agent;
   class?: string;
-  /** Karakter görselinin ekrandaki genişliği (tarayıcıya ipucu). */
+  /** Width of the character on screen (a hint for the browser). */
   sizes?: string;
   eager?: boolean;
 }
