@@ -1,6 +1,9 @@
 /**
- * Agent characters. Pictures: src/assets/characters/<id>.png
- * (the originals are in brand/karakterler/).
+ * Agent characters. For each one:
+ *   src/assets/characters/<id>.png   cut-out, transparent (small places, link previews, Instagram slides)
+ *   src/assets/scenes/<id>.webp      on the lit stage (cards and the agent page); optional
+ * Originals: brand/characters-2026-*.webp; the older ones are in brand/karakterler/.
+ * The ids describe the older pictures. They stay as they are, because agent files and the slides use them.
  *
  * Each agent picks one with `character: <id>` in its own file; two agents can't use
  * the same one. New character: put its picture in src/assets/characters/ and add a
@@ -8,34 +11,34 @@
  */
 export const characters = {
   kalem: {
-    label: 'Purple cloud with a pencil',
+    label: 'Purple cloud with a headset',
   },
   megafon: {
-    label: 'Lime star with a megaphone',
+    label: 'Yellow sunburst',
   },
   kulaklik: {
-    label: 'Pink heart with headphones',
+    label: 'Pink heart',
   },
   buyutec: {
-    label: 'Lilac diamond with a magnifying glass',
+    label: 'Lilac diamond with a monocle',
   },
   saat: {
-    label: 'Purple gear with a watch',
+    label: 'Purple gear',
   },
   'tuy-kalem': {
-    label: 'Caped bean with a quill',
+    label: 'Cream page with a folded corner',
   },
   bere: {
-    label: 'Pink cloud with a beanie',
+    label: 'Pink cloud with a beret',
   },
   vr: {
-    label: 'Blue pixel with glasses',
+    label: 'Blue pixel with headphones',
   },
   gozluk: {
     label: 'Lime triangle with glasses',
   },
   'capsule-ivory-scarf': {
-    label: 'Cream capsule with a scarf',
+    label: 'Cream capsule with a lime bookmark',
   },
   'capsule-lime-watch': {
     label: 'Lime capsule with a watch',
@@ -47,7 +50,7 @@ export const characters = {
     label: 'Blue capsule with glasses',
   },
   'capsule-violet-quill': {
-    label: 'Purple capsule with a quill',
+    label: 'Violet ink drop',
   },
   'cloud-ivory-headset': {
     label: 'Cream cloud with headphones',
@@ -62,10 +65,10 @@ export const characters = {
     label: 'Blue cloud with a watch',
   },
   'cloud-violet-beret': {
-    label: 'Purple cloud with a beanie',
+    label: 'Lilac four-pointed star',
   },
   'cog-ivory-pencil': {
-    label: 'Cream gear with a pencil',
+    label: 'Cream calendar page',
   },
   'cog-lime-glasses': {
     label: 'Lime gear with glasses',
@@ -92,13 +95,13 @@ export const characters = {
     label: 'Blue diamond with a beanie',
   },
   'facet-violet-loupe': {
-    label: 'Purple diamond with a magnifying glass',
+    label: 'Purple circle with sunglasses',
   },
   'folio-ivory-visor': {
     label: 'Cream book with a visor',
   },
   'folio-lime-pencil': {
-    label: 'Lime book with a pencil',
+    label: 'Lime open book',
   },
   'folio-orchid-loupe': {
     label: 'Pink book with a magnifying glass',
@@ -113,10 +116,10 @@ export const characters = {
     label: 'Cream heart with a magnifying glass',
   },
   'heart-lime-scarf': {
-    label: 'Lime heart with a scarf',
+    label: 'Lime star',
   },
   'heart-orchid-megaphone': {
-    label: 'Pink heart with a megaphone',
+    label: 'Pink double arrow shape',
   },
   'heart-periwinkle-pencil': {
     label: 'Blue heart with a pencil',
@@ -152,7 +155,7 @@ export const characters = {
     label: 'Blue flower with a magnifying glass',
   },
   'petal-violet-pencil': {
-    label: 'Purple flower with a pencil',
+    label: 'Purple flower with a newsboy cap',
   },
   'pixel-ivory-glasses': {
     label: 'Cream pixel with glasses',

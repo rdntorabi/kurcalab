@@ -1,5 +1,6 @@
 ---
 /** The searchable, filterable list. It has its own search box; on the home page the categories are buttons above it. */
+import Character from './Character.astro';
 import Icon from './Icon.astro';
 import ItemCard from './ItemCard.astro';
 import { t } from '../i18n';
@@ -117,6 +118,7 @@ const selects = (
   </p>
 
   <div class="empty panel" data-search-empty hidden>
+    <Character pose="connect" class="empty__bird" sizes="110px" />
     <p>
       <strong>{t.home.emptyTitle}</strong>
       {t.home.emptyBody}
@@ -304,6 +306,7 @@ const selects = (
   /* One row to swipe on phones, so the results stay close. */
   @media (max-width: 47.99rem) {
     .topics ul {
+      position: relative; /* keeps the hidden labels inside, or they widen the whole page */
       flex-wrap: nowrap;
       overflow-x: auto;
       margin-inline: calc(var(--space-4) * -1);
@@ -427,6 +430,10 @@ const selects = (
   .card-grid > li[hidden],
   .filters[hidden],
   .library__all[hidden],
+  .empty :global(.empty__bird) {
+    height: 8.5rem;
+  }
+
   .empty[hidden] {
     display: none;
   }

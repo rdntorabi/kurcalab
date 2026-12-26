@@ -30,7 +30,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   <div class="item-card__cover">
     {
       item.agent ? (
-        <AgentScene agent={item.agent} sizes="88px" />
+        <AgentScene agent={item.agent} sizes="150px" />
       ) : (
         <span class="item-card__icon">
           <Icon name={item.icon ?? 'wrench'} />
@@ -60,7 +60,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   .item-card {
     position: relative;
     display: grid;
-    grid-template-columns: 6.5rem minmax(0, 1fr);
+    grid-template-columns: 7.5rem minmax(0, 1fr);
     height: 100%;
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-lg);

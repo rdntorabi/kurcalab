@@ -1,4 +1,5 @@
 ---
+import Character from '../components/Character.astro';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
@@ -125,6 +126,7 @@ const year = new Date().getFullYear();
     </main>
 
     <footer class="site-footer">
+      <Character pose="walk" class="site-footer__bird" sizes="64px" />
       <p>{t.footer.disclaimer} {site.goatcounterCode && t.footer.counter}</p>
       <p>© {year} {site.name}. {t.footer.mascot}</p>
     </footer>
@@ -284,14 +286,23 @@ const year = new Date().getFullYear();
     box-shadow: none;
   }
 
+  /* Walks along the footer, back to the top. */
+  .site-footer :global(.site-footer__bird) {
+    position: absolute;
+    right: var(--page-gutter);
+    bottom: calc(100% - 2px);
+    height: 5.5rem;
+  }
+
   .site-footer {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: var(--space-2) var(--space-8);
     width: 100%;
     max-width: calc(var(--content-max) + 2 * var(--page-gutter));
-    margin: var(--section-gap) auto 0;
+    margin: max(var(--section-gap), 7.5rem) auto 0; /* room for the woodpecker */
     padding: var(--space-6) var(--page-gutter);
     color: var(--color-text-subtle);
     font-size: var(--text-xs);

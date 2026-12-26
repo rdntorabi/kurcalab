@@ -1,6 +1,6 @@
 ---
 /**
- * First screen: one question, and a box to answer it in. The woodpecker sits on the box and pecks while you type.
+ * First screen: one question, and a box to answer it in. The woodtypeer sits on the box with a laptop and types along with you.
  * The faint text behind it is made of the words of our own agent templates.
  */
 import Character from '../Character.astro';
@@ -27,7 +27,7 @@ const texture = Astro.props.agents
 
   <form class="ask" role="search" action="/#library" data-finder data-ask>
     <div class="ask__perch">
-      <Character pose="side" class="hero__character" alt={t.home.characterAlt} eager sizes="130px" />
+      <Character pose="laptop" class="hero__character" alt={t.home.characterAlt} eager sizes="130px" />
     </div>
     <div class="ask__field">
       <input
@@ -72,25 +72,25 @@ const texture = Astro.props.agents
   const { input, update } = setupFinder(form);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
 
-  let pecking: Animation | undefined;
-  const peck = () => {
-    if (still.matches || pecking?.playState === 'running') return;
-    pecking = bird.animate(
+  let typing: Animation | undefined;
+  const type = () => {
+    if (still.matches || typing?.playState === 'running') return;
+    typing = bird.animate(
       [
         { transform: 'rotate(0)' },
-        { transform: 'rotate(24deg) translateY(2%)', offset: 0.45, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
+        { transform: 'rotate(-4deg)', offset: 0.45, easing: 'cubic-bezier(0.3, 0, 0.2, 1)' },
         { transform: 'rotate(0)' },
       ],
       { duration: 190, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' },
     );
   };
-  input.addEventListener('input', peck);
+  input.addEventListener('input', type);
 
   for (const example of hero.querySelectorAll<HTMLButtonElement>('[data-example]')) {
     example.addEventListener('click', () => {
       input.value = example.textContent!.trim();
       input.focus();
-      peck();
+      type();
       void update();
     });
   }
@@ -181,13 +181,13 @@ const texture = Astro.props.agents
   .ask__perch {
     position: absolute;
     bottom: calc(100% - 3px);
-    left: clamp(1.25rem, 6%, 2.5rem);
+    right: clamp(1rem, 5%, 2rem);
   }
 
   .ask__perch :global(.hero__character) {
     width: auto;
-    height: clamp(5rem, 13vh, 7rem);
-    transform-origin: 48% 96%;
+    height: clamp(5.5rem, 14vh, 7.5rem);
+    transform-origin: 78% 97%;
   }
 
   .ask__field {

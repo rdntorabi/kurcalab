@@ -1,21 +1,21 @@
 ---
 /**
- * Kurcalab's woodpecker: the face of the brand (agents have their own characters).
- * Source: brand/kurcalab-karakter-pozlar.webp (four poses, transparent background).
- * Each pose is a separate PNG in src/assets/character/:
- *   front  → karakter-on.png      (faces the visitor)
- *   side   → karakter-yan.png     (side view, facing right)
- *   angled → karakter-capraz.png  (at an angle, facing right)
- *   back   → karakter-arka.png    (from behind)
- * Astro converts them to WebP and resizes them at build time.
+ * Kurcalab's woodpecker in the purple hoodie: the face of the brand (agents have their own characters).
+ * Originals: brand/kurcalab-mascot-poses.webp and brand/kurcalab-mascot-walk.webp.
+ * Each pose is a transparent PNG in src/assets/mascot/, with a thin light rim so its dark lines show on
+ * the dark theme. Every pose faces left. Astro converts them to WebP and resizes them at build time.
+ * (The four older pictures in src/assets/character/ are not used on the site any more.)
  */
 import { Image } from 'astro:assets';
-import back from '../assets/character/karakter-arka.png';
-import angled from '../assets/character/karakter-capraz.png';
-import front from '../assets/character/karakter-on.png';
-import side from '../assets/character/karakter-yan.png';
+import connect from '../assets/mascot/connect.png';
+import jump from '../assets/mascot/jump.png';
+import laptop from '../assets/mascot/laptop.png';
+import rest from '../assets/mascot/rest.png';
+import search from '../assets/mascot/search.png';
+import stand from '../assets/mascot/stand.png';
+import walk from '../assets/mascot/walk.png';
 
-const poses = { front, side, angled, back };
+const poses = { stand, search, laptop, jump, connect, rest, walk };
 
 interface Props {
   pose?: keyof typeof poses;
@@ -25,15 +25,13 @@ interface Props {
   /** Tells the browser the width on screen, e.g. "(min-width: 64rem) 320px, 50vw". */
   sizes?: string;
   eager?: boolean;
-  /** Flips the character horizontally. */
-  flip?: boolean;
 }
 
-const { pose = 'front', class: className, alt = '', sizes = '240px', eager = false, flip = false } = Astro.props;
+const { pose = 'stand', class: className, alt = '', sizes = '240px', eager = false } = Astro.props;
 const src = poses[pose];
 // Never generate a size larger than the source; the largest option is its own width.
 const widths = [...[120, 180, 240, 320].filter((w) => w < src.width), src.width];
-const classes = ['character', `character--${pose}`, flip && 'character--flip', className].filter(Boolean).join(' ');
+const classes = ['character', `character--${pose}`, className].filter(Boolean).join(' ');
 ---
 
 <Image
@@ -54,9 +52,5 @@ const classes = ['character', `character--${pose}`, flip && 'character--flip', c
     max-width: none;
     user-select: none;
     pointer-events: none;
-  }
-
-  .character--flip {
-    transform: scaleX(-1);
   }
 </style>

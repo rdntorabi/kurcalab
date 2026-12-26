@@ -14,7 +14,7 @@ import { t } from '../i18n';
       </div>
     </div>
     <div class="banner__art" aria-hidden="true">
-      <Character pose="back" class="not-found__character" sizes="(min-width: 48rem) 240px, 40vw" />
+      <Character pose="search" class="not-found__character" sizes="(min-width: 48rem) 320px, 50vw" />
     </div>
   </section>
 </BaseLayout>
@@ -23,8 +23,8 @@ import { t } from '../i18n';
   .banner__art :global(.not-found__character) {
     position: absolute;
     left: 50%;
-    top: 8%;
-    height: 112%;
+    bottom: 9%;
+    height: min(78%, 20rem);
     transform: translateX(-50%);
   }
 </style>

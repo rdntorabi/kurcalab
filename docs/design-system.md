@@ -29,7 +29,7 @@ The one bold element is the ask box with the woodpecker on its edge. It pecks wh
 3. **Depth comes from light, not shadow.** Panels are glass with a 1-pixel edge. The edge lights up near the pointer. A glow at the bottom means "this one is active".
 4. **Corners follow size.** 8 px small parts, 12 px buttons and fields, 20 px panels and the menu.
 5. **One font.** Figtree. Large headlines are light (350), card titles medium (550). No labels in all capitals. The monospace font is only for text you copy: templates and commands.
-6. **The woodpecker stands for the brand,** on the ask box and the 404 page. Every agent keeps its own character. Skills and tools get an icon.
+6. **The woodpecker stands for the brand:** on the ask box, one home page card, empty searches, the footer and the 404 page. Every agent keeps its own character. Skills and tools get an icon.
 7. **Motion is an answer.** Things move when you type, point, click or choose. Nothing starts on its own, and everything stands still with "reduce motion".
 8. **Touch targets are at least 44 px;** the focus ring is always visible; text contrast is at least 4.5:1 in both themes.
 9. **Only true facts.** Numbers are counted from the content files. The public text never says a template or a tool was "tested".
