@@ -41,7 +41,7 @@ export const en = {
     filterAll: 'All',
     filterLabel: 'Filter by category',
     searchLabel: 'What do you want to do?',
-    searchPlaceholder: 'Search agents or tasks',
+    searchPlaceholder: 'Search agents',
     searchResults: (n: number) => (n === 0 ? 'No matching agents.' : n === 1 ? '1 agent found.' : `${n} agents found.`),
     showAll: 'Show all',
     emptyTitle: 'There is no agent for this job yet.',

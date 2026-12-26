@@ -48,7 +48,8 @@ test('the build output exists', () => {
 test('home page: English, a one-sentence description and "View template" for every agent', () => {
   const html = read(dist, 'index.html');
   assert.match(html, /<html lang="en"/);
-  assert.match(html, /<h1[^>]*>Copy ready-made AI agents and run them in your own chat\.<\/h1>/);
+  const heading = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, '');
+  assert.equal(heading, 'Copy ready-made AI agents and run them in your own chat.');
   for (const agent of published) {
     assert.ok(html.includes(`href="/agents/${agent.slug}/"`), `${agent.slug} has no card`);
   }

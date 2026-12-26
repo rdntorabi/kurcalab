@@ -10,12 +10,14 @@ interface Props {
 }
 
 const { spotlight } = Astro.props;
+// Keep "ready-made" on one line: browsers may break a line at its hyphen.
+const [, before, word, after] = t.home.title.match(/^(.*?)(\S+-\S+)(.*)$/) ?? ['', t.home.title];
 ---
 
 <div class:list={[{ 'lead-row': spotlight }]}>
   <section class="banner on-dark" aria-labelledby="hero-title">
     <div class="banner__copy">
-      <h1 id="hero-title" class="banner__title hero__title">{t.home.title}</h1>
+      <h1 id="hero-title" class="banner__title hero__title">{before}{word && <span class="nowrap">{word}</span>}{after}</h1>
       <p class="banner__text">{t.home.lead}</p>
       <div class="banner__actions">
         <a class="btn btn--primary btn--lg" href="#library">{t.home.explore}</a>
@@ -56,6 +58,10 @@ const { spotlight } = Astro.props;
 <style>
   .hero__title {
     max-width: 20ch;
+  }
+
+  .nowrap {
+    white-space: nowrap;
   }
 
   /* The character runs off the bottom edge of the banner; no disc or frame. */
