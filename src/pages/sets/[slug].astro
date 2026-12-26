@@ -1,0 +1,192 @@
+---
+import AgentCharacter from '../../components/AgentCharacter.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import SetGrid from '../../components/SetGrid.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { getItems, getSets, resolveSteps, setAgents, type JobSet } from '../../lib/library';
+
+export async function getStaticPaths() {
+  return (await getSets()).map((set) => ({ params: { slug: set.id }, props: { set } }));
+}
+
+interface Props {
+  set: JobSet;
+}
+
+const { set } = Astro.props;
+const { name, outcome, summary, need, result } = set.data;
+const [items, sets] = await Promise.all([getItems(), getSets()]);
+const steps = resolveSteps(set, items);
+const cast = setAgents(steps).slice(0, 3);
+const others = sets.filter((other) => other.id !== set.id).slice(0, 4);
+---
+
+<BaseLayout title={t.meta.setTitle(name)} description={outcome} current="sets" image={`/og/sets/${set.id}.jpg`}>
+  <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
+    <ol role="list">
+      <li><a href="/sets/">{t.nav.sets}</a></li>
+      <li><span aria-current="page">{name}</span></li>
+    </ol>
+  </nav>
+
+  <section class="banner on-dark set-banner" aria-labelledby="set-title">
+    <div class="banner__copy">
+      <h1 id="set-title" class="banner__title">{name}</h1>
+      <p class="set-banner__outcome">{outcome}</p>
+      <p class="banner__text">{summary}</p>
+      <div class="banner__actions">
+        <a class="btn btn--primary btn--lg" href="#steps">{t.sets.start}</a>
+      </div>
+    </div>
+    <div class="banner__art set-banner__cast" aria-hidden="true">
+      {cast.map((agent) => <AgentCharacter id={agent.data.character} eager sizes="(min-width: 48rem) 220px, 30vw" />)}
+    </div>
+  </section>
+
+  <div class="facts">
+    <section class="facts__box panel" aria-labelledby="need-title">
+      <h2 id="need-title" class="facts__title">{t.sets.needTitle}</h2>
+      <ul class="facts__list">{need.map((line) => <li>{line}</li>)}</ul>
+    </section>
+    <section class="facts__box panel" aria-labelledby="result-title">
+      <h2 id="result-title" class="facts__title">{t.sets.resultTitle}</h2>
+      <p>{result}</p>
+    </section>
+  </div>
+
+  <section id="steps" class="section" aria-labelledby="steps-title">
+    <div class="section__head">
+      <h2 id="steps-title" class="section__title">{t.sets.stepsTitle}</h2>
+    </div>
+    <ol class="steps" role="list">
+      {
+        steps.map((step, i) => (
+          <li class="step panel">
+            <div class="step__copy">
+              <p class="step__num">{t.sets.step(i + 1)}</p>
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__text">{step.text}</p>
+            </div>
+            <ul class="step__items" role="list">
+              {step.items.map(({ item, optional }) => (
+                <li>
+                  <ItemCard item={item} headingLevel={4} optional={optional} />
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="section__head">
+      <h2 id="more-title" class="section__title">{t.sets.moreTitle}</h2>
+      <a class="btn" href="/sets/">{t.sets.all}</a>
+    </div>
+    <SetGrid sets={others} items={items} />
+  </section>
+</BaseLayout>
+
+<style>
+  .set-banner__outcome {
+    max-width: 30rem;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .set-banner__cast {
+    display: flex;
+    align-items: end;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .set-banner__cast :global(img) {
+    flex: 0 1 11rem;
+    width: 0;
+    min-width: 0;
+    max-height: 15rem;
+    object-fit: contain;
+  }
+
+  @media (max-width: 47.99rem) {
+    .set-banner__cast {
+      min-height: 9rem;
+      padding-top: 0;
+    }
+
+    .set-banner__cast :global(img) {
+      max-height: 8rem;
+    }
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .facts__box {
+    padding: var(--space-5);
+  }
+
+  .facts__title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-lg);
+  }
+
+  .facts__list {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .step__num {
+    color: var(--color-accent-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+  }
+
+  .step__title {
+    margin-top: var(--space-1);
+    font-size: var(--text-lg);
+  }
+
+  .step__text {
+    margin-top: var(--space-2);
+    max-width: var(--prose-max);
+    color: var(--color-text-muted);
+  }
+
+  .step__items {
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  @media (min-width: 56rem) {
+    .step {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

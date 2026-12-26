@@ -1,0 +1,26 @@
+name: "Excalidraw"
+type: tool
+category: design
+icon: palette
+outcome: "Sketch diagrams and rough screens in your browser, without an account."
+summary: "A simple whiteboard with a hand-drawn look. You can draw together with others, and export your sketch as a PNG or SVG."
+goodFor:
+  - "A rough sketch of a page or an app"
+  - "A flow chart to explain an idea"
+  - "Drawing together in a call"
+firstStep:
+  text: "Open the website and start drawing."
+  url: https://excalidraw.com
+link: https://github.com/excalidraw/excalidraw
+maker: "Excalidraw"
+license: "MIT"
+cost: mixed
+costNote: "The editor is free. Excalidraw+ is a separate paid plan."
+worksWith: [any]
+worksWithNote: "It runs on its own. Upload a picture of your sketch to a chat that reads images."
+level: easy
+goodToKnow:
+  - "Your drawing is saved in your browser. Export a copy, so you don’t lose it when you clear your browser data."
+keywords: ["whiteboard", "diagram", "wireframe", "sketch", "flowchart"]
+checked: 2026-12-26
+order: 3

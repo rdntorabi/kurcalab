@@ -1,29 +1,29 @@
 ---
+import Library from '../components/Library.astro';
+import SetGrid from '../components/SetGrid.astro';
 import Faq from '../components/home/Faq.astro';
 import Hero from '../components/home/Hero.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
-import Library from '../components/home/Library.astro';
 import Showcase from '../components/home/Showcase.astro';
-import Workflow from '../components/home/Workflow.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 import { t } from '../i18n';
-import { getCategories, getLibrary } from '../lib/agents';
+import { getPublishedAgents } from '../lib/agents';
+import { getItems, getSets } from '../lib/library';
 
-const { agents } = await getLibrary();
-const categories = await getCategories();
-const bySlug = (slug: string) => agents.find((agent) => agent.id === slug);
-const spotlight = bySlug(site.spotlightAgent);
-const workflow = site.workflow.flatMap(({ slug, verb }) => {
-  const agent = bySlug(slug);
-  return agent ? [{ agent, verb }] : [];
-});
+const [agents, items, sets] = await Promise.all([getPublishedAgents(), getItems(), getSets()]);
+const spotlight = agents.find((agent) => agent.id === site.spotlightAgent);
 ---
 
-<BaseLayout title={t.meta.homeTitle} description={t.meta.homeDescription} current="library">
+<BaseLayout title={t.meta.homeTitle} description={t.meta.homeDescription} current="home">
   <Hero spotlight={spotlight} />
-  <Library agents={agents} categories={categories} />
-  {workflow.length > 1 && <Workflow steps={workflow} />}
+  <section id="sets" class="section" aria-labelledby="sets-title">
+    <div class="section__head">
+      <h2 id="sets-title" class="section__title">{t.home.setsTitle}</h2>
+    </div>
+    <SetGrid sets={sets} items={items} />
+  </section>
+  <Library items={items} title={t.home.libraryTitle} everything />
   <Showcase agents={agents} />
   <HowItWorks />
   <Faq />

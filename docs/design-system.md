@@ -38,11 +38,13 @@ Goal: a calm resource that is quick to scan and that anyone interested in AI can
 │ cate-  ├──────────────────────┴────────┤   │ action panel         │
 │ gories │ content                       │   │ content              │
 └────────┴───────────────────────────────┘   ├──────────────────────┤
-                                             │ bottom menu (4 items)│
+                                             │ bottom menu (5 items)│
                                              └──────────────────────┘
 ```
 
-On narrow screens the categories become a scrolling row of filters above the library.
+The library has buttons for the type and lists for category, assistant, level and cost. On phones the lists stand two by two.
+
+Cards: `ItemCard.astro` for agents (character), skills and tools (icon); `SetCard.astro` for sets. Skills and tools never get a character.
 
 ## Files
 

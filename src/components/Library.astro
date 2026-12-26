@@ -1,0 +1,336 @@
+---
+/** The searchable, filterable list. The search box is in the top bar and the category links in the sidebar (BaseLayout). */
+import ItemCard from './ItemCard.astro';
+import { t } from '../i18n';
+import type { ItemType, LibraryItem } from '../lib/library';
+
+interface Props {
+  items: LibraryItem[];
+  title: string;
+  /** The home page shows everything, so the category links in the menu filter this list. */
+  everything?: boolean;
+}
+
+const { items, title, everything = false } = Astro.props;
+
+const types = (['agent', 'skill', 'tool'] as ItemType[]).filter((type) => items.some((item) => item.type === type));
+const present = <K extends string>(names: Record<K, string>, has: (key: K) => boolean) =>
+  (Object.entries(names) as [K, string][]).filter(([key]) => has(key));
+const categoryNames = Object.fromEntries(items.map((item) => [item.category, item.categoryName]));
+const { any, ...assistants } = t.assistants;
+// A filter appears only when there is something to choose from.
+const selects = (
+  [
+    ['category', Object.entries(categoryNames)],
+    ['with', items.some((i) => i.type !== 'agent') ? Object.entries(assistants) : []],
+    ['level', present(t.levels, (key) => items.some((item) => item.level === key))],
+    ['cost', present(t.costs, (key) => items.some((item) => item.cost === key))],
+  ] as const
+).filter(([, options]) => options.length > 1);
+---
+
+<section id="library" class="section library" aria-labelledby="library-title" data-everything={everything ? '' : undefined}>
+  <div class="section__head library__head">
+    <h2 id="library-title" class="section__title">
+      {title}
+      <span class="library__count" data-library-count>{t.home.itemCount(items.length)}</span>
+    </h2>
+    <button class="btn library__all" type="button" data-search-clear hidden>{t.home.clearSearch}</button>
+  </div>
+
+  {/* Shown by the script: without JavaScript the full list is there, without filters. */}
+  <div class="filters" data-filters hidden>
+    {
+      types.length > 1 && (
+        <div class="filters__types" role="group" aria-label={t.home.filterType}>
+          <button type="button" class="filter" aria-pressed="true" data-type-filter="">
+            {t.home.filterAll}
+          </button>
+          {types.map((type) => (
+            <button type="button" class="filter" aria-pressed="false" data-type-filter={type}>
+              {t.typesPlural[type]}
+            </button>
+          ))}
+        </div>
+      )
+    }
+    <div class="filters__selects">
+      {
+        selects.map(([key, options]) => (
+          <label class="pick">
+            {t.home.filters[key]}
+            <select data-select-filter={key}>
+              <option value="">{t.home.filterAny[key]}</option>
+              {options.map(([value, label]) => (
+                <option value={value}>{label}</option>
+              ))}
+            </select>
+          </label>
+        ))
+      }
+    </div>
+  </div>
+
+  <p class="sr-only" role="status" aria-live="polite" data-search-status></p>
+
+  <ul class="card-grid" role="list">
+    {items.map((item) => <li><ItemCard item={item} /></li>)}
+  </ul>
+
+  <div class="empty panel" data-search-empty hidden>
+    <p>
+      <strong>{t.home.emptyTitle}</strong>
+      {t.home.emptyBody}
+    </p>
+    <button class="btn" type="button" data-search-clear>{t.home.clearSearch}</button>
+  </div>
+</section>
+
+<script>
+  import { normalizeForSearch } from '../lib/search';
+  import { t } from '../i18n';
+
+  const all = <T extends HTMLElement>(selector: string) => Array.from(document.querySelectorAll<T>(selector));
+  const library = document.querySelector<HTMLElement>('#library');
+  const input = document.querySelector<HTMLInputElement>('[data-search-input]');
+  const form = document.querySelector<HTMLFormElement>('[data-search-form]');
+  const status = document.querySelector<HTMLElement>('[data-search-status]');
+  const count = document.querySelector<HTMLElement>('[data-library-count]');
+  const empty = document.querySelector<HTMLElement>('[data-search-empty]');
+  const filterBar = document.querySelector<HTMLElement>('[data-filters]');
+  const clears = all<HTMLButtonElement>('[data-search-clear]');
+  const typeButtons = all<HTMLButtonElement>('[data-type-filter]');
+  const selects = all<HTMLSelectElement>('[data-select-filter]');
+  const links = all<HTMLAnchorElement>('[data-category-link]');
+  const cards = library ? Array.from(library.querySelectorAll<HTMLElement>('[data-item-card]')) : [];
+
+  if (library && input) {
+    if (filterBar) filterBar.hidden = false;
+    const params = new URLSearchParams(location.search);
+    let type = params.get('type') ?? '';
+    if (!typeButtons.some((button) => button.dataset.typeFilter === type)) type = '';
+    for (const select of selects) {
+      const wanted = params.get(select.dataset.selectFilter!) ?? '';
+      if (Array.from(select.options).some((option) => option.value === wanted)) select.value = wanted;
+    }
+    input.value = params.get('q') ?? '';
+    let timer: number | undefined;
+
+    const matches = (card: HTMLElement, terms: string[]) =>
+      (!type || card.dataset.type === type) &&
+      selects.every((select) => {
+        if (!select.value) return true;
+        const values = (card.dataset[select.dataset.selectFilter!] ?? '').split(' ');
+        // Tools that run on their own ("any") fit every assistant.
+        return values.includes(select.value) || values.includes('any');
+      }) &&
+      terms.every((term) => (card.dataset.search ?? '').includes(term));
+
+    const apply = () => {
+      const terms = normalizeForSearch(input.value).split(' ').filter(Boolean);
+      const filtered = terms.length > 0 || type !== '' || selects.some((select) => select.value);
+      const category = selects.find((select) => select.dataset.selectFilter === 'category')?.value ?? '';
+      let visible = 0;
+      for (const card of cards) {
+        const match = matches(card, terms);
+        card.closest('li')!.hidden = !match;
+        if (match) visible++;
+      }
+      for (const button of typeButtons) button.setAttribute('aria-pressed', String(button.dataset.typeFilter === type));
+      for (const select of selects) select.toggleAttribute('data-active', select.value !== '');
+      for (const link of links) {
+        if (category && link.dataset.categoryLink === category) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const button of clears) button.hidden = !filtered;
+      if (count) count.textContent = t.home.itemCount(visible);
+      if (empty) empty.hidden = visible > 0;
+      if (status) {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          status.textContent = filtered ? t.home.searchResults(visible) : '';
+        }, 400);
+      }
+      // Keep the address in step with the visible results, so it can be shared and reloaded.
+      const url = new URL(location.href);
+      const values: [string, string][] = [
+        ['q', input.value.trim()],
+        ['type', type],
+        ...selects.map((select): [string, string] => [select.dataset.selectFilter!, select.value]),
+      ];
+      for (const [key, value] of values) {
+        if (value) url.searchParams.set(key, value);
+        else url.searchParams.delete(key);
+      }
+      if (url.href !== location.href) history.replaceState(null, '', url);
+    };
+
+    const showLibrary = () => library.scrollIntoView({ block: 'start', behavior: 'instant' });
+    const reset = () => {
+      input.value = '';
+      type = '';
+      for (const select of selects) select.value = '';
+    };
+
+    for (const button of typeButtons) {
+      button.addEventListener('click', () => {
+        type = button.dataset.typeFilter ?? '';
+        apply();
+      });
+    }
+    for (const select of selects) select.addEventListener('change', apply);
+
+    if (library.hasAttribute('data-everything')) {
+      for (const link of links) {
+        link.addEventListener('click', (event) => {
+          if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+          event.preventDefault();
+          // The number beside the link counts the whole category, so other filters are cleared.
+          reset();
+          const select = selects.find((s) => s.dataset.selectFilter === 'category');
+          if (select) select.value = link.dataset.categoryLink ?? '';
+          apply();
+          showLibrary();
+        });
+      }
+    }
+
+    input.addEventListener('input', () => {
+      apply();
+      if (input.value) showLibrary();
+    });
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      showLibrary();
+    });
+    for (const button of clears) {
+      button.addEventListener('click', () => {
+        reset();
+        apply();
+        input.focus({ preventScroll: true });
+      });
+    }
+    apply();
+    // Show the results at once when arriving from another page with a search or a category.
+    if (location.hash === '#library') showLibrary();
+  }
+</script>
+
+<style>
+  .library__head {
+    min-height: var(--tap-target);
+  }
+
+  .library__count {
+    margin-left: var(--space-2);
+    color: var(--color-text-subtle);
+    font-size: var(--text-base);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0;
+  }
+
+  .filters {
+    display: grid;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+  }
+
+  .filters__types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .filter {
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+
+  .filter[aria-pressed='true'] {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-text);
+  }
+
+  .filters__selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .pick {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+  }
+
+  /* 16px text, so iPhones don't zoom in when a list is opened. */
+  .pick select {
+    width: 100%;
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--text-base);
+    cursor: pointer;
+  }
+
+  .pick select[data-active] {
+    border-color: var(--color-accent);
+  }
+
+  .pick option {
+    background: var(--color-bg);
+    color: var(--color-text);
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .card-grid > li[hidden],
+  .filters[hidden],
+  .library__all[hidden],
+  .empty[hidden] {
+    display: none;
+  }
+
+  .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .empty p {
+    display: grid;
+    gap: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  .empty strong {
+    color: var(--color-text);
+  }
+
+  @media (min-width: 48rem) {
+    .filters__selects {
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 14rem));
+    }
+  }
+</style>

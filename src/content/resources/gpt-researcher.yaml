@@ -1,0 +1,28 @@
+name: "GPT Researcher"
+type: tool
+category: research
+icon: search
+outcome: "Get a research report with a source list from one question."
+summary: "An open-source research agent. It splits your question into smaller ones, collects information from the web or your files, and writes a report with citations."
+goodFor:
+  - "A first look at a market or competitors"
+  - "Background for an article"
+  - "A list of sources to read yourself"
+firstStep:
+  text: "Install Python 3.12 or later and get the API keys listed in the guide. Then run this command."
+  command: "pip install gpt-researcher"
+  url: https://docs.gptr.dev
+link: https://github.com/assafelovic/gpt-researcher
+maker: "Assaf Elovic"
+license: "Apache-2.0"
+cost: mixed
+costNote: "The software is free. The AI and search services it uses can charge you."
+worksWith: [any]
+worksWithNote: "It runs on its own with API keys. You can also add it to Claude as a skill."
+level: technical
+goodToKnow:
+  - "Set a spending limit on your API keys before you start."
+  - "Open the sources and check them. A citation doesn’t make a sentence true."
+keywords: ["deep research", "market research", "report", "competitors", "sources"]
+checked: 2026-12-26
+order: 5

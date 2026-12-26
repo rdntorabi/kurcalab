@@ -1,0 +1,273 @@
+---
+import CopyButton from '../../components/CopyButton.astro';
+import Icon from '../../components/Icon.astro';
+import InSets from '../../components/InSets.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { getItems, getResources, type Resource } from '../../lib/library';
+
+export async function getStaticPaths() {
+  return (await getResources()).map((resource) => ({ params: { slug: resource.id }, props: { resource } }));
+}
+
+interface Props {
+  resource: Resource;
+}
+
+const { resource } = Astro.props;
+const { data } = resource;
+const items = await getItems();
+const self = items.find((item) => item.type !== 'agent' && item.id === resource.id)!;
+const others = items
+  .filter((item) => item.type !== 'agent' && item.id !== resource.id)
+  .sort((a, b) => Number(b.category === self.category) - Number(a.category === self.category))
+  .slice(0, 3);
+const checked = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(data.checked);
+const works = data.worksWith.map((id) => t.assistants[id]).join(', ');
+const onGithub = data.link.startsWith('https://github.com/');
+---
+
+<BaseLayout title={t.meta.toolTitle(data.name)} description={data.outcome} current="tools" currentCategory={self.category}>
+  <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
+    <ol role="list">
+      <li><a href="/tools/">{t.nav.tools}</a></li>
+      <li><a href={`/?category=${self.category}#library`}>{self.categoryName}</a></li>
+      <li><span aria-current="page">{data.name}</span></li>
+    </ol>
+  </nav>
+
+  <div class="tool">
+    <div class="tool__main">
+      <header class="intro panel">
+        <span class="intro__icon"><Icon name={data.icon} /></span>
+        <div class="intro__copy">
+          <p class="intro__tags">
+            <span class="tag">{t.types[data.type]}</span>
+            <span class="tag tag--quiet">{t.costs[data.cost]}</span>
+            <span class="tag tag--quiet">{t.levels[data.level]}</span>
+            {data.draft && <span class="tag tag--quiet">{t.agent.draft}</span>}
+          </p>
+          <h1 class="intro__title">{data.name}</h1>
+          <p class="intro__outcome">{data.outcome}</p>
+          <p class="intro__summary">{data.summary}</p>
+        </div>
+      </header>
+
+      <section class="box panel" aria-labelledby="start-title">
+        <h2 id="start-title" class="box__title">{t.tool.startTitle}</h2>
+        <p>{data.firstStep.text}</p>
+        {
+          data.firstStep.command && (
+            <>
+              <pre id="command-text" class="command" tabindex="0" aria-labelledby="start-title">{data.firstStep.command}</pre>
+              <div class="box__actions">
+                <CopyButton
+                  target="command-text"
+                  status="copy-status"
+                  label={t.tool.copyCommand}
+                  message={t.tool.copiedCommand}
+                  variant="secondary"
+                />
+                <p id="copy-status" class="copy-status" role="status" />
+              </div>
+            </>
+          )
+        }
+        {
+          data.firstStep.url && (
+            <p class="box__actions">
+              <a class="btn" href={data.firstStep.url} rel="noopener noreferrer">
+                {t.tool.startLink}
+                <Icon name="external-link" />
+              </a>
+            </p>
+          )
+        }
+      </section>
+
+      <div class="pair">
+        <section class="box panel" aria-labelledby="good-title">
+          <h2 id="good-title" class="box__title">{t.tool.goodForTitle}</h2>
+          <ul class="box__list">{data.goodFor.map((line) => <li>{line}</li>)}</ul>
+        </section>
+        {
+          data.goodToKnow.length > 0 && (
+            <section class="box panel" aria-labelledby="know-title">
+              <h2 id="know-title" class="box__title">
+                {t.tool.goodToKnowTitle}
+              </h2>
+              <ul class="box__list">
+                {data.goodToKnow.map((line) => (
+                  <li>{line}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </div>
+    </div>
+
+    <aside class="tool__aside" aria-label={t.tool.detailsTitle}>
+      <a class="btn btn--primary btn--lg btn--block" href={data.link} rel="noopener noreferrer">
+        <Icon name={onGithub ? 'github' : 'globe'} />
+        {t.tool.visit}
+      </a>
+      <dl class="details panel">
+        <div class="details__row">
+          <dt>{t.tool.cost}</dt>
+          <dd>{t.costs[data.cost]}<p class="details__note">{data.costNote}</p></dd>
+        </div>
+        <div class="details__row">
+          <dt>{t.tool.worksWith}</dt>
+          <dd>{works}<p class="details__note">{data.worksWithNote}</p></dd>
+        </div>
+        <div class="details__row">
+          <dt>{t.tool.level}</dt>
+          <dd>{t.levels[data.level]}<p class="details__note">{t.levelNotes[data.level]}</p></dd>
+        </div>
+        <div class="details__row"><dt>{t.tool.maker}</dt><dd>{data.maker}</dd></div>
+        <div class="details__row"><dt>{t.tool.license}</dt><dd>{data.license}</dd></div>
+        <div class="details__row">
+          <dt>{t.tool.checked}</dt>
+          <dd>{checked}<p class="details__note">{t.tool.checkedNote}</p></dd>
+        </div>
+      </dl>
+    </aside>
+  </div>
+
+  <InSets itemId={resource.id} />
+
+  <section class="section" aria-labelledby="more-title">
+    <div class="section__head">
+      <h2 id="more-title" class="section__title">{t.tool.moreTitle}</h2>
+      <a class="btn" href="/tools/">{t.tool.all}</a>
+    </div>
+    <ul class="more" role="list">
+      {others.map((item) => <li><ItemCard item={item} /></li>)}
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .tool,
+  .tool__main,
+  .tool__aside,
+  .pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    padding: clamp(var(--space-5), 3vw, var(--space-8));
+  }
+
+  .intro__icon {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-lg);
+    background: var(--color-art);
+    color: var(--color-accent-strong);
+  }
+
+  .intro__icon :global(svg) {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .intro__copy {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .intro__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .intro__title {
+    font-size: var(--text-3xl);
+  }
+
+  .intro__outcome {
+    max-width: 38rem;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .intro__summary {
+    max-width: var(--prose-max);
+    color: var(--color-text-muted);
+  }
+
+  .box {
+    padding: var(--space-5);
+  }
+
+  .box__title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-lg);
+  }
+
+  .box__list {
+    display: grid;
+    gap: var(--space-2);
+    padding-left: var(--space-5);
+  }
+
+  .box__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .command {
+    margin: var(--space-3) 0 0;
+    padding: var(--space-4);
+    overflow-x: auto;
+    border-radius: var(--radius-md);
+    background: var(--color-surface-sunken);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  @media (min-width: 48rem) {
+    .intro {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .pair {
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .tool {
+      grid-template-columns: minmax(0, 1fr) var(--rail-width);
+    }
+
+    .tool__aside {
+      position: sticky;
+      top: calc(var(--topbar-height) + var(--space-4));
+      align-self: start;
+    }
+  }
+</style>

@@ -1,6 +1,6 @@
 # Kurcalab
 
-A library of ready-made AI agent templates. Visitors find the agent that fits their job, see an example, copy the template and paste it into their own Claude or ChatGPT chat.
+A library for using AI, sorted by what people want to do. It holds agent templates to copy, cards for AI skills and tools, and sets that put them in order for one job.
 
 It is a static [Astro](https://astro.build) site. No server, database or account is needed.
 
@@ -31,6 +31,22 @@ The site is hosted on Netlify; any other static host works too.
 4. Delete the line `draft: true` or change it to `false`.
 5. Check it with `npm run verify`. If a field is missing or wrong, it tells you which file and which field.
 
+## Adding a skill or tool
+
+One file = one card: `src/content/resources/<name>.yaml`. Copy an existing one and change every field.
+
+- Read the official page the same day and write that day in `checked`. If something isn't clear there, leave it out; never guess.
+- Write it in our own words. The `command` must be exactly the official one.
+- `type`: `skill` is added to an AI assistant, `tool` runs on its own (then `worksWith: [any]`).
+- `level`: `easy` = browser or chat, `medium` = one install step, `technical` = Python, API keys or a server.
+- `cost`: `free`, `mixed` (free and paid) or `paid`; explain it in `costNote`.
+
+## Adding a set
+
+One file = one job: `src/content/sets/<name>.yaml`. Each step lists `agent:` or `resource:` names (file names without the ending). A name that isn't in the library stops the build.
+
+## More
+
 If you need a new category, add an item to `src/content/categories.yaml`.
 
 Optional fields (`license`, `tools`, `platformTests`, `steps`, `example.exchange`, `example.highlight`) appear on the page only when they are filled in. If the source is GitHub, write `source.type: github` and the repository details; add only tests you really did under `platformTests`.
@@ -40,18 +56,25 @@ Optional fields (`license`, `tools`, `platformTests`, `steps`, `example.exchange
 | File | Content |
 | --- | --- |
 | `src/content/agents/*.md` | Agents: one file = one agent |
+| `src/content/resources/*.yaml` | Skills and tools: one file = one card |
+| `src/content/sets/*.yaml` | Sets: one file = one job |
 | `src/content/categories.yaml` | Categories |
-| `src/content.config.ts` | Schema of the agent fields |
+| `src/content.config.ts` | Schema of all content fields |
+| `src/lib/library.ts` | Puts agents, skills and tools in one list and checks the sets |
+| `src/components/Library.astro` | The list with search and filters |
 | `docs/design-system.md` | Design rules: layout, button priority, use of colour and characters |
 | `src/styles/tokens.css` | All colour, font, spacing and motion settings |
 | `src/components/Logo.astro` | Logo |
 | `src/lib/characters.ts` | Agent characters |
 | `src/components/AgentScene.astro` | Agent cover (character on a calm, single-colour background) |
 | `src/components/Character.astro` | Woodpecker: the face of the brand, four poses (not used for agents) |
-| `src/components/home/` | Home page sections (banner and new agent, library, workflow, examples, steps, FAQ) |
-| `src/config/site.ts` | The agent beside the banner (`spotlightAgent`) and the "From idea to published" order (`workflow`) |
+| `src/components/home/` | Home page sections (banner and new agent, examples, steps, FAQ) |
+| `src/config/site.ts` | The agent beside the banner (`spotlightAgent`) and the visitor counter (`goatcounterCode`) |
 | `src/i18n/en.ts` | Interface texts |
-| `src/pages/index.astro` | Home page / library |
+| `src/pages/index.astro` | Home page: sets, then the whole library |
+| `src/pages/sets/`, `src/pages/tools/` | Set pages; skill and tool pages |
+| `src/pages/og/` | Preview images for shared links |
+| `src/pages/sitemap.xml.ts`, `robots.txt.ts` | For search engines |
 | `src/pages/agents/[slug].astro` | Agent page |
 | `public/_redirects` | Sends the old Turkish addresses (`/ajanlar/…`) to the new pages |
 | `tests/site.test.mjs` | Tests that check the built site |
@@ -65,7 +88,7 @@ All the rules: [docs/design-system.md](docs/design-system.md).
 - **Logo:** `public/brand/kurcalab-logo.png` (transparent, cropped). The original is `brand/kurcalab-logo-orijinal.png`. The copy for the dark theme, with the dark purple parts in lavender white, is `public/brand/kurcalab-logo-koyu-tema.png`.
 - **Font:** Headings and body use Figtree (`@fontsource-variable/figtree`), served with the site. The steps for going back to Adelphi are in `src/config/site.ts`.
 - **Brand character:** The woodpecker is the face of the brand; it isn't used for agents. The original drawing is `brand/kurcalab-karakter-pozlar.webp` (four poses, transparent). The poses are separate PNGs in `src/assets/character/`: front (`karakter-on.png`, not used now), side (`karakter-yan.png`, home page banner), diagonal (`karakter-capraz.png`, not used now) and back (`karakter-arka.png`, 404 page). Choose one with `pose` in `src/components/Character.astro`.
-- **Agent characters:** Every agent has its own character, chosen with `character: <id>` in the agent file. It appears on the card, in badges, in the workflow and in the sample chat. To add one, put the picture at `src/assets/characters/<id>.png` and add a line to `src/lib/characters.ts` (originals: `brand/karakterler/`). The tests warn you if two agents share a character or an agent has none.
+- **Agent characters:** Every agent has its own character, chosen with `character: <id>` in the agent file. It appears on the card, in badges, in the sets and in the sample chat. To add one, put the picture at `src/assets/characters/<id>.png` and add a line to `src/lib/characters.ts` (originals: `brand/karakterler/`). The tests warn you if two agents share a character or an agent has none.
 - **Agent covers:** `src/components/AgentScene.astro` shows the character on a single-colour background that follows the theme (`--color-art`).
 - **Home page examples:** "Agents at work" shows the `example.highlight` field of the first six agents, line by line.
 - **Category icons:** the `icon` field in `src/content/categories.yaml`; the names come from the list in `src/components/Icon.astro`.

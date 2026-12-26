@@ -1,0 +1,26 @@
+name: "Superpowers"
+type: skill
+category: technology
+icon: list-checks
+outcome: "Make your coding agent ask, plan and test before it writes code."
+summary: "A set of skills for coding agents. The agent first asks what you want, shows you a design in short parts, and builds after you say yes."
+goodFor:
+  - "Building your first app with an AI agent"
+  - "Projects that keep going in the wrong direction"
+  - "Getting a written plan before any code"
+firstStep:
+  text: "In Claude Code, type this command."
+  command: "/plugin install superpowers@claude-plugins-official"
+link: https://github.com/obra/superpowers
+maker: "Jesse Vincent"
+license: "MIT"
+cost: free
+costNote: "The skills are free. Your coding agent may need a paid plan."
+worksWith: [claude, chatgpt, gemini]
+worksWithNote: "Made for coding agents: Claude Code, Codex and Gemini CLI, among others."
+level: medium
+goodToKnow:
+  - "It asks more questions than you may be used to, so small changes take longer."
+keywords: ["coding", "app", "plan", "tests", "claude code", "codex"]
+checked: 2026-12-26
+order: 9

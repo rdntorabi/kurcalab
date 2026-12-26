@@ -1,0 +1,26 @@
+name: "Boring Marketing Skills"
+type: skill
+category: marketing
+icon: megaphone
+outcome: "Find your angle, write your pages and work on local search with 32 skills."
+summary: "Free marketing skills by James Dickerson, with a deep pack for local businesses. You name a business; the skills read its site and reviews and suggest what to do next."
+goodFor:
+  - "Local shops, salons and service businesses"
+  - "Finding the words your customers use"
+  - "Checking a Google Business Profile"
+firstStep:
+  text: "Install Node.js and run this command. Then type /start-here and name your business."
+  command: "npx skills add boringmarketer/boring-marketing-skills"
+link: https://github.com/boringmarketer/boring-marketing-skills
+maker: "James Dickerson"
+license: "MIT"
+cost: free
+costNote: "The skills are free, and they work without a paid tool."
+worksWith: [claude, chatgpt]
+worksWithNote: "Made for coding agents: Claude Code, Codex, Cursor and others."
+level: medium
+goodToKnow:
+  - "Some skills mention the maker’s own paid product. You don’t need it."
+keywords: ["local business", "positioning", "seo", "google business profile", "reviews", "ads"]
+checked: 2026-12-26
+order: 14

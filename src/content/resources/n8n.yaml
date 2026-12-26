@@ -1,0 +1,27 @@
+name: "n8n"
+type: tool
+category: technology
+icon: route
+outcome: "Connect your apps, so that routine steps run without you."
+summary: "A visual builder for automations. You connect blocks such as “new form answer”, “ask AI” and “send email”, and you can add a step where a person approves."
+goodFor:
+  - "Sending form answers to a sheet and an email"
+  - "Collecting news or mentions in one place"
+  - "AI steps that wait for your approval"
+firstStep:
+  text: "Look at the ready workflows first and pick one close to your job."
+  url: https://n8n.io/workflows
+link: https://github.com/n8n-io/n8n
+maker: "n8n"
+license: "Sustainable Use License (source available)"
+cost: mixed
+costNote: "You can run it yourself for free. The cloud version is paid."
+worksWith: [any]
+worksWithNote: "It connects to OpenAI, Anthropic and Google models with your own API keys."
+level: technical
+goodToKnow:
+  - "Read the license before you use it for clients: it isn’t a normal open-source license."
+  - "Test with sample data before you connect real accounts."
+keywords: ["automation", "workflow", "integration", "no-code", "zapier"]
+checked: 2026-12-26
+order: 8

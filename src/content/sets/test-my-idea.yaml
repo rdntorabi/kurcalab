@@ -1,0 +1,28 @@
+name: "Test My Idea"
+category: research
+outcome: "Find the weak points of a business idea before you spend money on it."
+summary: "Start from real complaints or from an idea you have. You look at competitors and risks, then decide who it’s for."
+need:
+  - "An idea, or a list of complaints people really wrote"
+  - "An hour to answer questions honestly"
+result: "A clear list of risks, competitors and first steps, plus a one-page positioning."
+steps:
+  - title: "Find a problem worth solving"
+    text: "No idea yet? Paste real complaints into Startup Scout. Already have one? Skip this step."
+    use:
+      - { agent: startup-scout }
+  - title: "Look for the weak points"
+    text: "Describe your idea to Idea Tester. Answer with facts, and say so when you don’t know."
+    use:
+      - { agent: idea-tester }
+  - title: "Check the facts"
+    text: "Collect sources and ask questions about them. Gemini Notebook is the easy way, and GPT Researcher is the technical one."
+    use:
+      - { resource: gemini-notebook }
+      - { resource: gpt-researcher, optional: true }
+  - title: "Decide who it’s for"
+    text: "Take what you learned to Positioning Guide and write down who it’s for and why they’d choose it."
+    use:
+      - { agent: positioning-guide }
+keywords: ["startup", "business idea", "validation", "market research", "competitors"]
+order: 3

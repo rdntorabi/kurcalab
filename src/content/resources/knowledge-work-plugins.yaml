@@ -1,0 +1,27 @@
+name: "Knowledge Work Plugins"
+type: skill
+category: customer-relations
+icon: message
+outcome: "Set Claude up for a role such as support, sales or marketing."
+summary: "Anthropic’s open-source plugins for office work. Each one bundles skills and commands for one role. The customer support plugin, for example, sorts tickets and drafts replies."
+goodFor:
+  - "Sorting and answering customer messages"
+  - "Preparing for a sales call"
+  - "Daily planning with your own tools"
+firstStep:
+  text: "Open the plugin list, choose the plugin for your role and add it to Claude."
+  url: https://claude.com/plugins
+link: https://github.com/anthropics/knowledge-work-plugins
+maker: "Anthropic"
+license: "Apache-2.0"
+cost: mixed
+costNote: "The plugins are free. Check which Claude plan you need."
+worksWith: [claude]
+worksWithNote: "Made for Claude Cowork, and it also works with Claude Code."
+level: medium
+goodToKnow:
+  - "Connect only the accounts the plugin needs."
+  - "Read every draft before you send it."
+keywords: ["customer support", "sales", "tickets", "cowork", "plugin", "productivity"]
+checked: 2026-12-26
+order: 15

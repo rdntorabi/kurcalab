@@ -1,0 +1,27 @@
+name: "Playwright MCP"
+type: skill
+category: technology
+icon: mouse-pointer
+outcome: "Let your AI assistant open your website and click through it."
+summary: "A connector from Microsoft that gives an AI assistant a browser. It can open pages, fill in forms and tell you what it finds."
+goodFor:
+  - "Checking that your site’s buttons and forms work"
+  - "Finding broken steps in a sign-up"
+  - "Repeating the same check after every change"
+firstStep:
+  text: "Install Node.js 20 or later. Then add it to your assistant. In Claude Code, run this command."
+  command: "claude mcp add playwright npx @playwright/mcp@latest"
+link: https://github.com/microsoft/playwright-mcp
+maker: "Microsoft"
+license: "Apache-2.0"
+cost: free
+costNote: "The connector is free. Your assistant may need a paid plan."
+worksWith: [claude, chatgpt, gemini]
+worksWithNote: "Works with Claude Desktop, Codex and Gemini CLI, among others."
+level: medium
+goodToKnow:
+  - "Use test accounts. Don’t let it work in your bank, email or shop admin."
+  - "Web pages can contain text that tries to mislead the assistant, so watch what it does."
+keywords: ["mcp", "browser", "testing", "website", "forms"]
+checked: 2026-12-26
+order: 11

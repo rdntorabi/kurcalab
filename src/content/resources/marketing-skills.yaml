@@ -1,0 +1,26 @@
+name: "Marketing Skills"
+type: skill
+category: marketing
+icon: megaphone
+outcome: "Add marketing know-how to your AI agent: copy, SEO, pricing, launches and more."
+summary: "A free collection of marketing skills by Corey Haines. Each skill covers one job, and your agent picks the one that fits your question."
+goodFor:
+  - "Improving a page that doesn’t bring sign-ups"
+  - "Planning a launch"
+  - "Writing emails and ads with a clear structure"
+firstStep:
+  text: "Install Node.js. Then run this command and choose the skills you need."
+  command: "npx skills add coreyhaines31/marketingskills"
+link: https://github.com/coreyhaines31/marketingskills
+maker: "Corey Haines"
+license: "MIT"
+cost: free
+costNote: "The skills are free. Some mention paid partner tools you don’t have to use."
+worksWith: [claude, chatgpt]
+worksWithNote: "Made for coding agents: Claude Code, OpenAI Codex, and others that read the Agent Skills format."
+level: medium
+goodToKnow:
+  - "Start with two or three skills. Too many make it harder for the agent to choose."
+keywords: ["marketing", "copywriting", "seo", "ads", "email", "launch", "pricing"]
+checked: 2026-12-26
+order: 13

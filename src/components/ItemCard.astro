@@ -1,0 +1,163 @@
+---
+/** The card for everything in the library: agents show their character, skills and tools an icon. */
+import AgentScene from './AgentScene.astro';
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+import type { LibraryItem } from '../lib/library';
+
+interface Props {
+  item: LibraryItem;
+  headingLevel?: 2 | 3 | 4;
+  /** In a set: this step also works without it. */
+  optional?: boolean;
+}
+
+const { item, headingLevel = 3, optional = false } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+---
+
+<article
+  class="item-card"
+  data-item-card
+  data-search={item.search}
+  data-type={item.type}
+  data-category={item.category}
+  data-with={item.worksWith.join(' ')}
+  data-level={item.level}
+  data-cost={item.cost}
+>
+  <div class="item-card__cover">
+    {
+      item.agent ? (
+        <AgentScene agent={item.agent} sizes="88px" />
+      ) : (
+        <span class="item-card__icon">
+          <Icon name={item.icon ?? 'wrench'} />
+        </span>
+      )
+    }
+  </div>
+
+  <div class="item-card__body">
+    <Heading class="item-card__name">
+      <a href={item.href}>
+        {item.name}<span class="sr-only">: {item.agent ? t.card.inspect : t.card.open}</span>
+      </a>
+      <Icon name="arrow-right" />
+    </Heading>
+    <p class="item-card__outcome">{item.outcome}</p>
+    <p class="item-card__meta">
+      {t.types[item.type]} · {item.categoryName}
+      {item.type !== 'agent' && <> · {t.costs[item.cost]}</>}
+      {optional && <span class="tag tag--quiet">{t.sets.optional}</span>}
+      {item.draft && <span class="tag tag--quiet">{t.agent.draft}</span>}
+    </p>
+  </div>
+</article>
+
+<style>
+  .item-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    height: 100%;
+    overflow: hidden;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .item-card:hover,
+  .item-card:focus-within {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+
+  .item-card__cover {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Skills and tools have an icon where agents have their character. */
+  .item-card__icon {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    background: var(--color-surface-raised);
+    color: var(--color-accent);
+  }
+
+  .item-card__icon :global(svg) {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .item-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-4);
+  }
+
+  .item-card__name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--text-md);
+    letter-spacing: 0;
+  }
+
+  .item-card__name a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable; screen readers still get a single link. */
+  .item-card__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .item-card__name a:focus-visible {
+    box-shadow: none;
+  }
+
+  .item-card__name a:focus-visible::after {
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+  }
+
+  .item-card__name :global(svg) {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--color-text-subtle);
+  }
+
+  .item-card:hover .item-card__name :global(svg) {
+    color: var(--color-accent);
+  }
+
+  .item-card__outcome {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .item-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+</style>

@@ -1,12 +1,14 @@
 ---
-import AgentCard from '../../components/AgentCard.astro';
 import AgentAvatar from '../../components/AgentAvatar.astro';
 import AgentCharacter from '../../components/AgentCharacter.astro';
 import CopyButton from '../../components/CopyButton.astro';
 import Icon from '../../components/Icon.astro';
+import InSets from '../../components/InSets.astro';
+import ItemCard from '../../components/ItemCard.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
-import { agentSearchText, getCategories, getCategoryName, getPublishedAgents, type Agent } from '../../lib/agents';
+import { getCategories, getCategoryName, getPublishedAgents, type Agent } from '../../lib/agents';
+import { getItems } from '../../lib/library';
 
 export async function getStaticPaths() {
   const agents = await getPublishedAgents();
@@ -24,7 +26,12 @@ const categories = await getCategories();
 const categoryName = getCategoryName(agent, categories);
 const categoryHref = `/?category=${agent.data.category.id}#library`;
 const prompt = (agent.body ?? '').trim();
-const others = (await getPublishedAgents()).filter((other) => other.id !== agent.id).slice(0, 3);
+const items = await getItems();
+// Same category first, then the rest.
+const others = items
+  .filter((item) => item.agent && item.id !== agent.id)
+  .sort((a, b) => Number(b.category === agent.data.category.id) - Number(a.category === agent.data.category.id))
+  .slice(0, 3);
 const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
 
 // Steps of the example chat: input → (agent suggestion → your choice)* → result
@@ -40,10 +47,10 @@ const rawTurns: Turn[] = [
 const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
 ---
 
-<BaseLayout title={t.meta.agentTitle(name)} description={outcome} currentCategory={agent.data.category.id}>
+<BaseLayout title={t.meta.agentTitle(name)} description={outcome} current="agents" currentCategory={agent.data.category.id} image={`/og/agents/${agent.id}.jpg`}>
   <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
     <ol role="list">
-      <li><a href="/">{t.nav.library}</a></li>
+      <li><a href="/agents/">{t.nav.agents}</a></li>
       <li><a href={categoryHref}>{categoryName}</a></li>
       <li><span aria-current="page">{name}</span></li>
     </ol>
@@ -252,6 +259,8 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
     </div>
   </div>
 
+  <InSets itemId={agent.id} />
+
   {
     others.length > 0 && (
       <section class="section" aria-labelledby="more-title">
@@ -264,19 +273,11 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
           </a>
         </div>
         <ul class="more" role="list">
-          {others.map((other) => {
-            const otherCategory = getCategoryName(other, categories);
-            return (
-              <li>
-                <AgentCard
-                  agent={other}
-                  categoryName={otherCategory}
-                  searchText={agentSearchText(other, otherCategory)}
-                  headingLevel={3}
-                />
-              </li>
-            );
-          })}
+          {others.map((item) => (
+            <li>
+              <ItemCard item={item} />
+            </li>
+          ))}
         </ul>
       </section>
     )
@@ -284,41 +285,6 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
 </BaseLayout>
 
 <style>
-  /* ---- Breadcrumb ---- */
-  .breadcrumb ol {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 var(--space-2);
-    margin-bottom: var(--space-3);
-    list-style: none;
-    color: var(--color-text-subtle);
-    font-size: var(--text-sm);
-  }
-
-  .breadcrumb li + li::before {
-    content: '/';
-    content: '/' / '';
-    margin-right: var(--space-2);
-  }
-
-  .breadcrumb a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2rem;
-    color: var(--color-text-muted);
-    text-decoration: none;
-  }
-
-  .breadcrumb a:hover {
-    color: var(--color-text);
-    text-decoration: underline;
-  }
-
-  .breadcrumb [aria-current] {
-    color: var(--color-text);
-  }
-
   /* ---- Skeleton: banner + action panel, content below ---- */
   .agent {
     display: grid;
@@ -409,75 +375,6 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
       top: calc(var(--topbar-height) + var(--space-4));
       align-self: start;
     }
-  }
-
-  /* ---- Copy confirmation (takes no space when empty) ---- */
-  .copy-status {
-    color: var(--color-success);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
-    line-height: var(--leading-snug);
-  }
-
-  .copy-status:empty {
-    display: contents;
-  }
-
-  .copy-status:not(:empty) {
-    padding: var(--space-2) var(--space-3);
-    border: var(--border-width) solid currentColor;
-    border-radius: var(--radius-md);
-    background: var(--color-success-soft);
-  }
-
-  .copy-status[data-state='error'] {
-    color: var(--color-warning);
-    background: var(--color-warning-soft);
-  }
-
-  .copy-status--below:not(:empty) {
-    margin-bottom: var(--space-3);
-  }
-
-  /* ---- Template details ---- */
-  .details {
-    display: grid;
-    align-content: start;
-    margin: 0;
-    padding: var(--space-1) var(--space-4);
-    font-size: var(--text-sm);
-    line-height: var(--leading-snug);
-  }
-
-  .details__row {
-    display: grid;
-    grid-template-columns: 4.5rem minmax(0, 1fr);
-    gap: var(--space-3);
-    padding-block: var(--space-3);
-  }
-
-  .details__row + .details__row {
-    border-top: var(--border-width) solid var(--color-border);
-  }
-
-  .details dt {
-    color: var(--color-text-subtle);
-  }
-
-  .details dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .details__list {
-    display: grid;
-    gap: var(--space-2);
-    list-style: none;
-  }
-
-  .details__note {
-    margin-top: var(--space-1);
-    color: var(--color-text-muted);
   }
 
   /* ---- What to bring / what it does ---- */

@@ -1,0 +1,120 @@
+---
+/** The card for one job: its name, what comes out, and the agents that work on it. */
+import AgentAvatar from './AgentAvatar.astro';
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+import { resolveSteps, setAgents, setHref, type JobSet, type LibraryItem } from '../lib/library';
+
+interface Props {
+  set: JobSet;
+  items: LibraryItem[];
+}
+
+const { set, items } = Astro.props;
+const steps = resolveSteps(set, items);
+const agents = setAgents(steps);
+---
+
+<article class="set-card">
+  <h3 class="set-card__name"><a href={setHref(set)}>{set.data.name}</a></h3>
+  <p class="set-card__outcome">{set.data.outcome}</p>
+  <div class="set-card__foot">
+    <span class="set-card__faces" aria-hidden="true">
+      {agents.slice(0, 3).map((agent) => (
+        <span class="set-card__face"><AgentAvatar agent={agent} sizes="36px" /></span>
+      ))}
+    </span>
+    <span>{t.sets.stepCount(steps.length)}</span>
+    <Icon name="arrow-right" />
+  </div>
+</article>
+
+<style>
+  .set-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-5);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .set-card:hover,
+  .set-card:focus-within {
+    border-color: var(--color-accent);
+    background: var(--color-surface-raised);
+  }
+
+  .set-card__name {
+    font-size: var(--text-lg);
+  }
+
+  .set-card__name a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  /* The whole card is clickable; screen readers still get a single link. */
+  .set-card__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .set-card__name a:focus-visible {
+    box-shadow: none;
+  }
+
+  .set-card__name a:focus-visible::after {
+    box-shadow: inset 0 0 0 2px var(--color-focus);
+  }
+
+  .set-card__outcome {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .set-card__foot {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: auto;
+    padding-top: var(--space-3);
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .set-card__foot > :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    margin-left: auto;
+  }
+
+  .set-card__faces {
+    display: flex;
+    gap: var(--space-1);
+  }
+
+  .set-card__face {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.2rem;
+    border-radius: var(--radius-md);
+    background: var(--color-art);
+  }
+
+  .set-card__face :global(img) {
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

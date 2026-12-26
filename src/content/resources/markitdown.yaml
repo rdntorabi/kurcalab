@@ -1,0 +1,27 @@
+name: "MarkItDown"
+type: tool
+category: productivity
+icon: file-text
+outcome: "Turn PDF, Word, Excel and PowerPoint files into clean text for your AI chat."
+summary: "A small tool from Microsoft. It converts many file types to Markdown, a plain text format that AI assistants read well."
+goodFor:
+  - "Getting a long PDF into a chat"
+  - "Reusing text from old presentations"
+  - "Turning many files into text at once"
+firstStep:
+  text: "Install Python 3.10 or later. Then run this command in your terminal."
+  command: "pip install \"markitdown[all]\""
+link: https://github.com/microsoft/markitdown
+maker: "Microsoft"
+license: "MIT"
+cost: free
+costNote: "Free. Picture descriptions and speech use outside services."
+worksWith: [any]
+worksWithNote: "It runs on its own. Paste or upload the text file to any chat."
+level: technical
+goodToKnow:
+  - "Only convert files you trust: it opens them with your own user rights."
+  - "Compare tables with the original file."
+keywords: ["pdf", "word", "excel", "powerpoint", "convert", "markdown", "documents"]
+checked: 2026-12-26
+order: 6

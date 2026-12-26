@@ -3,6 +3,8 @@
  *
  * - Categories:  src/content/categories.yaml
  * - Agents:      src/content/agents/<slug>.md  (one file = one agent)
+ * - Resources:   src/content/resources/<slug>.yaml  (one file = one skill or tool card)
+ * - Sets:        src/content/sets/<slug>.yaml  (one job, with its agents, skills and tools in order)
  *
  * The frontmatter fields of an agent file must match the schema below; the body
  * is the whole template (the instructions) that the visitor copies.
@@ -131,4 +133,76 @@ const agents = defineCollection({
   }),
 });
 
-export const collections = { categories, agents };
+const resources = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.yaml', base: './src/content/resources' }),
+  schema: z.object({
+    name: z.string().min(2),
+    /** skill: you add it to an AI assistant. tool: it runs on its own. */
+    type: z.enum(['skill', 'tool']),
+    category: reference('categories'),
+    icon: z.string().default('wrench'),
+    /** One line: what the visitor gets out of it. */
+    outcome: z.string().min(10),
+    /** In our own words; never copied from the project's page. */
+    summary: z.string(),
+    goodFor: z.array(z.string()).min(1),
+    firstStep: z.object({
+      text: z.string(),
+      /** Exactly as in the official instructions. */
+      command: z.string().optional(),
+      url: z.url().optional(),
+    }),
+    /** The official page or repository. */
+    link: z.url(),
+    maker: z.string(),
+    license: z.string(),
+    cost: z.enum(['free', 'mixed', 'paid']),
+    costNote: z.string(),
+    /** "any": it runs without an assistant, so it fits every one of them. */
+    worksWith: z.array(z.enum(['claude', 'chatgpt', 'gemini', 'any'])).min(1),
+    worksWithNote: z.string(),
+    /** easy: in the browser or a chat. medium: one install step. technical: Python, API keys or a server. */
+    level: z.enum(['easy', 'medium', 'technical']),
+    goodToKnow: z.array(z.string()).default([]),
+    keywords: z.array(z.string()).default([]),
+    /** The day someone last compared this card with the official page. */
+    checked: z.coerce.date(),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+const sets = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.yaml', base: './src/content/sets' }),
+  schema: z.object({
+    /** The job, as the visitor would say it: "Make a Reel". */
+    name: z.string().min(2),
+    category: reference('categories'),
+    outcome: z.string().min(10),
+    summary: z.string(),
+    need: z.array(z.string()).min(1),
+    result: z.string(),
+    steps: z
+      .array(
+        z.object({
+          title: z.string(),
+          text: z.string(),
+          /** File names without the ending. A wrong or hidden one stops the build (src/lib/library.ts). */
+          use: z
+            .array(
+              z.union([
+                z.strictObject({ agent: z.string(), optional: z.boolean().default(false) }),
+                z.strictObject({ resource: z.string(), optional: z.boolean().default(false) }),
+              ]),
+            )
+            .min(1),
+        }),
+      )
+      .min(2),
+    keywords: z.array(z.string()).default([]),
+    order: z.number().default(100),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { categories, agents, resources, sets };
