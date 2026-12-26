@@ -1,24 +1,43 @@
 ---
 /**
- * The agent's cover picture: its character on a calm, single-colour background.
- * The background comes from the theme (tokens.css → --color-art); the place that uses it sets the size.
+ * The agent's cover picture: its character on the lit stage (src/assets/scenes/<id>.webp).
+ * A character without a stage picture stands on a calm, single-colour background instead
+ * (tokens.css → --color-art). The place that uses it sets the size.
  */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
 import AgentCharacter from './AgentCharacter.astro';
 import type { Agent } from '../lib/agents';
 
 interface Props {
   agent: Agent;
   class?: string;
-  /** Width of the character on screen (a hint for the browser). */
+  /** Width of the picture on screen (a hint for the browser). */
   sizes?: string;
   eager?: boolean;
 }
 
 const { agent, class: className, sizes = '220px', eager = false } = Astro.props;
+const id = agent.data.character;
+const stages = import.meta.glob<{ default: ImageMetadata }>('../assets/scenes/*.webp', { eager: true });
+const stage = stages[`../assets/scenes/${id}.webp`]?.default;
 ---
 
-<div class:list={['scene', className]}>
-  <AgentCharacter id={agent.data.character} sizes={sizes} eager={eager} />
+<div class:list={['scene', stage && 'scene--stage', className]}>
+  {
+    stage ? (
+      <Image
+        src={stage}
+        alt=""
+        widths={[160, 256, 384, 512]}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ) : (
+      <AgentCharacter id={id} sizes={sizes} eager={eager} />
+    )
+  }
 </div>
 
 <style>
@@ -38,5 +57,15 @@ const { agent, class: className, sizes = '220px', eager = false } = Astro.props;
     height: 100%;
     min-height: 0;
     object-fit: contain;
+  }
+
+  .scene--stage {
+    padding: 0;
+    background: none;
+  }
+
+  .scene--stage :global(img) {
+    object-fit: cover;
+    object-position: 50% 45%;
   }
 </style>

@@ -66,7 +66,7 @@ Optional fields (`license`, `tools`, `platformTests`, `steps`, `example.exchange
 | `src/styles/tokens.css` | All colour, font, spacing and motion settings |
 | `src/components/Logo.astro` | Logo |
 | `src/lib/characters.ts` | Agent characters |
-| `src/components/AgentScene.astro` | Agent cover (character on a calm, single-colour background) |
+| `src/components/AgentScene.astro` | Agent cover (the character on its lit stage) |
 | `src/components/Character.astro` | Woodpecker: the face of the brand, four poses (not used for agents) |
 | `src/components/home/` | Home page sections: ask box, explainer cards (`inside/`), pick-copy-paste, our rules, FAQ |
 | `src/lib/finder.ts`, `src/pages/search.json.ts` | Search as you type: the ask box and the search window (`/` or Ctrl K) |
@@ -88,9 +88,9 @@ All the rules: [docs/design-system.md](docs/design-system.md).
 - **Themes:** Dark is the default; the sun/moon button in the menu switches to light and the choice is saved in the browser. The dark colours are in the `:root[data-theme='dark']` part of `src/styles/tokens.css`.
 - **Logo:** `public/brand/kurcalab-logo.png` (transparent, cropped). The original is `brand/kurcalab-logo-orijinal.png`. The copy for the dark theme, with the dark purple parts in lavender white, is `public/brand/kurcalab-logo-koyu-tema.png`.
 - **Font:** Headings and body use Figtree (`@fontsource-variable/figtree`), served with the site. The steps for going back to Adelphi are in `src/config/site.ts`.
-- **Brand character:** The woodpecker is the face of the brand; it isn't used for agents. The original drawing is `brand/kurcalab-karakter-pozlar.webp` (four poses, transparent). The poses are separate PNGs in `src/assets/character/`: front (`karakter-on.png`, not used now), side (`karakter-yan.png`, on the ask box of the home page), diagonal (`karakter-capraz.png`, not used now) and back (`karakter-arka.png`, 404 page). Choose one with `pose` in `src/components/Character.astro`.
+- **Brand character:** The woodpecker in the purple hoodie is the face of the brand; it isn't used for agents. The originals are `brand/kurcalab-mascot-poses.webp` and `brand/kurcalab-mascot-walk.webp`; the poses the site uses are in `src/assets/mascot/`.
 - **Agent characters:** Every agent has its own character, chosen with `character: <id>` in the agent file. It appears on the card, in badges, in the sets and in the sample chat. To add one, put the picture at `src/assets/characters/<id>.png` and add a line to `src/lib/characters.ts` (originals: `brand/karakterler/`). The tests warn you if two agents share a character or an agent has none.
-- **Agent covers:** `src/components/AgentScene.astro` shows the character on a single-colour background that follows the theme (`--color-art`).
+- **Agent covers:** `src/components/AgentScene.astro` shows the character on its lit stage (`src/assets/scenes/<id>.webp`). Without that file it stands on a single-colour background that follows the theme (`--color-art`).
 - **Home page cards:** they read the content files, so new agents, sets and tools appear by themselves. "An agent is a text you copy" shows the `example.highlight` field of the agent you point at.
 - **Our rules on the home page:** the texts are in `src/i18n/en.ts` under `home.rules`. Change them there when the rules change.
 - **Category icons:** the `icon` field in `src/content/categories.yaml`; the names come from the list in `src/components/Icon.astro`.

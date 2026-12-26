@@ -1,5 +1,6 @@
 ---
 /** What you don't need: an account, a key, or our eyes on your chat. */
+import Character from '../../Character.astro';
 import Icon from '../../Icon.astro';
 import { t } from '../../../i18n';
 
@@ -20,6 +21,7 @@ const x = t.home.inside;
       ))
     }
   </ul>
+  <Character pose="rest" class="card__bird" sizes="130px" />
 </article>
 
 <style>
@@ -27,12 +29,19 @@ const x = t.home.inside;
     background: var(--gradient-glow), var(--color-surface);
   }
 
+  /* Rests on the bottom edge of the card. */
+  .card--open :global(.card__bird) {
+    align-self: end;
+    height: 6.5rem;
+    margin: var(--space-3) 0 calc(clamp(var(--space-5), 2.4vw, var(--space-8)) * -1);
+  }
+
   .facts {
     display: grid;
     flex: 1;
     align-content: space-evenly;
-    gap: var(--space-5);
-    margin-top: var(--space-6);
+    gap: var(--space-4);
+    margin-top: var(--space-5);
     list-style: none;
   }
 
