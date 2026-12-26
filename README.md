@@ -1,66 +1,71 @@
 # Kurcalab
 
-Türkçe yapay zekâ ajan şablonları kütüphanesi. Ziyaretçi yapmak istediği işe uygun ajanı bulur, örneğini görür, şablonu kopyalar ve kendi Claude ya da ChatGPT sohbetine yapıştırır.
+A library of ready-made AI agent templates. Visitors find the agent that fits their job, see an example, copy the template and paste it into their own Claude or ChatGPT chat.
 
-Statik bir [Astro](https://astro.build) sitesidir. Sunucu, veritabanı ya da hesap gerekmez.
+It is a static [Astro](https://astro.build) site. No server, database or account is needed.
 
-## Çalıştırma
+## Running it
 
-Node.js 22 veya üstü gerekir.
+You need Node.js 22 or newer.
 
 ```bash
-npm install      # ilk seferde
+npm install      # the first time
 npm run dev      # http://localhost:4321
 ```
 
-| Komut | Ne yapar |
+| Command | What it does |
 | --- | --- |
-| `npm run dev` | Geliştirme sunucusu. Taslak ajanlar da görünür. |
-| `npm run build` | Yayına hazır siteyi `dist/` klasörüne üretir. |
-| `npm run preview` | Üretilen siteyi yerelde gösterir. |
-| `npm run check` | Tür ve içerik şeması denetimi. |
-| `npm run verify` | Denetim + derleme + testler (yayından önce çalıştır). |
+| `npm run dev` | Development server. Draft agents are visible too. |
+| `npm run build` | Builds the finished site into the `dist/` folder. |
+| `npm run preview` | Shows the built site on your computer. |
+| `npm run check` | Checks types and the content schema. |
+| `npm run verify` | Check + build + tests (run it before publishing). |
 
-`dist/` klasörü herhangi bir statik barındırmaya (Netlify, Vercel, Cloudflare Pages, GitHub Pages…) yüklenebilir.
+The site is hosted on Netlify; any other static host works too.
 
-## Yeni ajan ekleme
+## Adding an agent
 
-1. `src/content/agents/_yeni-ajan-sablonu.md` dosyasını kopyala ve ajanın adıyla kaydet, örneğin `src/content/agents/kurgucu.md`.
-2. Üst bilgideki alanları doldur. Her alanın yanında açıklaması var.
-3. `---` satırının altına şablonun tamamını yaz. "Şablonu kopyala" düğmesi tam olarak bu metni kopyalar.
-4. `draft: true` satırını sil ya da `false` yap.
-5. `npm run verify` ile denetle. Eksik ya da hatalı bir alan varsa hangi dosyada ve hangi alanda olduğunu söyler.
+1. Copy `src/content/agents/_new-agent-template.md` and save it with the agent's name, for example `src/content/agents/video-editor.md`.
+2. Fill in the fields at the top. Each one has a note beside it.
+3. Write the whole template under the `---` line. The "Copy template" button copies exactly this text.
+4. Delete the line `draft: true` or change it to `false`.
+5. Check it with `npm run verify`. If a field is missing or wrong, it tells you which file and which field.
 
-Yeni kategori gerekiyorsa `src/content/categories.yaml` dosyasına bir öğe ekle.
+If you need a new category, add an item to `src/content/categories.yaml`.
 
-İsteğe bağlı alanlar (`license`, `tools`, `platformTests`, `steps`, `example.exchange`, `example.highlight`) yalnızca doldurulduğunda sayfada görünür. Kaynak GitHub ise `source.type: github` ve depo bilgilerini yaz; yalnızca gerçekten yaptığın testleri `platformTests` altına ekle.
+Optional fields (`license`, `tools`, `platformTests`, `steps`, `example.exchange`, `example.highlight`) appear on the page only when they are filled in. If the source is GitHub, write `source.type: github` and the repository details; add only tests you really did under `platformTests`.
 
-## Nerede ne var?
+## What is where?
 
-| Dosya | İçerik |
+| File | Content |
 | --- | --- |
-| `src/content/agents/*.md` | Ajanlar: bir dosya = bir ajan |
-| `src/content/categories.yaml` | Kategoriler |
-| `src/content.config.ts` | Ajan alanlarının şeması |
-| `src/styles/tokens.css` | Renk, yazı tipi, boşluk ve hareket ayarlarının tamamı |
+| `src/content/agents/*.md` | Agents: one file = one agent |
+| `src/content/categories.yaml` | Categories |
+| `src/content.config.ts` | Schema of the agent fields |
+| `docs/design-system.md` | Design rules: layout, button priority, use of colour and characters |
+| `src/styles/tokens.css` | All colour, font, spacing and motion settings |
 | `src/components/Logo.astro` | Logo |
-| `src/lib/characters.ts` | Ajan karakterleri ve küçük resim zemin renkleri |
-| `src/components/AgentScene.astro` | Ajan küçük resmi (ajanın karakteri + işinin nesneleri) |
-| `src/components/Character.astro` | Ağaçkakan: markanın yüzü, dört poz (ajanlarda kullanılmaz) |
-| `src/components/home/` | Ana sayfa bölümleri (kahraman, ajanlar, şerit, akış, örnekler, adımlar, SSS) |
-| `src/config/site.ts` | Limon şeritte tanıtılan ajan (`spotlightAgent`) ve "Fikirden yayına" sırası (`workflow`) |
-| `src/i18n/tr.ts` | Arayüz metinleri |
-| `src/pages/index.astro` | Ana sayfa / kütüphane |
-| `src/pages/ajanlar/[slug].astro` | Ajan detay sayfası |
-| `tests/site.test.mjs` | Derlenmiş siteyi denetleyen testler |
+| `src/lib/characters.ts` | Agent characters |
+| `src/components/AgentScene.astro` | Agent cover (character on a calm, single-colour background) |
+| `src/components/Character.astro` | Woodpecker: the face of the brand, four poses (not used for agents) |
+| `src/components/home/` | Home page sections (banner and new agent, library, workflow, examples, steps, FAQ) |
+| `src/config/site.ts` | The agent beside the banner (`spotlightAgent`) and the "From idea to published" order (`workflow`) |
+| `src/i18n/en.ts` | Interface texts |
+| `src/pages/index.astro` | Home page / library |
+| `src/pages/agents/[slug].astro` | Agent page |
+| `public/_redirects` | Sends the old Turkish addresses (`/ajanlar/…`) to the new pages |
+| `tests/site.test.mjs` | Tests that check the built site |
 
-## Tasarım
+## Design
 
-- **Palet:** `#38265B` koyu mor · `#7349D3` mor · `#DEF03E` limon · `#FAF8FF` lavanta beyaz. Tüm renkler `src/styles/tokens.css` içinde; koyu mor alanlar `.on-dark` sınıfıyla kendi renklerine geçer.
-- **Koyu tema:** Ziyaretçinin sistem ayarını izler; kenar çubuğundaki "Koyu tema" anahtarı (mobilde üst çubuktaki güneş/ay simgesi) bunu geçersiz kılar ve seçim tarayıcıda saklanır. Koyu renkler `src/styles/tokens.css` içindeki `:root[data-theme='dark']` bölümünde.
-- **Logo:** `public/brand/kurcalab-logo.png` (saydam, kırpılmış). Asıl dosya `brand/kurcalab-logo-orijinal.png`. Koyu tema için koyu mor kısımları lavanta beyaza çevrilmiş kopya: `public/brand/kurcalab-logo-koyu-tema.png` (resmî bir koyu zemin logosu gelirse onunla değiştir).
-- **Yazı tipleri:** Başlıklar Figtree (`@fontsource-variable/figtree`), gövde Poppins (`@fontsource/poppins`); ikisi de siteyle birlikte sunulur ve Türkçe harflerin tamamını içerir. Figtree, Adelphi PE Variable'ın yerine seçildi: Adobe web projesinin varsayılan karakter seti ğ, ı, İ, ş harflerini içermediği için bu harfler başka yazı tipiyle görünüyordu. Adelphi'ye dönme adımları `src/config/site.ts` içinde.
-- **Marka karakteri:** Ağaçkakan markanın yüzüdür; ajanlarda kullanılmaz. Asıl çizim `brand/kurcalab-karakter-pozlar.webp` (dört poz, saydam zemin). Pozlar `src/assets/character/` altında ayrı PNG'ler: önden (`karakter-on.png`, şimdilik kullanılmıyor), yandan (`karakter-yan.png`, kahraman alanı ve kenar çubuğu), çapraz (`karakter-capraz.png`, kapanış bölümü) ve arkadan (`karakter-arka.png`, 404 sayfası). `src/components/Character.astro` içinde `pose` ile seçilir.
-- **Ajan karakterleri:** Her ajanın kendine ait bir karakteri vardır; ajan dosyasında `character: <kimlik>` ile seçilir ve kartta, rozetlerde, akışta ve örnek sohbette görünür. Şu an: Senarist `bere`, Kurgucu `vr`, Editör `gozluk`, Takvimci `saat`. Boştakiler: `kalem`, `megafon`, `kulaklik`, `buyutec`, `tuy-kalem`. Yeni karakter eklemek için görseli `src/assets/characters/<kimlik>.png` olarak koy ve `src/lib/characters.ts` dosyasına bir satır ekle (asıllar `brand/karakterler/`). İki ajan aynı karakteri seçerse ya da bir ajanın karakteri yoksa testler uyarır.
-- **Ajan sahneleri:** `src/components/AgentScene.astro`, ajanın yüzünü işinin nesneleriyle birlikte gösterir. Nesneler `icon` alanına göre seçilir: `clapperboard` (Reels telefonu), `scissors` (kurgu çizelgesi), `pen` (düzeltilmiş belge), `calendar` (takvim); diğer simgeler genel bir sahne açar. Zemin rengi, yüzün rengine göre karşıt seçilir.
-- **Ana sayfa örnekleri:** "Ajanlar iş başında" bölümü, her ajanın `example.highlight` alanını o işin biçiminde gösterir.
+All the rules: [docs/design-system.md](docs/design-system.md).
+
+- **Palette:** `#38265B` dark purple · `#7349D3` purple · `#DEF03E` lime · `#FAF8FF` lavender white. All colours are in `src/styles/tokens.css`; dark purple areas switch to their own colours with the `.on-dark` class.
+- **Dark theme:** Follows the visitor's system setting; the sun/moon button in the toolbar overrides it and the choice is saved in the browser. The dark colours are in the `:root[data-theme='dark']` part of `src/styles/tokens.css`.
+- **Logo:** `public/brand/kurcalab-logo.png` (transparent, cropped). The original is `brand/kurcalab-logo-orijinal.png`. The copy for the dark theme, with the dark purple parts in lavender white, is `public/brand/kurcalab-logo-koyu-tema.png`.
+- **Font:** Headings and body use Figtree (`@fontsource-variable/figtree`), served with the site. The steps for going back to Adelphi are in `src/config/site.ts`.
+- **Brand character:** The woodpecker is the face of the brand; it isn't used for agents. The original drawing is `brand/kurcalab-karakter-pozlar.webp` (four poses, transparent). The poses are separate PNGs in `src/assets/character/`: front (`karakter-on.png`, not used now), side (`karakter-yan.png`, home page banner), diagonal (`karakter-capraz.png`, not used now) and back (`karakter-arka.png`, 404 page). Choose one with `pose` in `src/components/Character.astro`.
+- **Agent characters:** Every agent has its own character, chosen with `character: <id>` in the agent file. It appears on the card, in badges, in the workflow and in the sample chat. To add one, put the picture at `src/assets/characters/<id>.png` and add a line to `src/lib/characters.ts` (originals: `brand/karakterler/`). The tests warn you if two agents share a character or an agent has none.
+- **Agent covers:** `src/components/AgentScene.astro` shows the character on a single-colour background that follows the theme (`--color-art`).
+- **Home page examples:** "Agents at work" shows the `example.highlight` field of the first six agents, line by line.
+- **Category icons:** the `icon` field in `src/content/categories.yaml`; the names come from the list in `src/components/Icon.astro`.

@@ -1,0 +1,633 @@
+---
+import AgentCard from '../../components/AgentCard.astro';
+import AgentAvatar from '../../components/AgentAvatar.astro';
+import AgentCharacter from '../../components/AgentCharacter.astro';
+import CopyButton from '../../components/CopyButton.astro';
+import Icon from '../../components/Icon.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n';
+import { agentSearchText, getCategories, getCategoryName, getPublishedAgents, type Agent } from '../../lib/agents';
+
+export async function getStaticPaths() {
+  const agents = await getPublishedAgents();
+  return agents.map((agent) => ({ params: { slug: agent.id }, props: { agent } }));
+}
+
+interface Props {
+  agent: Agent;
+}
+
+const { agent } = Astro.props;
+const { name, outcome, summary, steps, inputs, example, source, license, tools, platformTests, lang, draft } =
+  agent.data;
+const categories = await getCategories();
+const categoryName = getCategoryName(agent, categories);
+const categoryHref = `/?category=${agent.data.category.id}#library`;
+const prompt = (agent.body ?? '').trim();
+const others = (await getPublishedAgents()).filter((other) => other.id !== agent.id).slice(0, 3);
+const formatDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long' });
+
+// Steps of the example chat: input → (agent suggestion → your choice)* → result
+type Turn = { who: 'you' | 'agent'; step: string; text: string };
+const rawTurns: Turn[] = [
+  { who: 'you', step: t.agent.exampleStepInput, text: example.input },
+  ...example.exchange.flatMap((x): Turn[] => [
+    { who: 'agent', step: t.agent.exampleStepAgent, text: x.agent },
+    { who: 'you', step: t.agent.exampleStepChoice, text: x.user },
+  ]),
+  { who: 'agent', step: t.agent.exampleStepOutput, text: example.output },
+];
+const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
+---
+
+<BaseLayout title={t.meta.agentTitle(name)} description={outcome} currentCategory={agent.data.category.id}>
+  <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
+    <ol role="list">
+      <li><a href="/">{t.nav.library}</a></li>
+      <li><a href={categoryHref}>{categoryName}</a></li>
+      <li><span aria-current="page">{name}</span></li>
+    </ol>
+  </nav>
+
+  <div class="agent">
+    <section class="banner on-dark agent__banner" aria-labelledby="agent-title">
+      <div class="banner__copy">
+        {draft && <span class="tag tag--quiet">{t.agent.draft}</span>}
+        <h1 id="agent-title" class="banner__title">{name}</h1>
+        <p class="agent__outcome">{outcome}</p>
+        <p class="banner__text agent__summary">{summary}</p>
+      </div>
+      <div class="banner__art">
+        <AgentCharacter id={agent.data.character} class="agent__character" eager sizes="(min-width: 48rem) 340px, 60vw" />
+      </div>
+    </section>
+
+    {/* Action panel: stays visible while scrolling on wide screens. */}
+    <aside class="agent__aside" aria-label={t.agent.copyPanel}>
+      <div class="use panel">
+        <CopyButton target="template-text" status="copy-status-top" message={t.agent.copySuccess} size="lg" />
+        <a class="btn btn--block" href="#example">{t.home.seeExample}</a>
+        <p id="copy-status-top" class="copy-status" role="status"></p>
+        <p class="use__next"><strong>{t.agent.nextStepLabel}:</strong> {t.agent.nextStep}</p>
+      </div>
+      <dl class="details panel" aria-label={t.agent.detailsTitle}>
+        <div class="details__row">
+          <dt>{t.agent.detailsSource}</dt>
+          <dd>
+            {
+              source.type === 'kurcalab' ? (
+                <>{t.agent.sourceOriginal}</>
+              ) : (
+                <>
+                  {t.agent.sourceGithub}:{' '}
+                  <a href={source.url} rel="noopener noreferrer">
+                    {source.repo}
+                  </a>
+                  {source.author && <> · {source.author}</>}
+                </>
+              )
+            }
+            {source.note && <p class="details__note">{source.note}</p>}
+          </dd>
+        </div>
+
+        {
+          license && (
+            <div class="details__row">
+              <dt>
+                {t.agent.detailsLicense}
+              </dt>
+              <dd>
+                {license.url ? (
+                  <a href={license.url} rel="noopener noreferrer">
+                    {license.name}
+                  </a>
+                ) : (
+                  license.name
+                )}
+              </dd>
+            </div>
+          )
+        }
+
+        {
+          tools.length > 0 && (
+            <div class="details__row">
+              <dt>
+                {t.agent.detailsTools}
+              </dt>
+              <dd>
+                <ul class="details__list" role="list">
+                  {tools.map((tool) => (
+                    <li>
+                      {tool.url ? (
+                        <a href={tool.url} rel="noopener noreferrer">
+                          {tool.name}
+                        </a>
+                      ) : (
+                        tool.name
+                      )}
+                      {!tool.required && <> ({t.agent.detailsToolOptional})</>}
+                      {tool.purpose && <> · {tool.purpose}</>}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+
+        {
+          platformTests.length > 0 && (
+            <div class="details__row">
+              <dt>
+                {t.agent.detailsTests}
+              </dt>
+              <dd>
+                <ul class="details__list" role="list">
+                  {platformTests.map((test) => (
+                    <li>
+                      <strong>
+                        {test.platform}
+                        {test.model && <> ({test.model})</>}
+                      </strong>
+                      : {t.agent.testResult[test.result]} · {formatDate.format(test.date)}
+                      {test.notes && <p class="details__note">{test.notes}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+
+        <div class="details__row">
+          <dt>{t.agent.detailsLanguage}</dt>
+          <dd>{t.languages[lang] ?? lang}</dd>
+        </div>
+      </dl>
+    </aside>
+
+    <div class="agent__main">
+      <div class="prep">
+        <section class="prep__box panel" aria-labelledby="bring-title">
+          <h2 id="bring-title" class="prep__title">{t.agent.bringTitle}</h2>
+          <ul class="bring" role="list">
+            {
+              inputs.map((input) => (
+                <li>
+                  <p class="bring__head">
+                    <span class="bring__label">{input.label}</span>
+                    <span class:list={['tag', { 'tag--quiet': !input.required }]}>
+                      {input.required ? t.agent.required : t.agent.optional}
+                    </span>
+                  </p>
+                  <p class="bring__desc">{input.description}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+
+        {
+          steps.length > 0 && (
+            <section class="prep__box panel" aria-labelledby="what-title">
+              <h2 id="what-title" class="prep__title">
+                {t.agent.whatTitle(name)}
+              </h2>
+              <ol class="steps" role="list">
+                {steps.map((step, i) => (
+                  <li>
+                    <span class="steps__num" aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    <p>{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+      </div>
+
+      <section id="example" class="section" aria-labelledby="example-title">
+        <div class="section__head">
+          <div>
+            <h2 id="example-title" class="section__title">{t.agent.exampleTitle}: {example.title}</h2>
+            <p class="section__lead">{t.agent.exampleLead}</p>
+          </div>
+        </div>
+
+        <ol class="convo panel" role="list">
+          {
+            turns.map((turn) => (
+              <li class:list={['turn', `turn--${turn.who}`]}>
+                <span class="turn__face" aria-hidden="true">
+                  {turn.who === 'you' ? <Icon name="user" /> : <AgentAvatar agent={agent} sizes="36px" />}
+                </span>
+                <div class="turn__body">
+                  <p class="turn__meta">
+                    <strong>{turn.who === 'you' ? t.agent.exampleYou : name}</strong>
+                    <span>{turn.step}</span>
+                  </p>
+                  <div class="turn__text">{turn.text}</div>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <section id="template" class="section" aria-labelledby="prompt-title">
+        <div class="section__head">
+          <div>
+            <h2 id="prompt-title" class="section__title">{t.agent.promptTitle}</h2>
+            <p class="section__lead">{t.agent.promptLead}</p>
+          </div>
+          <CopyButton target="template-text" status="copy-status-bottom" variant="secondary" />
+        </div>
+        <p id="copy-status-bottom" class="copy-status copy-status--below" role="status"></p>
+        <pre id="template-text" class="prompt panel" lang={lang} tabindex="0" aria-labelledby="prompt-title">{prompt}</pre>
+      </section>
+    </div>
+  </div>
+
+  {
+    others.length > 0 && (
+      <section class="section" aria-labelledby="more-title">
+        <div class="section__head">
+          <h2 id="more-title" class="section__title">
+            {t.agent.moreTitle}
+          </h2>
+          <a class="btn" href="/#library">
+            {t.agent.backToLibrary}
+          </a>
+        </div>
+        <ul class="more" role="list">
+          {others.map((other) => {
+            const otherCategory = getCategoryName(other, categories);
+            return (
+              <li>
+                <AgentCard
+                  agent={other}
+                  categoryName={otherCategory}
+                  searchText={agentSearchText(other, otherCategory)}
+                  headingLevel={3}
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  /* ---- Breadcrumb ---- */
+  .breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-2);
+    margin-bottom: var(--space-3);
+    list-style: none;
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .breadcrumb li + li::before {
+    content: '/';
+    content: '/' / '';
+    margin-right: var(--space-2);
+  }
+
+  .breadcrumb a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .breadcrumb [aria-current] {
+    color: var(--color-text);
+  }
+
+  /* ---- Skeleton: banner + action panel, content below ---- */
+  .agent {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .agent__outcome {
+    max-width: 30rem;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .agent__summary {
+    font-size: var(--text-sm);
+  }
+
+  .banner__art :global(.agent__character) {
+    position: absolute;
+    inset: 8% 6% 6% 0;
+    width: 94%;
+    height: 86%;
+    object-fit: contain;
+  }
+
+  /* On phones the banner is compact so that "Copy template" fits on the first screen. */
+  @media (max-width: 47.99rem) {
+    .agent__banner .banner__copy {
+      gap: var(--space-2);
+      padding: var(--space-5) var(--space-5) 0;
+    }
+
+    .agent__banner .banner__art {
+      min-height: 8.5rem;
+    }
+
+    .agent__outcome {
+      font-size: var(--text-md);
+    }
+  }
+
+  .agent__aside {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+  }
+
+  .use {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .use__next {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .use__next strong {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  @media (min-width: 40rem) and (max-width: 74.99rem) {
+    .agent__aside {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 75rem) {
+    .agent {
+      grid-template: 'banner aside' auto 'main aside' 1fr / minmax(0, 1fr) var(--rail-width);
+    }
+
+    .agent__banner {
+      grid-area: banner;
+    }
+
+    .agent__main {
+      grid-area: main;
+    }
+
+    .agent__aside {
+      grid-area: aside;
+      position: sticky;
+      top: calc(var(--topbar-height) + var(--space-4));
+      align-self: start;
+    }
+  }
+
+  /* ---- Copy confirmation (takes no space when empty) ---- */
+  .copy-status {
+    color: var(--color-success);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+  }
+
+  .copy-status:empty {
+    display: contents;
+  }
+
+  .copy-status:not(:empty) {
+    padding: var(--space-2) var(--space-3);
+    border: var(--border-width) solid currentColor;
+    border-radius: var(--radius-md);
+    background: var(--color-success-soft);
+  }
+
+  .copy-status[data-state='error'] {
+    color: var(--color-warning);
+    background: var(--color-warning-soft);
+  }
+
+  .copy-status--below:not(:empty) {
+    margin-bottom: var(--space-3);
+  }
+
+  /* ---- Template details ---- */
+  .details {
+    display: grid;
+    align-content: start;
+    margin: 0;
+    padding: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .details__row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+  }
+
+  .details__row + .details__row {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .details dt {
+    color: var(--color-text-subtle);
+  }
+
+  .details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .details__list {
+    display: grid;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .details__note {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+  }
+
+  /* ---- What to bring / what it does ---- */
+  .prep {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .prep__box {
+    padding: var(--space-5);
+  }
+
+  .prep__title {
+    margin-bottom: var(--space-4);
+    font-size: var(--text-lg);
+  }
+
+  .bring,
+  .steps {
+    display: grid;
+    gap: var(--space-4);
+    list-style: none;
+  }
+
+  .bring__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .bring__label {
+    font-weight: var(--weight-semibold);
+  }
+
+  .bring__desc {
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .steps__num {
+    color: var(--color-accent);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (min-width: 56rem) {
+    .prep {
+      grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+    }
+  }
+
+  /* ---- Example chat: a readable transcript instead of bubbles ---- */
+  .convo {
+    overflow: hidden;
+    list-style: none;
+  }
+
+  .turn {
+    display: grid;
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+
+  .turn + .turn {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .turn--you {
+    background: var(--color-surface-raised);
+  }
+
+  .turn__face {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0.2rem;
+    border-radius: var(--radius-md);
+    background: var(--color-art);
+    color: var(--color-text-muted);
+  }
+
+  .turn__face :global(img) {
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .turn__face :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .turn__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    margin-bottom: var(--space-2);
+    color: var(--color-text-subtle);
+    font-size: var(--text-sm);
+  }
+
+  .turn__meta strong {
+    color: var(--color-text);
+    font-weight: var(--weight-semibold);
+  }
+
+  .turn__text {
+    max-width: 46rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  @media (max-width: 40rem) {
+    .turn {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-3);
+      padding: var(--space-4);
+    }
+  }
+
+  /* ---- Template text ---- */
+  .prompt {
+    max-height: min(36rem, 70dvh);
+    margin: 0;
+    padding: var(--space-5);
+    overflow: auto;
+    background: var(--color-surface-sunken);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  .more {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
+    list-style: none;
+  }
+</style>

@@ -1,6 +1,5 @@
 ---
 import AgentCard from '../AgentCard.astro';
-import Icon from '../Icon.astro';
 import { t } from '../../i18n';
 import { agentSearchText, getCategoryName, type Agent, type Category } from '../../lib/agents';
 
@@ -13,44 +12,30 @@ const { agents, categories } = Astro.props;
 const usedCategories = categories.filter((c) => agents.some((a) => a.data.category.id === c.id));
 ---
 
-<section id="kutuphane" class="section library" aria-labelledby="library-title">
-  <div class="library__head">
+<section id="library" class="section library" aria-labelledby="library-title">
+  <div class="section__head library__head">
     <h2 id="library-title" class="section__title">
       {t.home.libraryTitle}
-      <span class="library__count">{t.home.agentCount(agents.length)}</span>
+      <span class="library__count" data-library-count>{t.home.agentCount(agents.length)}</span>
     </h2>
-
-    <div class="library__tools" data-library-tools hidden>
-      {
-        usedCategories.length > 1 && (
-          <div class="filters" role="group" aria-label={t.home.filterLabel}>
-            <button type="button" class="filter" aria-pressed="true" data-filter="">
-              {t.home.filterAll}
-            </button>
-            {usedCategories.map((category) => (
-              <button type="button" class="filter" aria-pressed="false" data-filter={category.id}>
-                {category.data.name}
-              </button>
-            ))}
-          </div>
-        )
-      }
-      <form class="search" role="search" data-search-form>
-        <label class="sr-only" for="agent-search">{t.home.searchLabel}</label>
-        <Icon name="search" />
-        <input
-          id="agent-search"
-          class="search__input"
-          type="search"
-          name="ara"
-          autocomplete="off"
-          enterkeyhint="search"
-          placeholder={t.home.searchPlaceholder}
-          data-search-input
-        />
-      </form>
-    </div>
+    <button class="btn library__all" type="button" data-search-clear hidden>{t.home.showAll}</button>
   </div>
+
+  {/* Replaces the sidebar categories on narrow screens. */}
+  {
+    usedCategories.length > 1 && (
+      <div class="filters" role="group" aria-label={t.home.filterLabel} data-filters hidden>
+        <button type="button" class="filter" aria-pressed="true" data-filter="">
+          {t.home.filterAll}
+        </button>
+        {usedCategories.map((category) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={category.id}>
+            {category.data.name}
+          </button>
+        ))}
+      </div>
+    )
+  }
 
   <p class="sr-only" role="status" aria-live="polite" data-search-status></p>
 
@@ -85,24 +70,31 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
   import { normalizeForSearch } from '../../lib/search';
   import { t } from '../../i18n';
 
-  const tools = document.querySelector<HTMLElement>('[data-library-tools]');
+  // The search box is in the top bar and the category links are in the sidebar (BaseLayout).
+  const library = document.querySelector<HTMLElement>('#library');
   const input = document.querySelector<HTMLInputElement>('[data-search-input]');
   const form = document.querySelector<HTMLFormElement>('[data-search-form]');
   const status = document.querySelector<HTMLElement>('[data-search-status]');
+  const count = document.querySelector<HTMLElement>('[data-library-count]');
   const empty = document.querySelector<HTMLElement>('[data-search-empty]');
-  const clear = document.querySelector<HTMLButtonElement>('[data-search-clear]');
+  const filterBar = document.querySelector<HTMLElement>('[data-filters]');
+  const clears = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-search-clear]'));
   const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-category-link]'));
   const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-agent-card]'));
 
-  if (tools && input) {
-    // Süzme ve arama yalnızca JavaScript açıkken görünür; kapalıysa tüm ajanlar zaten listelenir.
-    tools.hidden = false;
-    let category = new URLSearchParams(location.search).get('kategori') ?? '';
-    if (!filters.some((f) => f.dataset.filter === category)) category = '';
+  if (library && input) {
+    if (filterBar) filterBar.hidden = false;
+    const params = new URLSearchParams(location.search);
+    const known = (id: string) => cards.some((card) => card.dataset.category === id);
+    let category = params.get('category') ?? '';
+    if (!known(category)) category = '';
+    input.value = params.get('q') ?? '';
     let timer: number | undefined;
 
     const apply = () => {
       const terms = normalizeForSearch(input.value).split(' ').filter(Boolean);
+      const filtered = terms.length > 0 || category !== '';
       let visible = 0;
       for (const card of cards) {
         const inCategory = !category || card.dataset.category === category;
@@ -113,145 +105,121 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
       for (const button of filters) {
         button.setAttribute('aria-pressed', String((button.dataset.filter ?? '') === category));
       }
+      for (const link of links) {
+        if (link.dataset.categoryLink === category) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      }
+      for (const button of clears) button.hidden = !filtered;
+      if (count) count.textContent = t.home.agentCount(visible);
       if (empty) empty.hidden = visible > 0;
       if (status) {
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
-          status.textContent = terms.length || category ? t.home.searchResults(visible) : '';
+          status.textContent = filtered ? t.home.searchResults(visible) : '';
         }, 400);
       }
+      // Keep the address in step with the visible results, so it can be shared and reloaded.
+      const url = new URL(location.href);
+      if (category) url.searchParams.set('category', category);
+      else url.searchParams.delete('category');
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      if (url.href !== location.href) history.replaceState(null, '', url);
     };
+
+    const showLibrary = () => library.scrollIntoView({ block: 'start', behavior: 'instant' });
 
     for (const button of filters) {
       button.addEventListener('click', () => {
         category = button.dataset.filter ?? '';
-        const url = new URL(location.href);
-        if (category) url.searchParams.set('kategori', category);
-        else url.searchParams.delete('kategori');
-        history.replaceState(null, '', url);
         apply();
       });
     }
 
-    input.addEventListener('input', apply);
-    form?.addEventListener('submit', (event) => event.preventDefault());
-    clear?.addEventListener('click', () => {
-      input.value = '';
-      category = '';
+    for (const link of links) {
+      link.addEventListener('click', (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        category = link.dataset.categoryLink ?? '';
+        apply();
+        showLibrary();
+      });
+    }
+
+    input.addEventListener('input', () => {
       apply();
-      input.focus();
+      if (input.value) showLibrary();
     });
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      showLibrary();
+    });
+    for (const button of clears) {
+      button.addEventListener('click', () => {
+        input.value = '';
+        category = '';
+        apply();
+        input.focus({ preventScroll: true });
+      });
+    }
     apply();
+    // Show the results at once when arriving from another page with a search or a category.
+    if (location.hash === '#library') showLibrary();
   }
 </script>
 
 <style>
   .library__head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4) var(--space-6);
-    margin-bottom: var(--space-6);
+    min-height: var(--tap-target);
   }
 
   .library__count {
     margin-left: var(--space-2);
     color: var(--color-text-subtle);
-    font-family: var(--font-sans);
     font-size: var(--text-base);
-    font-weight: var(--weight-medium);
+    font-weight: var(--weight-regular);
     letter-spacing: 0;
   }
 
-  .library__tools {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .library__tools[hidden] {
-    display: none;
-  }
-
+  /* One line; scrolls sideways when it does not fit. */
   .filters {
     display: flex;
-    flex-wrap: wrap;
     gap: var(--space-2);
+    margin: 0 calc(-1 * var(--page-gutter)) var(--space-4);
+    padding: 4px var(--page-gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
   .filter {
+    flex: none;
     min-height: var(--tap-target);
     padding: var(--space-2) var(--space-4);
-    border: var(--border-width) solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
     background: var(--color-surface);
-    color: var(--color-text);
+    color: var(--color-text-muted);
     font-size: var(--text-sm);
     font-weight: var(--weight-medium);
     cursor: pointer;
-    transition:
-      background-color var(--duration-base) var(--ease-out),
-      border-color var(--duration-base) var(--ease-out);
-  }
-
-  .filter:hover {
-    border-color: var(--color-accent);
   }
 
   .filter[aria-pressed='true'] {
-    border-color: var(--color-text);
-    background: var(--color-text);
-    color: var(--color-bg);
-  }
-
-  .search {
-    position: relative;
-    width: min(100%, 16rem);
-  }
-
-  .search :global(svg) {
-    position: absolute;
-    top: 50%;
-    left: var(--space-4);
-    width: 1.125rem;
-    height: 1.125rem;
-    color: var(--color-text-subtle);
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .search__input {
-    width: 100%;
-    min-height: var(--tap-target);
-    padding: var(--space-2) var(--space-4) var(--space-2) calc(var(--space-4) + 1.75rem);
-    border: var(--border-width) solid var(--color-border-strong);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    color: var(--color-text);
-    font: inherit;
-    font-size: var(--text-base);
-  }
-
-  .search__input::placeholder {
-    color: var(--color-text-subtle);
-  }
-
-  .search__input:hover,
-  .search__input:focus-visible {
     border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-text);
   }
 
-  /* En fazla dört sütun; dar ekranlarda kartlar en az 13rem kalır. */
   .card-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, max(13rem, calc((100% - 3.75rem) / 4))), 1fr));
-    gap: var(--space-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-4);
     list-style: none;
   }
 
   .card-grid > li[hidden],
+  .filters[hidden],
+  .library__all[hidden],
   .empty[hidden] {
     display: none;
   }
@@ -262,7 +230,7 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
     align-items: center;
     justify-content: space-between;
     gap: var(--space-4);
-    padding: var(--space-6);
+    padding: var(--space-5);
   }
 
   .empty p {
@@ -273,5 +241,11 @@ const usedCategories = categories.filter((c) => agents.some((a) => a.data.catego
 
   .empty strong {
     color: var(--color-text);
+  }
+
+  @media (min-width: 64rem) {
+    .filters {
+      display: none;
+    }
   }
 </style>

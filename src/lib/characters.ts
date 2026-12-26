@@ -1,249 +1,188 @@
 /**
- * Ajan karakterleri. Görseller: src/assets/characters/<kimlik>.png
- * (asıl dosyalar brand/karakterler/ altında).
+ * Agent characters. Pictures: src/assets/characters/<id>.png
+ * (the originals are in brand/karakterler/).
  *
- * Her ajan, kendi dosyasında `character: <kimlik>` ile bir karakter seçer; iki ajan aynı
- * karakteri kullanamaz. Yeni ajan için yeni karakter: görseli src/assets/characters/ altına
- * koy ve buraya bir satır ekle.
- *
- * `backdrop`: ajan kartındaki küçük resmin zemini; karakterin rengiyle çakışmayacak şekilde seçildi.
+ * Each agent picks one with `character: <id>` in its own file; two agents can't use
+ * the same one. New character: put its picture in src/assets/characters/ and add a
+ * line here.
  */
 export const characters = {
   kalem: {
-    label: 'Kalemli mor bulut',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple cloud with a pencil',
   },
   megafon: {
-    label: 'Megafonlu limon yıldız',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime star with a megaphone',
   },
   kulaklik: {
-    label: 'Kulaklıklı pembe kalp',
-    backdrop: { from: '#f6f1ff', to: '#e2d6fb', dark: false },
+    label: 'Pink heart with headphones',
   },
   buyutec: {
-    label: 'Büyüteçli lila elmas',
-    backdrop: { from: '#45306f', to: '#22173a', dark: true },
+    label: 'Lilac diamond with a magnifying glass',
   },
   saat: {
-    label: 'Saatli mor çark',
-    backdrop: { from: '#45306f', to: '#22173a', dark: true },
+    label: 'Purple gear with a watch',
   },
   'tuy-kalem': {
-    label: 'Tüy kalemli pelerinli fasulye',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Caped bean with a quill',
   },
   bere: {
-    label: 'Bereli pembe bulut',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink cloud with a beanie',
   },
   vr: {
-    label: 'Gözlüklü mavi piksel',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue pixel with glasses',
   },
   gozluk: {
-    label: 'Gözlüklü limon üçgen',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime triangle with glasses',
   },
   'capsule-ivory-scarf': {
-    label: 'Atkılı krem kapsül',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream capsule with a scarf',
   },
   'capsule-lime-watch': {
-    label: 'Saatli limon kapsül',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime capsule with a watch',
   },
   'capsule-orchid-headset': {
-    label: 'Kulaklıklı pembe kapsül',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink capsule with headphones',
   },
   'capsule-periwinkle-glasses': {
-    label: 'Gözlüklü mavi kapsül',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue capsule with glasses',
   },
   'capsule-violet-quill': {
-    label: 'Tüy kalemli mor kapsül',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple capsule with a quill',
   },
   'cloud-ivory-headset': {
-    label: 'Kulaklıklı krem bulut',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream cloud with headphones',
   },
   'cloud-lime-quill': {
-    label: 'Tüy kalemli limon bulut',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime cloud with a quill',
   },
   'cloud-orchid-glasses': {
-    label: 'Gözlüklü pembe bulut',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink cloud with glasses',
   },
   'cloud-periwinkle-watch': {
-    label: 'Saatli mavi bulut',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue cloud with a watch',
   },
   'cloud-violet-beret': {
-    label: 'Bereli mor bulut',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple cloud with a beanie',
   },
   'cog-ivory-pencil': {
-    label: 'Kalemli krem çark',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream gear with a pencil',
   },
   'cog-lime-glasses': {
-    label: 'Gözlüklü limon çark',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime gear with glasses',
   },
   'cog-orchid-scarf': {
-    label: 'Atkılı pembe çark',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink gear with a scarf',
   },
   'cog-periwinkle-headset': {
-    label: 'Kulaklıklı mavi çark',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue gear with headphones',
   },
   'cog-violet-watch': {
-    label: 'Saatli koyu mor çark',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Dark purple gear with a watch',
   },
   'facet-ivory-watch': {
-    label: 'Saatli krem elmas',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream diamond with a watch',
   },
   'facet-lime-visor': {
-    label: 'Vizörlü limon elmas',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime diamond with a visor',
   },
   'facet-orchid-quill': {
-    label: 'Tüy kalemli pembe elmas',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink diamond with a quill',
   },
   'facet-periwinkle-beret': {
-    label: 'Bereli mavi elmas',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue diamond with a beanie',
   },
   'facet-violet-loupe': {
-    label: 'Büyüteçli mor elmas',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple diamond with a magnifying glass',
   },
   'folio-ivory-visor': {
-    label: 'Vizörlü krem kitap',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream book with a visor',
   },
   'folio-lime-pencil': {
-    label: 'Kalemli limon kitap',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime book with a pencil',
   },
   'folio-orchid-loupe': {
-    label: 'Büyüteçli pembe kitap',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink book with a magnifying glass',
   },
   'folio-periwinkle-megaphone': {
-    label: 'Megafonlu mavi kitap',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue book with a megaphone',
   },
   'folio-violet-scarf': {
-    label: 'Atkılı mor kitap',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple book with a scarf',
   },
   'heart-ivory-loupe': {
-    label: 'Büyüteçli krem kalp',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream heart with a magnifying glass',
   },
   'heart-lime-scarf': {
-    label: 'Atkılı limon kalp',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime heart with a scarf',
   },
   'heart-orchid-megaphone': {
-    label: 'Megafonlu pembe kalp',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink heart with a megaphone',
   },
   'heart-periwinkle-pencil': {
-    label: 'Kalemli mavi kalp',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue heart with a pencil',
   },
   'heart-violet-headset': {
-    label: 'Kulaklıklı mor kalp',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple heart with headphones',
   },
   'peak-ivory-megaphone': {
-    label: 'Megafonlu krem üçgen',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream triangle with a megaphone',
   },
   'peak-lime-headset': {
-    label: 'Kulaklıklı limon üçgen',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime triangle with headphones',
   },
   'peak-orchid-pencil': {
-    label: 'Kalemli pembe üçgen',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink triangle with a pencil',
   },
   'peak-periwinkle-scarf': {
-    label: 'Atkılı mavi üçgen',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue triangle with a scarf',
   },
   'peak-violet-glasses': {
-    label: 'Gözlüklü mor üçgen',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple triangle with glasses',
   },
   'petal-ivory-beret': {
-    label: 'Bereli krem çiçek',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream flower with a beanie',
   },
   'petal-lime-megaphone': {
-    label: 'Megafonlu limon çiçek',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime flower with a megaphone',
   },
   'petal-orchid-visor': {
-    label: 'Vizörlü pembe çiçek',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink flower with a visor',
   },
   'petal-periwinkle-loupe': {
-    label: 'Büyüteçli mavi çiçek',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue flower with a magnifying glass',
   },
   'petal-violet-pencil': {
-    label: 'Kalemli mor çiçek',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple flower with a pencil',
   },
   'pixel-ivory-glasses': {
-    label: 'Gözlüklü krem piksel',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream pixel with glasses',
   },
   'pixel-lime-beret': {
-    label: 'Bereli limon piksel',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime pixel with a beanie',
   },
   'pixel-orchid-watch': {
-    label: 'Saatli pembe piksel',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink pixel with a watch',
   },
   'pixel-periwinkle-quill': {
-    label: 'Tüy kalemli mavi piksel',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue pixel with a quill',
   },
   'pixel-violet-visor': {
-    label: 'Vizörlü mor piksel',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple pixel with a visor',
   },
   'ray-ivory-quill': {
-    label: 'Tüy kalemli krem yıldız',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Cream star with a quill',
   },
   'ray-lime-loupe': {
-    label: 'Büyüteçli limon yıldız',
-    backdrop: { from: '#8460dc', to: '#5e36be', dark: true },
+    label: 'Lime star with a magnifying glass',
   },
   'ray-orchid-beret': {
-    label: 'Bereli pembe yıldız',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Pink star with a beanie',
   },
   'ray-periwinkle-visor': {
-    label: 'Vizörlü mavi yıldız',
-    backdrop: { from: '#f7fbd8', to: '#e2ef8c', dark: false },
+    label: 'Blue star with a visor',
   },
   'ray-violet-megaphone': {
-    label: 'Megafonlu mor yıldız',
-    backdrop: { from: '#f6f1ff', to: '#dccefb', dark: false },
+    label: 'Purple star with a megaphone',
   },
 } as const;
 

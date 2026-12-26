@@ -1,19 +1,17 @@
 ---
 /**
- * Koyu tema anahtarı. Seçim tarayıcıda saklanır; seçim yoksa sistem ayarı geçerlidir.
- * Temanın kendisi BaseLayout'taki satır içi betikle, sayfa çizilmeden önce uygulanır.
+ * Dark theme switch. The choice is saved in the browser; without one, the system setting applies.
+ * The theme itself is applied by the inline script in BaseLayout, before the page is drawn.
  */
 import Icon from './Icon.astro';
 import { t } from '../i18n';
 ---
 
-<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label={t.theme.dark}>
+<button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false" aria-label={t.theme.dark} title={t.theme.dark}>
   <span class="theme-toggle__icon" aria-hidden="true">
     <Icon name="moon" class="theme-toggle__moon" />
     <Icon name="sun" class="theme-toggle__sun" />
   </span>
-  <span class="theme-toggle__label">{t.theme.dark}</span>
-  <span class="theme-toggle__switch" aria-hidden="true"><span></span></span>
 </button>
 
 <script>
@@ -39,36 +37,25 @@ import { t } from '../i18n';
 
 <style>
   .theme-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-width: var(--tap-target);
-    min-height: var(--tap-target);
-    padding: var(--space-2) var(--space-3);
-    border: var(--border-width) solid transparent;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    padding: 0;
+    border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-md);
     background: transparent;
     color: var(--color-text-muted);
-    font-size: var(--text-sm);
-    font-weight: var(--weight-medium);
     cursor: pointer;
-    transition:
-      background-color var(--duration-base) var(--ease-out),
-      color var(--duration-base) var(--ease-out);
   }
 
   .theme-toggle:hover {
-    background: var(--color-accent-soft);
+    border-color: var(--color-accent);
     color: var(--color-text);
   }
 
-  .theme-toggle__icon {
-    display: grid;
-    flex: none;
-  }
-
   .theme-toggle__icon :global(svg) {
-    grid-area: 1 / 1;
     width: 1.125rem;
     height: 1.125rem;
   }
@@ -80,42 +67,5 @@ import { t } from '../i18n';
 
   :global([data-theme='dark']) .theme-toggle__icon :global(.theme-toggle__sun) {
     display: block;
-  }
-
-  .theme-toggle__label {
-    flex: 1;
-    text-align: left;
-  }
-
-  /* Anahtar görünümü: açıkken limon */
-  .theme-toggle__switch {
-    position: relative;
-    width: 2.25rem;
-    height: 1.25rem;
-    flex: none;
-    border-radius: var(--radius-pill);
-    background: var(--color-border-strong);
-    transition: background-color var(--duration-base) var(--ease-out);
-  }
-
-  .theme-toggle__switch span {
-    position: absolute;
-    top: 0.1875rem;
-    left: 0.1875rem;
-    width: 0.875rem;
-    height: 0.875rem;
-    border-radius: 50%;
-    background: var(--color-surface);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-    transition: transform var(--duration-base) var(--ease-out);
-  }
-
-  .theme-toggle[aria-pressed='true'] .theme-toggle__switch {
-    background: var(--brand-lime);
-  }
-
-  .theme-toggle[aria-pressed='true'] .theme-toggle__switch span {
-    background: var(--brand-ink);
-    transform: translateX(1rem);
   }
 </style>

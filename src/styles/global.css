@@ -1,6 +1,6 @@
 @import './tokens.css';
 
-/* ---- Temel ---------------------------------------------------------------- */
+/* ---- Base ---------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -11,7 +11,7 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: var(--space-6);
+  scroll-padding-top: calc(var(--topbar-height) + var(--space-5));
 }
 
 body {
@@ -25,18 +25,6 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   touch-action: manipulation;
-}
-
-/* Sayfa arkasındaki çok hafif mor parıltı */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(56rem 36rem at 90% -10%, var(--color-bg-glow), transparent 70%),
-    radial-gradient(44rem 30rem at -10% 105%, var(--color-bg-glow), transparent 70%);
 }
 
 ::selection {
@@ -117,7 +105,10 @@ button {
   transform: none;
 }
 
-/* ---- Düğmeler ------------------------------------------------------------ */
+/* ---- Buttons ------------------------------------------------------------
+   .btn            outlined, an ordinary action
+   .btn--secondary purple, the action of one panel
+   .btn--primary   lime, the ONE main action of the page */
 .btn {
   --btn-bg: transparent;
   --btn-fg: var(--color-text);
@@ -127,9 +118,9 @@ button {
   justify-content: center;
   gap: var(--space-2);
   min-height: var(--tap-target);
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-2) var(--space-5);
   border: var(--border-width) solid var(--btn-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-md);
   background: var(--btn-bg);
   color: var(--btn-fg);
   font-size: var(--text-sm);
@@ -139,20 +130,13 @@ button {
   white-space: nowrap;
   cursor: pointer;
   transition:
-    background-color var(--duration-base) var(--ease-out),
-    border-color var(--duration-base) var(--ease-out),
-    box-shadow var(--duration-base) var(--ease-out),
-    color var(--duration-base) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    background-color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out);
 }
 
 .btn:hover {
   --btn-bg: var(--color-accent-soft);
   --btn-border: var(--color-accent);
-}
-
-.btn:active {
-  transform: scale(0.97);
 }
 
 .btn svg {
@@ -165,7 +149,6 @@ button {
   --btn-bg: var(--color-cta-bg);
   --btn-fg: var(--color-on-cta);
   --btn-border: transparent;
-  box-shadow: var(--shadow-cta);
 }
 
 .btn--primary:hover {
@@ -173,56 +156,46 @@ button {
   --btn-border: transparent;
 }
 
-.btn--primary:focus-visible {
-  box-shadow: var(--focus-ring), var(--shadow-cta);
+.btn--secondary {
+  --btn-bg: var(--brand-violet);
+  --btn-fg: var(--brand-white);
+  --btn-border: transparent;
+}
+
+.btn--secondary:hover {
+  --btn-bg: var(--brand-violet-strong);
+  --btn-border: transparent;
 }
 
 .btn--lg {
-  min-height: 3.25rem;
+  min-height: 3rem;
   padding-inline: var(--space-6);
   font-size: var(--text-base);
 }
 
-/* ---- Etiketler ------------------------------------------------------------ */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border: var(--border-width) solid transparent;
-  border-radius: var(--radius-pill);
+.btn--block {
+  width: 100%;
+}
+
+/* ---- Tag ---------------------------------------------------------------- */
+.tag {
+  display: inline-block;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-sm);
   background: var(--color-accent-soft);
-  color: var(--color-text);
+  color: var(--color-accent-strong);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   line-height: 1.4;
 }
 
-.chip svg {
-  width: 0.875rem;
-  height: 0.875rem;
-  flex: none;
-}
-
-.chip--outline {
-  border-color: var(--color-border-strong);
+.tag--quiet {
   background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border);
   color: var(--color-text-muted);
 }
 
-.chip--highlight {
-  background: var(--brand-lime);
-  color: var(--brand-ink);
-  font-weight: var(--weight-semibold);
-}
-
-.eyebrow {
-  color: var(--color-accent-strong);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-semibold);
-}
-
-/* ---- Bölümler ------------------------------------------------------------- */
+/* ---- Sections ------------------------------------------------------------- */
 .section {
   margin-top: var(--section-gap);
 }
@@ -230,10 +203,10 @@ button {
 .section__head {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-3) var(--space-6);
-  margin-bottom: var(--space-6);
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-5);
 }
 
 .section__title {
@@ -241,7 +214,7 @@ button {
 }
 
 .section__lead {
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   max-width: var(--prose-max);
   color: var(--color-text-muted);
 }
@@ -250,16 +223,98 @@ button {
   border: var(--border-width) solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
-  box-shadow: var(--shadow-card);
 }
 
-/* Koyu mor kahraman paneli */
-.stage {
+/* Banner + the narrow panel beside it: the first row of every page */
+.lead-row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 75rem) {
+  .lead-row {
+    grid-template-columns: minmax(0, 1fr) var(--rail-width);
+  }
+}
+
+/* Banner: text on the left, character on the right; two light bands from the beak behind it */
+.banner {
   position: relative;
+  isolation: isolate;
+  display: grid;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--gradient-hero);
-  box-shadow: var(--shadow-raised), inset 0 0 0 1px var(--color-art-edge);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-banner);
+}
+
+.banner::before,
+.banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand-violet);
+}
+
+.banner::before {
+  opacity: 0.45;
+  clip-path: polygon(74% 0, 100% 0, 100% 100%, 46% 100%);
+}
+
+.banner::after {
+  opacity: 0.55;
+  clip-path: polygon(92% 0, 100% 0, 100% 100%, 70% 100%);
+}
+
+.banner__copy {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: clamp(var(--space-6), 3.5vw, var(--space-12));
+}
+
+.banner__title {
+  font-size: var(--text-3xl);
+  line-height: 1.06;
+}
+
+.banner__text {
+  max-width: 34rem;
+  color: #ddd5f3; /* at least 4.5:1 on the purple band too */
+}
+
+.banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.banner__art {
+  position: relative;
+  min-height: 15rem;
+}
+
+@media (min-width: 48rem) {
+  .banner {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    min-height: 24rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .btn--lg {
+    padding-inline: var(--space-4);
+  }
+
+  .banner::before {
+    clip-path: polygon(60% 50%, 100% 38%, 100% 100%, 20% 100%);
+  }
+
+  .banner::after {
+    clip-path: polygon(88% 60%, 100% 54%, 100% 100%, 62% 100%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

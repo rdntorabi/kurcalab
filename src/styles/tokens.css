@@ -1,26 +1,27 @@
 /* ==========================================================================
-   Kurcalab tasarım değişkenleri (design tokens)
+   Kurcalab design tokens
    --------------------------------------------------------------------------
-   Renk, yazı tipi, boşluk, köşe ve hareket ayarlarının TAMAMI burada.
-   Bileşenler yalnızca anlamsal değişkenleri (--color-*, --space-* …) kullanır;
-   ham renkler yalnızca "Marka paleti" bölümünde yer alır.
+   ALL colour, font, spacing, corner and motion settings are here.
+   Components use only the semantic variables (--color-*, --space-* …);
+   raw colours appear only in the "Brand palette" part.
 
-   Marka paleti: https://coolors.co/38265b-7349d3-def03e-faf8ff
-   Yazı tipleri: Figtree (başlıklar) · Poppins (gövde); ikisi de siteyle birlikte sunulur.
+   Brand palette: https://coolors.co/38265b-7349d3-def03e-faf8ff
+   Font: Figtree (headings and body); served with the site.
+   Rules: docs/design-system.md
 
-   Sayfa açık zemin üzerine kuruludur. Koyu mor alanlar (kahraman bölümleri)
-   ".on-dark" sınıfını kullanır; o sınıfın içinde anlamsal renkler kendiliğinden
-   koyu zemin değerlerine döner.
+   Pages have a light background. Dark purple areas (banners) use the
+   ".on-dark" class; inside it the semantic colours switch to their
+   values for a dark background.
    ========================================================================== */
 
 :root {
-  /* ---- Marka paleti -------------------------------------------------------- */
-  --brand-ink: #38265b; /* koyu mor: metin, koyu yüzeyler */
-  --brand-violet: #7349d3; /* mor: ana renk */
-  --brand-lime: #def03e; /* limon: vurgu, koyu zeminde eylem */
-  --brand-lavender: #faf8ff; /* lavanta beyaz: sayfa zemini */
+  /* ---- Brand palette -------------------------------------------------------- */
+  --brand-ink: #38265b; /* dark purple: text, dark surfaces */
+  --brand-violet: #7349d3; /* purple: main colour */
+  --brand-lime: #def03e; /* lime: highlight, action on dark */
+  --brand-lavender: #faf8ff; /* lavender white: page background */
 
-  /* Paletten türetilen tonlar */
+  /* Shades made from the palette */
   --brand-ink-deep: #22173a;
   --brand-ink-muted: #5b4d78;
   --brand-ink-subtle: #6f6292;
@@ -33,9 +34,8 @@
   --brand-lavender-muted: #cdc3ea;
   --brand-lavender-subtle: #a99cd0;
 
-  /* ---- Anlamsal renkler (açık zemin) ---------------------------------------- */
+  /* ---- Semantic colours (light background) ---------------------------------------- */
   --color-bg: var(--brand-lavender);
-  --color-bg-glow: rgb(115 73 211 / 0.09);
 
   --color-surface: var(--brand-white);
   --color-surface-raised: var(--brand-violet-faint);
@@ -55,14 +55,12 @@
   --color-accent-soft: rgb(115 73 211 / 0.1);
   --color-highlight: var(--brand-lime);
 
-  --color-cta-bg: var(--brand-violet);
-  --color-cta-bg-hover: var(--brand-violet-strong);
-  --color-on-cta: var(--brand-white);
+  --color-cta-bg: var(--brand-lime); /* lime in both themes: the main action of the page */
+  --color-cta-bg-hover: #cfe22c;
+  --color-on-cta: var(--brand-ink);
 
-  --color-bubble-you: var(--brand-violet);
-  --color-on-bubble-you: var(--brand-white);
-  --color-bubble-agent-tint: var(--brand-violet-faint);
-  --color-art-edge: transparent; /* illüstrasyon kutularının kenarı (koyu temada görünür) */
+  --color-art: #e6def9; /* the calm background behind characters */
+  --color-art-light: #f6f2fe;
 
   --color-success: #1f7a4d;
   --color-success-soft: rgb(31 122 77 / 0.08);
@@ -73,42 +71,37 @@
   --color-focus-offset: var(--brand-lavender);
   --color-selection: rgb(222 240 62 / 0.6);
 
-  --gradient-hero:
-    radial-gradient(90% 120% at 100% 0%, rgb(115 73 211 / 0.7) 0%, transparent 60%),
-    radial-gradient(70% 90% at 0% 100%, rgb(115 73 211 / 0.35) 0%, transparent 60%),
-    linear-gradient(160deg, var(--brand-ink), var(--brand-ink-deep));
+  --gradient-banner: linear-gradient(100deg, var(--brand-ink-deep) 30%, var(--brand-ink) 100%);
 
-  /* ---- Yazı tipleri -------------------------------------------------------- */
-  /* Başlıklar: Figtree (değişken, 300–900). Adelphi PE Variable'a en yakın açık kaynaklı seçenek;
-     ğ, ı, İ, ş gibi Türkçe harflerin tamamını aynı biçimde çizer. Dosyalar @fontsource-variable/figtree
-     paketinden gelir, harici bir sunucuya istek gitmez. */
-  --font-display: 'Figtree Variable', 'Poppins', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* ---- Fonts -------------------------------------------------------- */
+  /* Figtree (variable, 300–900). The files come from the @fontsource-variable/figtree
+     package; no request goes to an outside server. */
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: var(--font-sans);
   --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
 
-  --text-xs: 0.8125rem; /* 13px · yalnızca etiketler */
+  --text-xs: 0.8125rem; /* 13px · labels only */
   --text-sm: 0.9375rem; /* 15px */
-  --text-base: 1rem; /* 16px · gövde */
-  --text-md: 1.125rem; /* 18px */
-  --text-lg: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
-  --text-xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  --text-2xl: clamp(1.875rem, 1.4rem + 1.9vw, 2.75rem);
-  --text-3xl: clamp(1.75rem, 1.2rem + 2.6vw, 3.25rem);
+  --text-base: 1rem; /* 16px · body */
+  --text-md: 1.0625rem; /* 17px · card titles */
+  --text-lg: 1.25rem; /* 20px · panel titles */
+  --text-xl: 1.5rem; /* 24px · section titles */
+  --text-2xl: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --text-3xl: clamp(2rem, 1.5rem + 1.6vw, 2.875rem);
 
   --leading-tight: 1.12;
   --leading-snug: 1.4;
-  --leading-normal: 1.65;
+  --leading-normal: 1.6;
 
   --weight-regular: 400;
   --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
-  --weight-display: 700; /* başlıklar (değişken yazı tipinde ince ayar yapılabilir) */
+  --weight-display: 600; /* headings */
 
   --tracking-tight: -0.015em;
-  --tracking-wide: 0.06em;
 
-  /* ---- Boşluklar (4px tabanlı) ------------------------------------------ */
+  /* ---- Spacing (based on 4px) ------------------------------------------ */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -121,33 +114,30 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-  --section-gap: clamp(var(--space-12), 6vw, var(--space-20));
-  --page-gutter: clamp(var(--space-4), 4vw, var(--space-10));
+  --section-gap: clamp(var(--space-10), 4.5vw, var(--space-16));
+  --page-gutter: clamp(var(--space-4), 2.5vw, var(--space-8));
 
-  /* ---- Köşeler, çizgiler, gölgeler -------------------------------------- */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.75rem;
-  --radius-pill: 999px;
+  /* ---- Corners and lines -------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
 
   --border-width: 1px;
   --focus-ring: 0 0 0 2px var(--color-focus-offset), 0 0 0 4px var(--color-focus);
 
-  --shadow-card: 0 1px 2px rgb(56 38 91 / 0.06), 0 12px 32px -18px rgb(56 38 91 / 0.28);
-  --shadow-raised: 0 2px 4px rgb(56 38 91 / 0.06), 0 24px 48px -24px rgb(56 38 91 / 0.45);
-  --shadow-cta: 0 8px 20px -8px rgb(115 73 211 / 0.6);
-
-  /* ---- Hareket ----------------------------------------------------------- */
+  /* ---- Motion ----------------------------------------------------------- */
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --duration-slow: 320ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* ---- Yerleşim ---------------------------------------------------------- */
-  --sidebar-width: 16.5rem;
-  --content-max: 120rem; /* yalnızca çok geniş ekranlarda devreye girer */
+  /* ---- Layout ---------------------------------------------------------- */
+  --sidebar-width: 15rem;
+  --rail-width: 19rem; /* the action panel beside the banner */
+  --topbar-height: 4rem;
+  --tabbar-height: 4rem; /* bottom menu on narrow screens */
+  --content-max: 96rem;
   --prose-max: 42rem;
   --tap-target: 2.75rem; /* 44px */
 
@@ -160,21 +150,20 @@
   color-scheme: light;
 }
 
-/* ---- Koyu tema ---------------------------------------------------------------
-   <html data-theme="dark"> olduğunda geçerli. Tema, sayfa çizilmeden önce
-   BaseLayout'taki küçük betikle seçilir: kayıtlı tercih, yoksa sistem ayarı. */
+/* ---- Dark theme ---------------------------------------------------------------
+   Applies with <html data-theme="dark">. A small script in BaseLayout picks the
+   theme before the page is drawn: the saved choice, otherwise the system setting. */
 :root[data-theme='dark'] {
-  --color-bg: #130d22;
-  --color-bg-glow: rgb(115 73 211 / 0.2);
+  --color-bg: #110b1f;
 
-  --color-surface: #1d1533;
-  --color-surface-raised: #271d44;
-  --color-surface-sunken: #0f0a1c;
-  --color-surface-hover: #30245a;
-  --color-surface-header: rgb(19 13 34 / 0.88);
+  --color-surface: #181029;
+  --color-surface-raised: #221838;
+  --color-surface-sunken: #0d0818;
+  --color-surface-hover: #2a1e47;
+  --color-surface-header: rgb(17 11 31 / 0.92);
 
-  --color-border: rgb(250 248 255 / 0.1);
-  --color-border-strong: rgb(250 248 255 / 0.22);
+  --color-border: rgb(185 163 240 / 0.16);
+  --color-border-strong: rgb(185 163 240 / 0.34);
 
   --color-text: var(--brand-lavender);
   --color-text-muted: var(--brand-lavender-muted);
@@ -188,8 +177,8 @@
   --color-cta-bg-hover: var(--brand-lime-light);
   --color-on-cta: var(--brand-ink);
 
-  --color-bubble-agent-tint: rgb(185 163 240 / 0.08);
-  --color-art-edge: rgb(250 248 255 / 0.1);
+  --color-art: #251a42;
+  --color-art-light: #46347a;
 
   --color-success: #9be7b4;
   --color-success-soft: rgb(155 231 180 / 0.1);
@@ -197,17 +186,13 @@
   --color-warning-soft: rgb(222 240 62 / 0.1);
 
   --color-focus: var(--brand-lime);
-  --color-focus-offset: #130d22;
+  --color-focus-offset: #110b1f;
   --focus-ring: 0 0 0 2px var(--color-focus-offset), 0 0 0 4px var(--color-focus);
-
-  --shadow-card: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 16px 36px -20px rgb(0 0 0 / 0.75);
-  --shadow-raised: 0 1px 0 rgb(255 255 255 / 0.05) inset, 0 28px 56px -28px rgb(0 0 0 / 0.85);
-  --shadow-cta: 0 10px 26px -10px rgb(222 240 62 / 0.45);
 
   color-scheme: dark;
 }
 
-/* ---- Koyu mor yüzeyler (kahraman alanları) ---------------------------------- */
+/* ---- Dark purple surfaces (banners) ---------------------------------- */
 .on-dark {
   --color-surface: rgb(250 248 255 / 0.06);
   --color-surface-raised: rgb(250 248 255 / 0.1);
@@ -236,7 +221,6 @@
   --color-focus: var(--brand-lime);
   --color-focus-offset: var(--brand-ink);
   --focus-ring: 0 0 0 2px var(--color-focus-offset), 0 0 0 4px var(--color-focus);
-  --shadow-cta: 0 10px 26px -10px rgb(222 240 62 / 0.55);
 
   color: var(--color-text);
   color-scheme: dark;

@@ -1,13 +1,13 @@
 ---
 /**
- * Kurcalab'ın ağaçkakan karakteri: markanın yüzü (ajanlar kendi yüzleriyle temsil edilir).
- * Kaynak: brand/kurcalab-karakter-pozlar.webp (dört pozlu, saydam zeminli çizim).
- * Her poz src/assets/character/ altında ayrı bir PNG olarak duruyor:
- *   front  → karakter-on.png      (ziyaretçiye bakar)
- *   side   → karakter-yan.png     (yandan, sağa bakar)
- *   angled → karakter-capraz.png  (çapraz, sağa bakar)
- *   back   → karakter-arka.png    (arkası dönük)
- * Astro, görselleri derleme sırasında WebP'ye çevirip boyutlandırır.
+ * Kurcalab's woodpecker: the face of the brand (agents have their own characters).
+ * Source: brand/kurcalab-karakter-pozlar.webp (four poses, transparent background).
+ * Each pose is a separate PNG in src/assets/character/:
+ *   front  → karakter-on.png      (faces the visitor)
+ *   side   → karakter-yan.png     (side view, facing right)
+ *   angled → karakter-capraz.png  (at an angle, facing right)
+ *   back   → karakter-arka.png    (from behind)
+ * Astro converts them to WebP and resizes them at build time.
  */
 import { Image } from 'astro:assets';
 import back from '../assets/character/karakter-arka.png';
@@ -20,18 +20,18 @@ const poses = { front, side, angled, back };
 interface Props {
   pose?: keyof typeof poses;
   class?: string;
-  /** Görsel tek başına anlam taşıyorsa ver; süs ise boş bırak. */
+  /** Give this if the picture stands alone; leave empty if it is decoration. */
   alt?: string;
-  /** Tarayıcıya ekrandaki genişliği söyler, ör. "(min-width: 64rem) 320px, 50vw". */
+  /** Tells the browser the width on screen, e.g. "(min-width: 64rem) 320px, 50vw". */
   sizes?: string;
   eager?: boolean;
-  /** Karakteri yatay çevirir. */
+  /** Flips the character horizontally. */
   flip?: boolean;
 }
 
 const { pose = 'front', class: className, alt = '', sizes = '240px', eager = false, flip = false } = Astro.props;
 const src = poses[pose];
-// Kaynaktan büyük boyut üretme; en büyük seçenek görselin kendi genişliği.
+// Never generate a size larger than the source; the largest option is its own width.
 const widths = [...[120, 180, 240, 320].filter((w) => w < src.width), src.width];
 const classes = ['character', `character--${pose}`, flip && 'character--flip', className].filter(Boolean).join(' ');
 ---

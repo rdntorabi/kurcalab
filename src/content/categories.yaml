@@ -1,40 +1,49 @@
-# Kategoriler. Yeni bir kategori eklemek için bir öğe daha ekle;
-# ajan dosyalarında "category" alanına buradaki "id" değerini yaz.
+# Categories. To add one, add another item here
+# and write its "id" in the "category" field of the agent files.
 #
-# Henüz ajanı olmayan kategoriler sitede görünmez; ilk ajan eklendiğinde kendiliğinden çıkar.
-- id: icerik-uretimi
-  name: İçerik Üretimi
-  description: Fikirden senaryoya, kurgudan yayına kadar içerik işleri.
+# A category with no agents is hidden on the site; it appears by itself with its first agent.
+- id: content-creation
+  name: Content Creation
+  icon: clapperboard
+  description: From idea to script, edit and publishing.
   order: 1
-- id: pazarlama
-  name: Pazarlama
-  description: Planlama, duyuru ve büyüme işleri.
+- id: marketing
+  name: Marketing
+  icon: megaphone
+  description: Planning, announcements and growth.
   order: 2
-- id: musteri-iliskileri
-  name: Müşteri İlişkileri
-  description: Yorumlara, mesajlara ve sorulara yanıt işleri.
+- id: customer-relations
+  name: Customer Relations
+  icon: message
+  description: Replies to comments, messages and questions.
   order: 3
-- id: arastirma
-  name: Araştırma
-  description: Konu, rakip ve kaynak araştırması.
+- id: research
+  name: Research
+  icon: flask
+  description: Topic, competitor and source research.
   order: 4
-- id: verimlilik
-  name: Verimlilik
-  description: Planlama, düzen ve zaman yönetimi.
+- id: productivity
+  name: Productivity
+  icon: list-checks
+  description: Planning, organising and managing time.
   order: 5
-- id: metin-yazarligi
-  name: Metin Yazarlığı
-  description: Hikâye, açıklama ve reklam metinleri.
+- id: copywriting
+  name: Copywriting
+  icon: pen
+  description: Stories, descriptions and ad copy.
   order: 6
-- id: tasarim
-  name: Tasarım
-  description: Görsel fikirler, kapaklar ve marka görünümü.
+- id: design
+  name: Design
+  icon: sparkle
+  description: Visual ideas, covers and brand look.
   order: 7
-- id: teknoloji
-  name: Teknoloji
-  description: Araçlar, otomasyon ve dijital ürünler.
+- id: technology
+  name: Technology
+  icon: bot
+  description: Tools, automation and digital products.
   order: 8
-- id: egitim
-  name: Eğitim
-  description: Öğrenme, anlatma ve ders içerikleri.
+- id: education
+  name: Education
+  icon: book-open
+  description: Learning, explaining and course material.
   order: 9

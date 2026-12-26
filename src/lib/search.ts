@@ -1,14 +1,12 @@
 /**
- * Arama için metni sadeleştirir: küçük harf + Türkçe karakterler (ı→i, ş→s …).
- * Hem derleme sırasında hem tarayıcıda kullanılır; astro:content'e bağımlı değildir.
+ * Simplifies text for search: lowercase, no accents (é→e, ç→c), single spaces.
+ * Used both at build time and in the browser; does not depend on astro:content.
  */
-const FOLD: Record<string, string> = { ç: 'c', ğ: 'g', ı: 'i', ö: 'o', ş: 's', ü: 'u', â: 'a', î: 'i', û: 'u' };
-
 export function normalizeForSearch(value: string): string {
   return value
-    .toLocaleLowerCase('tr')
-    .normalize('NFC')
-    .replace(/[çğıöşüâîû]/g, (ch) => FOLD[ch] ?? ch)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
 }

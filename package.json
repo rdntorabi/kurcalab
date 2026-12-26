@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "description": "Kurcalab — Türkçe yapay zekâ ajan şablonları kütüphanesi",
+  "description": "Kurcalab: a library of ready-made AI agent templates",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.0",
-    "@fontsource/poppins": "^5.3.0",
     "astro": "^7.4.13"
   },
   "devDependencies": {

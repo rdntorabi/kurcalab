@@ -1,0 +1,20 @@
+# Old Turkish addresses that were shared on Telegram and Instagram. Netlify reads this file.
+/ajanlar/senarist/  /agents/scriptwriter/  301
+/ajanlar/kurgucu/  /agents/video-editor/  301
+/ajanlar/editor/  /agents/editor/  301
+/ajanlar/takvimci/  /agents/content-planner/  301
+/ajanlar/teklifci/  /agents/proposal-writer/  301
+/ajanlar/bulten-yazari/  /agents/newsletter-writer/  301
+/ajanlar/dilbaz/  /agents/natural-writer/  301
+/ajanlar/fikir-sinayici/  /agents/idea-tester/  301
+/ajanlar/girisim-avcisi/  /agents/startup-scout/  301
+/ajanlar/itibar-bekcisi/  /agents/review-keeper/  301
+/ajanlar/konumlandirici/  /agents/positioning-guide/  301
+/ajanlar/mimar/  /agents/architect/  301
+/ajanlar/planlayici/  /agents/planner/  301
+/ajanlar/sayfa-yazari/  /agents/landing-page-writer/  301
+/ajanlar/seo-denetcisi/  /agents/seo-auditor/  301
+/ajanlar/tutanakci/  /agents/note-taker/  301
+/ajanlar/uyarlayici/  /agents/content-repurposer/  301
+/ajanlar/yanitci/  /agents/reply-writer/  301
+/ajanlar/*  /  302
