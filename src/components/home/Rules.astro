@@ -1,0 +1,389 @@
+---
+/**
+ * What gets into the library: the rules on the left, a real example of the open one on the right.
+ * Plain <details>, so it also works without JavaScript.
+ */
+import AgentAvatar from '../AgentAvatar.astro';
+import Icon from '../Icon.astro';
+import { t } from '../../i18n';
+import { agentHref, type Agent } from '../../lib/agents';
+import { resourceHref, type Resource } from '../../lib/library';
+
+interface Props {
+  agents: Agent[];
+  resources: Resource[];
+}
+
+const { agents, resources } = Astro.props;
+const x = t.home.rules;
+const sourced = agents
+  .flatMap((agent) =>
+    agent.data.source.type === 'github' && agent.data.license ? [{ agent, source: agent.data.source, license: agent.data.license }] : [],
+  )
+  .filter((entry, i, all) => all.findIndex((other) => other.source.repo === entry.source.repo) === i)
+  .slice(0, 3);
+// An example in which the agent marks a gap instead of filling it.
+const honest = agents.find((agent) => agent.data.example.highlight?.includes('[add proof]')) ?? agents[0];
+const tool = resources[0];
+const checked = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(tool.data.checked);
+---
+
+<section id="rules" class="section" aria-labelledby="rules-title">
+  <div class="rules">
+    <div class="rules__head">
+      <h2 id="rules-title" class="section__title--xl title-xl">{t.home.rulesTitle}</h2>
+      <p class="section__lead">{t.home.rulesLead}</p>
+    </div>
+
+    <div class="rules__list" data-rules>
+      <details class="rule" name="rules" open>
+        <summary>{x.license.title}<Icon name="chevron-down" /></summary>
+        <div class="rule__open">
+          <p class="rule__body">{x.license.body}</p>
+          <div class="rule__show">
+            <ul class="sources" role="list">
+              {
+                sourced.map(({ agent, source, license }) => (
+                  <li>
+                    <span class="face" aria-hidden="true">
+                      <AgentAvatar agent={agent} sizes="48px" />
+                    </span>
+                    <a href={agentHref(agent)}>{agent.data.name}</a>
+                    <span class="sources__repo">{source.repo}</span>
+                    <span class="tag">{license.name}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <details class="rule" name="rules">
+        <summary>{x.question.title}<Icon name="chevron-down" /></summary>
+        <div class="rule__open">
+          <p class="rule__body">{x.question.body}</p>
+          <div class="rule__show">
+            <figure class="talk">
+              <p>{x.question.agent}</p>
+              <p class="talk__you">{x.question.you}</p>
+              <p>{x.question.next}</p>
+              <figcaption>{x.question.caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="rule" name="rules">
+        <summary>{x.facts.title}<Icon name="chevron-down" /></summary>
+        <div class="rule__open">
+          <p class="rule__body">{x.facts.body}</p>
+          <div class="rule__show">
+            <figure class="quote">
+              <span class="face" aria-hidden="true"><AgentAvatar agent={honest} sizes="64px" /></span>
+              <blockquote>{honest.data.example.highlight}</blockquote>
+              <figcaption><a href={`${agentHref(honest)}#example`}>{x.facts.caption(honest.data.name)}</a></figcaption>
+            </figure>
+          </div>
+        </div>
+      </details>
+
+      <details class="rule" name="rules">
+        <summary>{x.tools.title}<Icon name="chevron-down" /></summary>
+        <div class="rule__open">
+          <p class="rule__body">{x.tools.body}</p>
+          <div class="rule__show">
+            <div class="stamp">
+              <span class="face" aria-hidden="true"><Icon name={tool.data.icon} /></span>
+              <a href={resourceHref(tool)}>{tool.data.name}</a>
+              <p class="stamp__date">{t.tool.checked}: {checked}</p>
+              <p>{t.tool.checkedNote}</p>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <details class="rule" name="rules">
+        <summary>{x.person.title}<Icon name="chevron-down" /></summary>
+        <div class="rule__open">
+          <p class="rule__body">{x.person.body}</p>
+          <div class="rule__show">
+            <ol class="gate" role="list">
+              {
+                x.person.steps.map((step, i) => (
+                  <li class:list={{ 'gate__person': i === x.person.steps.length - 1 }}>
+                    <Icon name={['search', 'pen', 'list-checks', 'user'][i]} />
+                    {step}
+                  </li>
+                ))
+              }
+              <li class="gate__end"><Icon name="check" />{x.person.end}</li>
+            </ol>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script>
+  // On wide screens the example stands on the right, so one rule always stays open.
+  const wide = matchMedia('(min-width: 64rem)');
+  document.querySelector('[data-rules]')?.addEventListener('click', (event) => {
+    const summary = (event.target as Element).closest('summary');
+    if (summary && wide.matches && (summary.parentElement as HTMLDetailsElement).open) event.preventDefault();
+  });
+</script>
+
+<style>
+  .rules {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .rules__head .section__lead {
+    margin-top: var(--space-3);
+  }
+
+  .rules__list {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+  }
+
+  .rule {
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .rule[open] {
+    border-color: var(--color-accent);
+    background: var(--gradient-glow), var(--color-surface);
+  }
+
+  .rule summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-lg);
+    font-weight: var(--weight-medium);
+    line-height: var(--leading-snug);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .rule summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .rule summary :global(svg) {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-text-subtle);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .rule[open] summary :global(svg) {
+    color: var(--color-accent-strong);
+    transform: rotate(180deg);
+  }
+
+  .rule__body {
+    padding: 0 var(--space-5) var(--space-5);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .rule__show {
+    display: grid;
+    align-content: center;
+    padding: var(--space-5);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .face {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-art);
+    color: var(--color-accent-strong);
+  }
+
+  .face :global(img) {
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .sources,
+  .gate {
+    display: grid;
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  .sources li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-4);
+    padding: var(--space-3);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-solid);
+  }
+
+  .sources .face {
+    grid-row: span 2;
+  }
+
+  .sources a {
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+  }
+
+  .sources .tag {
+    grid-area: 1 / 3 / span 2;
+  }
+
+  .sources__repo {
+    grid-column: 2;
+    overflow: hidden;
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+    text-overflow: ellipsis;
+  }
+
+  .talk,
+  .quote {
+    margin: 0;
+  }
+
+  .talk {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-3);
+  }
+
+  .talk p {
+    max-width: 85%;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface-solid);
+  }
+
+  .talk .talk__you {
+    justify-self: end;
+    border-color: transparent;
+    background: var(--brand-violet);
+    color: var(--brand-white);
+  }
+
+  figcaption {
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .quote {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .quote blockquote {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: var(--leading-snug);
+  }
+
+  .stamp {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-2);
+  }
+
+  .stamp a {
+    margin-top: var(--space-2);
+    color: var(--color-text);
+    font-size: var(--text-lg);
+    font-weight: var(--weight-medium);
+  }
+
+  .stamp__date {
+    padding: var(--space-1) var(--space-3);
+    border: var(--border-width) solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    color: var(--color-accent-strong);
+    font-weight: var(--weight-medium);
+  }
+
+  .stamp p:last-child {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .stamp .face :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .gate li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-solid);
+  }
+
+  .gate :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--color-accent-strong);
+  }
+
+  .gate .gate__person {
+    border-color: var(--color-accent);
+    background: var(--brand-violet);
+    color: var(--brand-white);
+  }
+
+  .gate .gate__person :global(svg) {
+    color: inherit;
+  }
+
+  .gate .gate__end {
+    border-style: dashed;
+    background: none;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 64rem) {
+    .rules {
+      --show: 54%;
+      position: relative;
+      align-content: center;
+      min-height: 38rem;
+      padding-right: calc(var(--show) + var(--space-8));
+    }
+
+    .rule__show {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: var(--show);
+      padding: clamp(var(--space-8), 5vw, var(--space-16));
+      border: var(--border-width) solid var(--color-border);
+      border-radius: var(--radius-lg);
+      background: var(--gradient-glow), var(--color-surface);
+    }
+  }
+</style>

@@ -4,27 +4,29 @@ import SetGrid from '../components/SetGrid.astro';
 import Faq from '../components/home/Faq.astro';
 import Hero from '../components/home/Hero.astro';
 import HowItWorks from '../components/home/HowItWorks.astro';
-import Showcase from '../components/home/Showcase.astro';
+import Inside from '../components/home/Inside.astro';
+import Rules from '../components/home/Rules.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site } from '../config/site';
 import { t } from '../i18n';
 import { getPublishedAgents } from '../lib/agents';
-import { getItems, getSets } from '../lib/library';
+import { getItems, getResources, getSets } from '../lib/library';
 
-const [agents, items, sets] = await Promise.all([getPublishedAgents(), getItems(), getSets()]);
-const spotlight = agents.find((agent) => agent.id === site.spotlightAgent);
+const [agents, items, sets, resources] = await Promise.all([getPublishedAgents(), getItems(), getSets(), getResources()]);
+const demo = agents.find((agent) => agent.id === site.demoAgent) ?? agents[0];
 ---
 
 <BaseLayout title={t.meta.homeTitle} description={t.meta.homeDescription} current="home">
-  <Hero spotlight={spotlight} />
+  <Hero agents={agents} />
+  <Inside agents={agents} items={items} sets={sets} resources={resources} />
   <section id="sets" class="section" aria-labelledby="sets-title">
-    <div class="section__head">
-      <h2 id="sets-title" class="section__title">{t.home.setsTitle}</h2>
+    <div class="section__head section__head--center">
+      <h2 id="sets-title" class="section__title section__title--xl title-xl">{t.home.setsTitle}</h2>
     </div>
     <SetGrid sets={sets} items={items} />
   </section>
+  <HowItWorks agent={demo} agents={agents} />
+  <Rules agents={agents} resources={resources} />
   <Library items={items} title={t.home.libraryTitle} everything />
-  <Showcase agents={agents} />
-  <HowItWorks />
   <Faq />
 </BaseLayout>

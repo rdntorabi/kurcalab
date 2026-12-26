@@ -1,70 +1,388 @@
 ---
+/**
+ * Pick, copy, paste: three cards in a fan, the current one in front.
+ * Without JavaScript, and on phones, they stand under or beside each other.
+ */
+import AgentAvatar from '../AgentAvatar.astro';
+import CopyButton from '../CopyButton.astro';
+import Icon from '../Icon.astro';
 import { t } from '../../i18n';
+import { agentHref, type Agent } from '../../lib/agents';
+
+interface Props {
+  agent: Agent;
+  agents: Agent[];
+}
+
+const { agent, agents } = Astro.props;
+const template = (agent.body ?? '').trim();
+const choices = [agent, ...agents.filter((other) => other.id !== agent.id)].slice(0, 3);
+const exchange = agent.data.example.exchange[0];
+const reply = (exchange?.agent ?? agent.data.example.output).trim().split('\n\n').slice(0, 2).join('\n\n');
+const [pick, copy, paste] = t.home.howSteps;
 ---
 
 <section id="how-it-works" class="section" aria-labelledby="how-title">
-  <div class="section__head">
-    <h2 id="how-title" class="section__title">{t.home.howTitle}</h2>
+  <div class="section__head section__head--center">
+    <h2 id="how-title" class="section__title section__title--xl title-xl">{t.home.howTitle}</h2>
+    <p class="section__lead">{t.home.howLead}</p>
   </div>
-  <ol class="how panel" role="list">
+
+  <ol class="fan" role="list" data-fan>
+    <li class="leaf panel" data-leaf>
+      <div class="leaf__inner" data-leaf-inner>
+        <h3 class="leaf__title"><span aria-hidden="true">1</span>{pick.title}</h3>
+        <p class="leaf__body">{pick.body}</p>
+        <ul class="mock picks" role="list">
+          {
+            choices.map((choice, i) => (
+              <li class:list={{ 'is-on': i === 0 }}>
+                <span class="mock__face">
+                  <AgentAvatar agent={choice} sizes="40px" />
+                </span>
+                <a href={agentHref(choice)}>{choice.data.name}</a>
+                {i === 0 && <Icon name="check" />}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </li>
+
+    <li class="leaf panel" data-leaf>
+      <div class="leaf__inner" data-leaf-inner>
+        <h3 class="leaf__title"><span aria-hidden="true">2</span>{copy.title}</h3>
+        <p class="leaf__body">{copy.body}</p>
+        <div class="mock text">
+          <pre class="text__pre" aria-hidden="true">{template.slice(0, 700)}</pre>
+          <pre id="demo-template" hidden>{template}</pre>
+          <div class="text__copy" data-demo-copy>
+            <CopyButton target="demo-template" status="demo-status" message={t.home.howCopied} fallback={t.home.howCopyFailed} variant="secondary" />
+          </div>
+        </div>
+        <p id="demo-status" class="copy-status" role="status"></p>
+      </div>
+    </li>
+
+    <li class="leaf panel" data-leaf>
+      <div class="leaf__inner" data-leaf-inner>
+        <h3 class="leaf__title"><span aria-hidden="true">3</span>{paste.title}</h3>
+        <p class="leaf__body">{paste.body}</p>
+        <div class="mock chat">
+          <p class="chat__you"><Icon name="file-text" />{t.home.howPasted}</p>
+          <div class="chat__agent">
+            <span class="mock__face" aria-hidden="true"><AgentAvatar agent={agent} sizes="40px" /></span>
+            <p>{reply}</p>
+          </div>
+        </div>
+        <a class="leaf__source" href={`${agentHref(agent)}#example`}>{t.home.howExample}</a>
+      </div>
+    </li>
+  </ol>
+
+  <div class="fan__steps" role="group" aria-labelledby="how-title" data-fan-steps hidden>
     {
       t.home.howSteps.map((step, i) => (
-        <li class="how__step">
-          <span class="how__num" aria-hidden="true">
-            {i + 1}
-          </span>
-          <div>
-            <h3 class="how__name">{step.title}</h3>
-            <p class="how__body">{step.body}</p>
-          </div>
-        </li>
+        <button type="button" class="chip" aria-pressed="false" aria-label={`${t.home.howShow(i + 1)}: ${step.title}`}>
+          <span aria-hidden="true">{i + 1}</span>
+          <span aria-hidden="true">{t.home.howShort[i]}</span>
+        </button>
       ))
     }
-  </ol>
+  </div>
 </section>
 
+<script>
+  const fan = document.querySelector<HTMLElement>('[data-fan]')!;
+  const leaves = Array.from(fan.querySelectorAll<HTMLElement>('[data-leaf]'));
+  const bar = document.querySelector<HTMLElement>('[data-fan-steps]')!;
+  const buttons = Array.from(bar.querySelectorAll('button'));
+  const wide = matchMedia('(min-width: 64rem)');
+  let front = 1;
+
+  const show = (next: number) => {
+    front = next;
+    leaves.forEach((leaf, i) => {
+      // Left, front or right: the three places always stay filled.
+      leaf.dataset.place = ['front', 'right', 'left'][(i - front + 3) % 3];
+      // The cards behind can't be used by accident; a click brings them to the front.
+      leaf.querySelector<HTMLElement>('[data-leaf-inner]')!.inert = wide.matches && i !== front;
+    });
+    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === front)));
+  };
+  const setup = () => {
+    fan.toggleAttribute('data-ready', wide.matches);
+    bar.hidden = !wide.matches;
+    show(front);
+  };
+
+  buttons.forEach((button, i) => button.addEventListener('click', () => show(i)));
+  leaves.forEach((leaf, i) =>
+    leaf.addEventListener('click', () => {
+      if (wide.matches && i !== front) show(i);
+    }),
+  );
+  // After a successful copy the next step comes to the front.
+  fan.querySelector('[data-demo-copy]')?.addEventListener('kurcalab:copied', () => {
+    if (wide.matches) window.setTimeout(() => show(2), 900);
+  });
+  wide.addEventListener('change', setup);
+  setup();
+</script>
+
 <style>
-  .how {
+  .fan {
     display: grid;
+    gap: var(--space-4);
     list-style: none;
   }
 
-  .how__step {
+  .leaf {
+    min-width: 0;
+    background: var(--gradient-glow), var(--color-surface);
+  }
+
+  .leaf__inner {
     display: flex;
-    gap: var(--space-4);
-    padding: var(--space-5);
+    flex-direction: column;
+    height: 100%;
+    padding: var(--space-6);
   }
 
-  .how__step + .how__step {
-    border-top: var(--border-width) solid var(--color-border);
+  .leaf__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-lg);
   }
 
-  .how__num {
-    color: var(--color-accent);
-    font-size: 2rem;
-    font-weight: var(--weight-semibold);
-    line-height: 1;
+  .leaf__title span {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    color: var(--color-accent-strong);
+    font-size: var(--text-base);
+    font-variant-numeric: tabular-nums;
   }
 
-  .how__name {
-    font-size: var(--text-md);
-    letter-spacing: 0;
-  }
-
-  .how__body {
-    margin-top: var(--space-1);
+  .leaf__body {
+    margin: var(--space-3) 0 var(--space-5);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
   }
 
-  @media (min-width: 60rem) {
-    .how {
+  .leaf__source {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-size: var(--text-xs);
+  }
+
+  .mock {
+    flex: 1;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface-solid);
+    font-size: var(--text-sm);
+  }
+
+  .mock__face {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0.2rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-art);
+  }
+
+  .mock__face :global(img) {
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .picks {
+    display: grid;
+    align-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    list-style: none;
+  }
+
+  .picks li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-md);
+  }
+
+  .picks li.is-on {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .picks a {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-height: var(--tap-target);
+    color: var(--color-text);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .picks a:hover {
+    text-decoration: underline;
+  }
+
+  .picks li > :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-right: var(--space-2);
+    color: var(--color-accent-strong);
+  }
+
+  .text {
+    position: relative;
+    min-height: 15rem;
+    overflow: hidden;
+  }
+
+  .text__pre {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    padding: var(--space-4);
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font: 0.75rem/1.7 var(--font-mono);
+    white-space: pre-wrap;
+    mask-image: linear-gradient(#000 35%, transparent 82%);
+  }
+
+  .text__copy {
+    position: absolute;
+    inset: auto var(--space-4) var(--space-4);
+    display: grid;
+  }
+
+  .leaf :global(.copy-status:not(:empty)) {
+    margin-top: var(--space-3);
+  }
+
+  .chat {
+    display: grid;
+    align-content: start;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    overflow: hidden;
+  }
+
+  .chat__you {
+    display: inline-flex;
+    align-items: center;
+    justify-self: end;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    background: var(--brand-violet);
+    color: var(--brand-white);
+  }
+
+  .chat__you :global(svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .chat__agent {
+    display: flex;
+    gap: var(--space-3);
+    line-height: var(--leading-snug);
+    white-space: pre-line;
+  }
+
+  .fan__steps {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .fan__steps[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .fan {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .how__step + .how__step {
-      border-top: 0;
-      border-left: var(--border-width) solid var(--color-border);
+    .leaf__inner {
+      padding: var(--space-4);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .fan {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .fan[data-ready] {
+      /* Narrower cards on small laptops, so the outer two are never cut off. */
+      grid-template-columns: clamp(20rem, 32vw, 25rem);
+      justify-content: center;
+      perspective: 90rem;
+    }
+
+    .fan[data-ready] .leaf {
+      grid-area: 1 / 1;
+      min-height: 31rem;
+      background: var(--gradient-glow), var(--color-surface-solid);
+      transition:
+        transform var(--duration-slow) var(--ease-out),
+        border-color var(--duration-slow) var(--ease-out);
+    }
+
+    .fan[data-ready] .leaf__inner {
+      transition: opacity var(--duration-slow) var(--ease-out);
+    }
+
+    .leaf[data-place='front'] {
+      z-index: 2;
+      border-color: var(--color-accent);
+    }
+
+    .leaf[data-place='left'],
+    .leaf[data-place='right'] {
+      z-index: 1;
+      cursor: pointer;
+    }
+
+    .leaf[data-place='left'] {
+      transform: translate3d(-101%, 0, -9rem) rotateY(26deg);
+    }
+
+    .leaf[data-place='right'] {
+      transform: translate3d(101%, 0, -9rem) rotateY(-26deg);
+    }
+
+    .leaf[data-place='left']:hover {
+      transform: translate3d(-102%, 0, -6rem) rotateY(20deg);
+    }
+
+    .leaf[data-place='right']:hover {
+      transform: translate3d(102%, 0, -6rem) rotateY(-20deg);
+    }
+
+    .leaf[data-place='left'] .leaf__inner,
+    .leaf[data-place='right'] .leaf__inner {
+      opacity: 0.7;
     }
   }
 </style>

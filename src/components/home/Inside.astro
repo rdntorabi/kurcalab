@@ -1,0 +1,125 @@
+---
+/** "What is inside": five cards that explain the library. Each one works with the real content. */
+import Agents from './inside/Agents.astro';
+import Fit from './inside/Fit.astro';
+import Open from './inside/Open.astro';
+import Sets from './inside/Sets.astro';
+import Tools from './inside/Tools.astro';
+import { t } from '../../i18n';
+import type { Agent } from '../../lib/agents';
+import type { JobSet, LibraryItem, Resource } from '../../lib/library';
+
+interface Props {
+  agents: Agent[];
+  items: LibraryItem[];
+  sets: JobSet[];
+  resources: Resource[];
+}
+
+const { agents, items, sets, resources } = Astro.props;
+---
+
+<section class="section inside" aria-labelledby="inside-title">
+  <div class="section__head section__head--center">
+    <h2 id="inside-title" class="section__title section__title--xl title-xl">{t.home.inside.title}</h2>
+    <p class="section__lead">{t.home.inside.lead}</p>
+  </div>
+  <div class="bento">
+    <Sets sets={sets} items={items} />
+    <Agents agents={agents} />
+    <Tools resources={resources} />
+    <Fit items={items} />
+    <Open />
+  </div>
+</section>
+
+<style>
+  .inside {
+    margin-top: var(--space-10);
+  }
+
+  .bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  /* Shared by the five cards. */
+  .bento > :global(.card) {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: clamp(var(--space-5), 2.4vw, var(--space-8));
+    overflow: hidden;
+  }
+
+  .bento :global(.card__title) {
+    font-size: var(--text-lg);
+  }
+
+  .bento :global(.card__body) {
+    margin-top: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  .bento :global(.card__link) {
+    display: inline-flex;
+    align-items: center;
+    align-self: start;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    color: var(--color-accent-strong);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    text-decoration: none;
+  }
+
+  .bento :global(.card__link:hover) {
+    text-decoration: underline;
+  }
+
+  .bento :global(.card__link svg) {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .bento {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .bento > :global(*) {
+      grid-column: span 3;
+    }
+
+    .bento > :global(.card--sets),
+    .bento > :global(.card--open) {
+      grid-column: 1 / -1;
+    }
+
+    .bento > :global(.card--agents) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .bento {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .bento > :global(.card--sets) {
+      grid-column: span 7;
+    }
+
+    .bento > :global(.card--agents) {
+      grid-column: span 5;
+    }
+
+    .bento > :global(.card--tools),
+    .bento > :global(.card--fit),
+    .bento > :global(.card--open) {
+      grid-column: span 4;
+    }
+  }
+</style>

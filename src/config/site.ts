@@ -4,7 +4,7 @@ export const site = {
   lang: 'en',
   locale: 'en_US',
   themeColor: '#faf8ff',
-  themeColorDark: '#110b1f',
+  themeColorDark: '#0c0717',
   /**
    * Optional Adobe Fonts web project id. While empty, no Adobe file is loaded.
    * To go back to Adelphi PE Variable: fonts.adobe.com → Web Projects → "Kurcalab",
@@ -12,8 +12,8 @@ export const site = {
    * --font-sans in tokens.css to 'adelphi-pe-variable'.
    */
   adobeFontsKitId: '' as string,
-  /** The agent shown in the panel next to the home page banner (slug). */
-  spotlightAgent: 'content-planner' as string,
+  /** The agent used in the “Pick, copy, paste” cards on the home page (slug). */
+  demoAgent: 'scriptwriter' as string,
   /**
    * Visitor counter (goatcounter.com, no cookies). Put your site code here: for
    * https://kurcalab.goatcounter.com the code is 'kurcalab'. While empty, nothing is counted

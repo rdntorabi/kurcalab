@@ -19,6 +19,7 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 <article
   class="item-card"
   data-item-card
+  data-lit
   data-search={item.search}
   data-type={item.type}
   data-category={item.category}
@@ -59,9 +60,8 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
   .item-card {
     position: relative;
     display: grid;
-    grid-template-columns: 6rem minmax(0, 1fr);
+    grid-template-columns: 6.5rem minmax(0, 1fr);
     height: 100%;
-    overflow: hidden;
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-lg);
     background: var(--color-surface);
@@ -72,13 +72,14 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
 
   .item-card:hover,
   .item-card:focus-within {
-    border-color: var(--color-accent);
+    border-color: var(--color-border-strong);
     background: var(--color-surface-raised);
   }
 
   .item-card__cover {
     min-height: 0;
     overflow: hidden;
+    border-radius: calc(var(--radius-lg) - 1px) 0 0 calc(var(--radius-lg) - 1px);
   }
 
   /* Skills and tools have an icon where agents have their character. */

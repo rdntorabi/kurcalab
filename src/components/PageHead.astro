@@ -9,24 +9,31 @@ const { title, lead } = Astro.props;
 ---
 
 <header class="page-head">
-  <h1 class="page-head__title">{title}</h1>
+  <h1 class="page-head__title title-xl">{title}</h1>
   <p class="page-head__lead">{lead}</p>
 </header>
 
 <style>
   .page-head {
     display: grid;
-    gap: var(--space-2);
-    margin-top: var(--space-4);
+    justify-items: center;
+    gap: var(--space-4);
+    padding: clamp(2rem, 7vh, 4.5rem) 0 0;
+    text-align: center;
   }
 
   .page-head__title {
-    font-size: var(--text-3xl);
+    font-size: var(--text-hero);
+    line-height: 1;
   }
 
   .page-head__lead {
-    max-width: var(--prose-max);
+    max-width: 36rem;
     color: var(--color-text-muted);
     font-size: var(--text-md);
+  }
+
+  .page-head + :global(.section) {
+    margin-top: clamp(2.5rem, 7vh, 4.5rem);
   }
 </style>

@@ -1,0 +1,113 @@
+---
+/** The list of results under a search field. It goes inside a form with data-finder (src/lib/finder.ts). */
+import Icon from './Icon.astro';
+import { t } from '../i18n';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="results" data-finder-box hidden>
+  <div class="results__list" id={id} role="listbox" aria-label={t.finder.title} data-finder-list></div>
+  <p class="results__status" role="status" data-finder-status></p>
+</div>
+<template>
+  <a class="result" role="option" aria-selected="false" tabindex="-1">
+    <span class="result__face" data-face>
+      <span data-icon="set"><Icon name="route" /></span>
+      <span data-icon="skill"><Icon name="sparkle" /></span>
+      <span data-icon="tool"><Icon name="wrench" /></span>
+    </span>
+    <span class="result__copy">
+      <span class="result__name" data-name></span>
+      <span class="result__outcome" data-outcome></span>
+    </span>
+    <span class="tag" data-type></span>
+  </a>
+</template>
+
+{/* Global: the rows are made by the script. */}
+<style is:global>
+  .results[hidden] {
+    display: none;
+  }
+
+  .results__list {
+    display: grid;
+    gap: 2px;
+    max-height: min(26rem, 55dvh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  .result {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    color: var(--color-text);
+    text-align: left;
+    text-decoration: none;
+  }
+
+  .result:hover,
+  .result[aria-selected='true'] {
+    background: var(--color-surface-hover);
+  }
+
+  .result[aria-selected='true'] {
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  .result__face {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-art);
+    color: var(--color-accent-strong);
+  }
+
+  .result__face img {
+    width: 2.125rem;
+    height: 2.125rem;
+    object-fit: contain;
+  }
+
+  .result__face svg {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+
+  .result__copy {
+    display: grid;
+    min-width: 0;
+    line-height: var(--leading-snug);
+  }
+
+  .result__name {
+    font-weight: var(--weight-medium);
+  }
+
+  .result__outcome {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .results__status {
+    padding: var(--space-2) var(--space-2) 0;
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+    text-align: left;
+  }
+</style>

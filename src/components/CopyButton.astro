@@ -14,6 +14,8 @@ interface Props {
   label?: string;
   /** Message shown after a successful copy. */
   message?: string;
+  /** Message shown when the browser doesn't allow copying. */
+  fallback?: string;
   variant?: 'primary' | 'secondary';
   size?: 'md' | 'lg';
 }
@@ -23,6 +25,7 @@ const {
   status,
   label = t.agent.copy,
   message = `${t.agent.copySuccess} ${t.agent.nextStepLabel}: ${t.agent.nextStep}`,
+  fallback = t.agent.copyFallback,
   variant = 'primary',
   size = 'md',
 } = Astro.props;
@@ -30,13 +33,13 @@ const {
 
 <button
   type="button"
-  class:list={['btn', 'copy-btn', { 'btn--primary': variant === 'primary', 'btn--lg': size === 'lg' }]}
+  class:list={['btn', 'copy-btn', { 'btn--primary': variant === 'primary', 'btn--secondary': variant === 'secondary', 'btn--lg': size === 'lg' }]}
   aria-label={label}
   data-copy-target={target}
   data-copy-status={status}
   data-label-copied={t.agent.copied}
   data-msg-success={message}
-  data-msg-fallback={t.agent.copyFallback}>
+  data-msg-fallback={fallback}>
   <span class="copy-btn__state copy-btn__state--idle">
     <Icon name="copy" />
     <span>{label}</span>
@@ -120,6 +123,7 @@ const {
       const counter = (window as { goatcounter?: { count?: (event: object) => void } }).goatcounter;
       counter?.count?.({ path: `copy${location.pathname}`, title: 'Copy', event: true });
 
+      button.dispatchEvent(new CustomEvent('kurcalab:copied', { bubbles: true }));
       button.dataset.state = 'copied';
       window.clearTimeout(timers.get(button));
       timers.set(
@@ -160,6 +164,7 @@ const {
   }
 
   .copy-btn[data-state='copied']:not(.btn--primary) {
+    --btn-bg: var(--color-success-soft);
     --btn-border: var(--color-success);
     --btn-fg: var(--color-success);
   }

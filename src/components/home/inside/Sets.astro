@@ -1,0 +1,240 @@
+---
+/** Choose a job; the path shows who does what, step by step. */
+import AgentAvatar from '../../AgentAvatar.astro';
+import Icon from '../../Icon.astro';
+import { t } from '../../../i18n';
+import { resolveSteps, setHref, type JobSet, type LibraryItem } from '../../../lib/library';
+
+interface Props {
+  sets: JobSet[];
+  items: LibraryItem[];
+}
+
+const { items } = Astro.props;
+const jobs = Astro.props.sets.slice(0, 4).map((set) => ({ set, steps: resolveSteps(set, items) }));
+const x = t.home.inside;
+---
+
+<article class="card card--sets panel" data-lit data-jobs>
+  <h3 class="card__title">{x.setsTitle}</h3>
+  <p class="card__body">{x.setsBody}</p>
+
+  <div class="jobs__pick" role="group" aria-label={x.setsPick}>
+    {
+      jobs.map(({ set }, i) => (
+        <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`job-${set.id}`} data-job={set.id}>
+          {set.data.name}
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    jobs.map(({ set, steps }, i) => (
+      <div class="job" id={`job-${set.id}`} hidden={i !== 0} data-job-panel>
+        <ol class="path" role="list">
+          {steps.map((step, n) => (
+            <li class="path__step" style={`--n: ${n}`}>
+              <span class="path__faces" aria-hidden="true">
+                {step.items.slice(0, 2).map(({ item }) => (
+                  <span class="path__face">
+                    {item.agent ? <AgentAvatar agent={item.agent} sizes="48px" /> : <Icon name={item.icon ?? 'wrench'} />}
+                  </span>
+                ))}
+              </span>
+              <span class="path__copy">
+                <span class="path__title">{step.title}</span>
+                <span class="path__who">{step.items.map(({ item }) => item.name).join(', ')}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div class="job__end">
+          <p>
+            <span class="job__label">{x.setsResult}</span>
+            {set.data.result}
+          </p>
+          <a class="card__link" href={setHref(set)}>
+            {x.setsLink}
+            <span class="sr-only">: {set.data.name}</span>
+            <Icon name="arrow-right" />
+          </a>
+        </div>
+      </div>
+    ))
+  }
+</article>
+
+<script>
+  const card = document.querySelector<HTMLElement>('[data-jobs]')!;
+  const buttons = card.querySelectorAll<HTMLButtonElement>('[data-job]');
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      for (const panel of card.querySelectorAll<HTMLElement>('[data-job-panel]')) {
+        panel.hidden = panel.id !== button.getAttribute('aria-controls');
+        panel.dataset.chosen = '';
+      }
+    });
+  }
+</script>
+
+<style>
+  .jobs__pick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+  }
+
+  .job {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    margin-top: var(--space-6);
+  }
+
+  .job[hidden] {
+    display: none;
+  }
+
+  .path {
+    display: grid;
+    margin-block: auto;
+    list-style: none;
+  }
+
+  .path__step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  /* The line from one step to the next */
+  .path__step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    top: 3rem;
+    bottom: 0;
+    left: calc(1.5rem - 1px);
+    width: 2px;
+    background: linear-gradient(var(--brand-violet), var(--color-border-strong));
+    transform-origin: 0 0;
+  }
+
+  .path__faces {
+    display: flex;
+  }
+
+  .path__face {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0.3rem;
+    border: var(--border-width) solid var(--color-border-strong);
+    border-radius: var(--radius-md);
+    background: var(--color-art);
+    color: var(--color-accent-strong);
+  }
+
+  .path__face + .path__face {
+    display: none;
+  }
+
+  .path__face :global(img) {
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .path__face :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .path__copy {
+    display: grid;
+    align-content: center;
+    line-height: var(--leading-snug);
+  }
+
+  .path__title {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .path__who {
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+
+  .job__end {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    align-items: end;
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: var(--border-width) solid var(--color-border);
+    font-size: var(--text-sm);
+    line-height: var(--leading-snug);
+  }
+
+  .job__label {
+    display: block;
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+  }
+
+  @media (min-width: 40rem) {
+    .path {
+      grid-auto-columns: minmax(0, 1fr);
+      grid-auto-flow: column;
+      padding-bottom: var(--space-6);
+    }
+
+    .path__step {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      gap: var(--space-3);
+      padding: 0 var(--space-3) 0 0;
+    }
+
+    .path__step:not(:last-child)::before {
+      top: calc(1.5rem - 1px);
+      right: 0;
+      bottom: auto;
+      left: 3rem;
+      width: auto;
+      height: 2px;
+      background: linear-gradient(90deg, var(--brand-violet), var(--color-border-strong));
+    }
+
+    .path__faces {
+      position: relative;
+    }
+
+    .path__face + .path__face {
+      display: grid;
+      margin-left: -1rem;
+    }
+
+    .job__end {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+  }
+
+  /* After a choice the path is drawn once, from the first step to the last. */
+  .job[data-chosen] .path__step {
+    animation: step-in 420ms var(--ease-out) calc(var(--n) * 90ms) backwards;
+  }
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateX(-0.75rem);
+    }
+  }
+</style>
