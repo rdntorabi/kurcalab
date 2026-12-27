@@ -47,7 +47,7 @@ example:
     1. Confession to camera, close-up (7 s)
     2. Scrolling an AI chat on the phone, screen recording (6 s)
     3. Woodpecker stock video (6 s)
-    4. Scriptwriter page on Kurcalab, copy and paste, screen recording (14 s)
+    4. Scriptwriter page on Kitperch, copy and paste, screen recording (14 s)
     5. Back to camera, pointing at the username (6 s)
     Target length and platform: 30-second Instagram Reel
     Voice-over: the script Scriptwriter wrote
@@ -68,7 +68,7 @@ example:
     [0–3 s] Clip 1 · first 3 seconds, slight zoom on the face · Why did we reject the robots? · “I have a confession…”
     [3–8 s] Clip 2 · first 5 seconds · Not a machine. A toolbox. · “Because to us, AI isn’t…”
     [8–16 s] Clip 3 · 75% speed, the whole clip · Knock, knock, knock · “And that’s exactly what a woodpecker does…”
-    [16–24 s] Clip 4 · focus on the copy and paste moment, trim to 8 seconds, zoom in on the taps · Pick, copy, poke · “Kurcalab works the same way…”
+    [16–24 s] Clip 4 · focus on the copy and paste moment, trim to 8 seconds, zoom in on the taps · Pick, copy, poke · “Kitperch works the same way…”
     [24–30 s] Clip 5 · the whole clip, freeze the last frame for 1 second at the end · First template: link in profile · “If you poke at everything too…”
 
     SOUND AND MUSIC

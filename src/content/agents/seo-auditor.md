@@ -80,7 +80,7 @@ source:
   repo: wshobson/agents
   url: https://github.com/wshobson/agents/blob/main/plugins/seo-content-creation/agents/seo-content-auditor.md
   author: wshobson
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

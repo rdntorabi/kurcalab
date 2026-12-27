@@ -40,10 +40,10 @@ inputs:
     required: false
 
 example:
-  title: "Kurcalab’s launch month"
-  highlight: "Week 2 · Tuesday · Reel: Kurcalab is live, a 30-second Reels script with Scriptwriter"
+  title: "Kitperch’s launch month"
+  highlight: "Week 2 · Tuesday · Reel: Kitperch is live, a 30-second Reels script with Scriptwriter"
   input: |
-    Account and goal: Kurcalab’s Instagram account. This month’s goal is to announce the site and reach the first 500 followers.
+    Account and goal: Kitperch’s Instagram account. This month’s goal is to announce the site and reach the first 500 followers.
     Weekly capacity: Instagram; 3 posts a week (2 Reels, 1 carousel).
     Important dates: The site goes live at the start of week 2.
     What has worked: No posts yet.
@@ -51,7 +51,7 @@ example:
     - agent: |
         Your goal is awareness and first followers; 3 posts a week is enough for this month. I suggest four pillars:
 
-        1. Behind the scenes: how Kurcalab is made, the mascot’s story (30%)
+        1. Behind the scenes: how Kitperch is made, the mascot’s story (30%)
         2. Agent spotlight: show one agent at work every week (35%)
         3. Quick tip: small tactics that help when you create content with AI (20%)
         4. Community: templates your followers tried, and what they got (15%)
@@ -63,13 +63,13 @@ example:
     MONTHLY CALENDAR
 
     Week 1 · Curiosity
-    [Tuesday] Reel · Behind the scenes · Why is Kurcalab’s mascot a woodpecker? · “I have a confession: I turned down every single robot.” · Follow
+    [Tuesday] Reel · Behind the scenes · Why is Kitperch’s mascot a woodpecker? · “I have a confession: I turned down every single robot.” · Follow
     [Thursday] Carousel · Quick tip · 5 ways to give AI better instructions · “AI doesn’t write badly. It gets bad instructions.” · Save
     [Saturday] Reel · Behind the scenes · How is a template made? · “What does a template go through before it’s published?” · Follow
 
     Week 2 · Launch
-    [Tuesday] Reel · Agent spotlight · Kurcalab is live: a 30-second Reels script with Scriptwriter · “Got an idea but no script?” · Link in profile
-    [Thursday] Carousel · Agent spotlight · The first four agents on Kurcalab · “Every agent does one job.” · Save
+    [Tuesday] Reel · Agent spotlight · Kitperch is live: a 30-second Reels script with Scriptwriter · “Got an idea but no script?” · Link in profile
+    [Thursday] Carousel · Agent spotlight · The first four agents on Kitperch · “Every agent does one job.” · Save
     [Saturday] Reel · Community · First tries from followers · “You tried the template. Here’s what came out.” · Comment
 
     Week 3 · Going deeper

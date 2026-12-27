@@ -90,7 +90,7 @@ source:
   repo: VoltAgent/awesome-claude-code-subagents
   url: https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/categories/10-research-analysis/project-idea-validator.md
   author: VoltAgent
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

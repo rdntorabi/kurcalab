@@ -46,7 +46,7 @@ source:                            # required · "kurcalab" for our own agents
   repo: owner/repository
   url: https://github.com/owner/repository/blob/main/file.md
   author: owner
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:                           # required for GitHub sources
   name: MIT

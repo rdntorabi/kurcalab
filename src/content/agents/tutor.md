@@ -65,7 +65,7 @@ source:
   repo: cdmorozov/claude-tutors
   url: https://github.com/cdmorozov/claude-tutors/blob/main/tutor/SKILL.md
   author: cdmorozov
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

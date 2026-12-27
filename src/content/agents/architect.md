@@ -90,7 +90,7 @@ source:
   repo: obra/superpowers
   url: https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md
   author: Jesse Vincent (obra)
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

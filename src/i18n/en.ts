@@ -5,29 +5,29 @@
  */
 export const en = {
   meta: {
-    homeTitle: 'Kurcalab · AI agents, skills and tools, sorted by what you want to do',
+    homeTitle: 'Kitperch · AI agents, skills and tools, sorted by what you want to do',
     homeDescription:
       'Say what you want to do and get a set for it: ready-made AI agents to copy, and the skills and tools that help, in the right order.',
-    agentTitle: (name: string) => `${name} · Kurcalab`,
-    agentsTitle: 'AI agent templates · Kurcalab',
+    agentTitle: (name: string) => `${name} · Kitperch`,
+    agentsTitle: 'AI agent templates · Kitperch',
     agentsDescription: 'Ready-made AI agents you copy into your own Claude or ChatGPT chat. No account or API key needed.',
-    toolsTitle: 'AI skills and tools · Kurcalab',
+    toolsTitle: 'AI skills and tools · Kitperch',
     toolsDescription: 'AI skills, tools and GitHub projects explained in plain words: what they do, what they cost and how to start.',
-    setsTitle: 'Sets: what do you want to do? · Kurcalab',
+    setsTitle: 'Sets: what do you want to do? · Kitperch',
     setsDescription: 'Pick a job and get the steps in order, with the AI agent, skill or tool for each one.',
-    toolTitle: (name: string) => `${name}: what it does and how to start · Kurcalab`,
-    setTitle: (name: string) => `${name} with AI, step by step · Kurcalab`,
-    digestsTitle: 'This week in AI: the weekly digest · Kurcalab',
+    toolTitle: (name: string) => `${name}: what it does and how to start · Kitperch`,
+    setTitle: (name: string) => `${name} with AI, step by step · Kitperch`,
+    digestsTitle: 'This week in AI: the weekly digest · Kitperch',
     digestsDescription: 'The week in AI in five short news items, three tools and one thing to try, each with its original source.',
-    digestTitle: (date: string) => `This week in AI, ${date} · Kurcalab`,
-    notFoundTitle: 'Page not found · Kurcalab',
+    digestTitle: (date: string) => `This week in AI, ${date} · Kitperch`,
+    notFoundTitle: 'Page not found · Kitperch',
   },
   a11y: {
     skipToContent: 'Skip to content',
     mainNav: 'Main menu',
     dockNav: 'Main menu (bottom)',
     breadcrumb: 'Breadcrumb',
-    home: 'Kurcalab home page',
+    home: 'Kitperch home page',
   },
   nav: {
     home: 'Home',
@@ -62,7 +62,7 @@ export const en = {
     askPlaceholder: 'I want to…',
     askExamples: ['Make a Reel', 'Answer a complaint', 'Build a website', 'Test my idea'],
     askExamplesLabel: 'Try one:',
-    characterAlt: 'Kurcalab’s woodpecker mascot',
+    characterAlt: 'Kitperch’s woodpecker mascot',
     inside: {
       title: 'One library, three kinds of help',
       lead: 'Agents to copy, skills to add, tools to run. Sets put them in the right order for one job.',
@@ -87,7 +87,7 @@ export const en = {
       fitLink: 'Show them',
       openTitle: 'Nothing to sign up for',
       openFacts: [
-        { icon: 'user-x', text: 'No account on Kurcalab.' },
+        { icon: 'user-x', text: 'No account on Kitperch.' },
         { icon: 'key', text: 'No API key for the agent templates.' },
         { icon: 'message', text: 'Your chat stays in the AI app you use. We can’t see it.' },
       ],
@@ -155,7 +155,7 @@ export const en = {
     faqTitle: 'Frequently asked questions',
     faq: [
       {
-        q: 'What is Kurcalab?',
+        q: 'What is Kitperch?',
         a: 'A library that helps you use AI for a real job. You find agent templates to copy, skills and tools explained in plain words, and sets that put them in the right order.',
       },
       {
@@ -172,15 +172,15 @@ export const en = {
       },
       {
         q: 'Do I need an account or an API key?',
-        a: 'Not for Kurcalab or the agent templates. Some skills and tools need their own account or API key; their page tells you.',
+        a: 'Not for Kitperch or the agent templates. Some skills and tools need their own account or API key; their page tells you.',
       },
       {
         q: 'Which AI assistants can I use?',
         a: 'The templates are written with Claude and ChatGPT in mind. You can also try them in similar chat assistants.',
       },
       {
-        q: 'Does Kurcalab see what I write?',
-        a: 'No. The chat happens in the AI service you use; Kurcalab can’t see it.',
+        q: 'Does Kitperch see what I write?',
+        a: 'No. The chat happens in the AI service you use; Kitperch can’t see it.',
       },
       {
         q: 'Can I change the template?',
@@ -258,7 +258,7 @@ export const en = {
     latest: 'Read the digest',
   },
   agent: {
-    sourceOriginal: 'Kurcalab original',
+    sourceOriginal: 'Kitperch original',
     sourceGithub: 'Adapted from GitHub',
     draft: 'Draft',
     copy: 'Copy template',
@@ -306,7 +306,7 @@ export const en = {
   footer: {
     mascot: 'Our mascot is a woodpecker: it pokes into everything.',
     disclaimer:
-      'Kurcalab is independent. It is not affiliated with the companies and projects it lists, and all names belong to their owners.',
+      'Kitperch is independent. It is not affiliated with the companies and projects it lists, and all names belong to their owners.',
     counter: 'We count visits without cookies.',
   },
   notFound: {

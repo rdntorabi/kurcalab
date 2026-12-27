@@ -1,4 +1,4 @@
-# Kurcalab
+# Kitperch
 
 A library for using AI, sorted by what people want to do. It holds agent templates to copy, cards for AI skills and tools, and sets that put them in order for one job.
 
@@ -21,7 +21,7 @@ npm run dev      # http://localhost:4321
 | `npm run check` | Checks types and the content schema. |
 | `npm run verify` | Check + build + tests (run it before publishing). |
 
-The site is hosted on Netlify; any other static host works too.
+The site is hosted on Cloudflare: every change on `main` goes live by itself. `netlify.toml` only forwards the old address, kurcalab.netlify.app.
 
 ## Adding an agent
 
@@ -95,7 +95,7 @@ All the rules: [docs/design-system.md](docs/design-system.md).
 
 - **Palette:** `#38265B` dark purple · `#7349D3` purple · `#DEF03E` lime · `#FAF8FF` lavender white. All colours are in `src/styles/tokens.css`.
 - **Themes:** Dark is the default; the sun/moon button in the menu switches to light and the choice is saved in the browser. The dark colours are in the `:root[data-theme='dark']` part of `src/styles/tokens.css`.
-- **Logo:** `public/brand/kurcalab-logo.png` (transparent, cropped). The original is `brand/kurcalab-logo-orijinal.png`. The copy for the dark theme, with the dark purple parts in lavender white, is `public/brand/kurcalab-logo-koyu-tema.png`.
+- **Logo:** `public/brand/kitperch-logo.svg` for the light theme and `public/brand/kitperch-logo-dark.svg` for the dark theme. The logos of the old name, Kurcalab, are in `brand/`.
 - **Font:** Headings and body use Figtree (`@fontsource-variable/figtree`), served with the site. The steps for going back to Adelphi are in `src/config/site.ts`.
 - **Brand character:** The woodpecker in the purple hoodie is the face of the brand; it isn't used for agents. The originals are `brand/kurcalab-mascot-poses.webp` and `brand/kurcalab-mascot-walk.webp`; the poses the site uses are in `src/assets/mascot/`.
 - **Agent characters:** Every agent has its own character, chosen with `character: <id>` in the agent file. It appears on the card, in badges, in the sets and in the sample chat. To add one, put the picture at `src/assets/characters/<id>.png` and add a line to `src/lib/characters.ts` (originals: `brand/karakterler/`). The tests warn you if two agents share a character or an agent has none.

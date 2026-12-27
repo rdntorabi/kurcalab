@@ -1,5 +1,5 @@
 /**
- * Kurcalab content model.
+ * Kitperch content model.
  *
  * - Categories:  src/content/categories.yaml
  * - Agents:      src/content/agents/<slug>.md  (one file = one agent)
@@ -68,7 +68,7 @@ const agents = defineCollection({
       /** A short quote for the preview on the home page (optional). */
       highlight: z.string().optional(),
     }),
-    /** Source: a Kurcalab original or the GitHub repository it was adapted from. */
+    /** Source: a Kitperch original or the GitHub repository it was adapted from. */
     source: z.discriminatedUnion('type', [
       z.object({
         type: z.literal('kurcalab'),

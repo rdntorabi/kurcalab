@@ -124,7 +124,7 @@ source:
   repo: Heyvhuang/copybook-skills
   url: https://github.com/Heyvhuang/copybook-skills/blob/main/standalone/tips/find-startup-ideas/SKILL.md
   author: "Heyvhuang (the tip was first shared on X by @Voxyz_ai)"
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: "MIT (repository), CC-BY-4.0 (stated in the file)"

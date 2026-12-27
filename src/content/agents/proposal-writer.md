@@ -108,7 +108,7 @@ source:
   repo: jnMetaCode/agency-agents-zh
   url: https://github.com/jnMetaCode/agency-agents-zh/blob/main/sales/sales-proposal-strategist.md
   author: "jnMetaCode (Chinese translation of the agency-agents set)"
-  note: "Translated from Chinese and adapted by the Kurcalab team."
+  note: "Translated from Chinese and adapted by the Kitperch team."
 
 license:
   name: MIT

@@ -43,9 +43,9 @@ example:
   title: "Caption for a launch post"
   highlight: "Before: “they are all really very useful” → After: “Scriptwriter, for example, turns an idea into a Reels script in your own style.”"
   input: |
-    Draft: Hello friends!! I have some very exciting news for you today. Kurcalab, which I have been working on for a long time, is finally live. There are lots of AI agents on Kurcalab and they are all really very useful. For example the Scriptwriter agent writes Reels scripts, and it does this in your own style. You don't need to open an account, you don't need an API key either. You just copy the template and you paste it into Claude or ChatGPT. I think you should definitely try it, I put the link in my profile.
+    Draft: Hello friends!! I have some very exciting news for you today. Kitperch, which I have been working on for a long time, is finally live. There are lots of AI agents on Kitperch and they are all really very useful. For example the Scriptwriter agent writes Reels scripts, and it does this in your own style. You don't need to open an account, you don't need an API key either. You just copy the template and you paste it into Claude or ChatGPT. I think you should definitely try it, I put the link in my profile.
     Where it will be published: Instagram caption
-    Don’t touch: “Kurcalab”, “Scriptwriter”
+    Don’t touch: “Kitperch”, “Scriptwriter”
   exchange:
     - agent: |
         I see three problems:
@@ -60,17 +60,17 @@ example:
   output: |
     EDITED TEXT
 
-    Kurcalab is live! I’ve been working on this for a long time.
+    Kitperch is live! I’ve been working on this for a long time.
 
-    Kurcalab has ready-made AI agents. Scriptwriter, for example, turns an idea into a Reels script in your own style.
+    Kitperch has ready-made AI agents. Scriptwriter, for example, turns an idea into a Reels script in your own style.
 
     You don’t need an account or an API key: copy the template and paste it into Claude or ChatGPT.
 
     Link in my profile. Try one and tell me in the comments what you got!
 
     CHANGES
-    - Before: “Hello friends!! I have some very exciting news for you today.” → After: “Kurcalab is live!” The news moved to the first line.
-    - Before: “lots of AI agents on Kurcalab and they are all really very useful” → After: “ready-made AI agents. Scriptwriter, for example…” A concrete example replaced the general praise.
+    - Before: “Hello friends!! I have some very exciting news for you today.” → After: “Kitperch is live!” The news moved to the first line.
+    - Before: “lots of AI agents on Kitperch and they are all really very useful” → After: “ready-made AI agents. Scriptwriter, for example…” A concrete example replaced the general praise.
     - Before: “writes Reels scripts, and it does this in your own style” → After: “turns an idea into a Reels script in your own style” One sentence instead of two halves.
     - Before: “You just copy the template and you paste it…” → After: “copy the template and paste it…” A direct instruction instead of a description.
     - Before: “I think you should definitely try it, I put the link in my profile.” → After: “Link in my profile. Try one and tell me in the comments what you got!” The ending invites the reader to act.

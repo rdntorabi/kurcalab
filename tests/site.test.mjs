@@ -112,9 +112,9 @@ for (const agent of published.filter((a) => a.sourceType === 'github')) {
 }
 
 for (const agent of published.filter((a) => a.sourceType === 'kurcalab')) {
-  test(`${agent.slug}: Kurcalab original; no GitHub, license or test claim without a record`, () => {
+  test(`${agent.slug}: Kitperch original; no GitHub, license or test claim without a record`, () => {
     const html = read(dist, 'agents', agent.slug, 'index.html');
-    assert.ok(html.includes('Kurcalab original'));
+    assert.ok(html.includes('Kitperch original'));
     assert.ok(!html.includes('Adapted from GitHub'));
     assert.ok(!html.includes('Platform tests'));
     assert.ok(!html.includes('License'));
@@ -124,7 +124,7 @@ for (const agent of published.filter((a) => a.sourceType === 'kurcalab')) {
 test('the character image is built and added to the page', () => {
   const html = read(dist, 'index.html');
   assert.match(html, /<img[^>]+class="character[^"]*hero__character/);
-  assert.match(html, /alt="Kurcalab’s woodpecker mascot"/);
+  assert.match(html, /alt="Kitperch’s woodpecker mascot"/);
 });
 
 test('every agent has its own character and its image exists', () => {
@@ -148,7 +148,7 @@ test('dark theme: script before the page is drawn, switch and both logos', () =>
     const head = html.slice(0, html.indexOf('</head>'));
     assert.ok(head.includes('kurcalab-tema'), 'the theme script is not in <head>');
     assert.match(html, /data-theme-toggle[^>]*aria-pressed="false"[^>]*aria-label="Dark theme"/);
-    assert.ok(html.includes('/brand/kurcalab-logo-koyu-tema.png'));
+    assert.ok(html.includes('/brand/kitperch-logo-dark.svg'));
   }
 });
 
@@ -221,8 +221,8 @@ test('every page has a title, a description, its own address and a preview image
     assert.ok(!titles.has(title), `${page} and ${titles.get(title)} have the same title`);
     titles.set(title, page);
     assert.match(html, /<meta name="description" content="[^"]{20,}/, page);
-    assert.match(html, /<link rel="canonical" href="https:\/\/kurcalab\.netlify\.app\//, page);
-    const image = html.match(/property="og:image" content="https:\/\/kurcalab\.netlify\.app([^"]+)"/)?.[1];
+    assert.match(html, /<link rel="canonical" href="https:\/\/kitperch\.com\//, page);
+    const image = html.match(/property="og:image" content="https:\/\/kitperch\.com([^"]+)"/)?.[1];
     assert.ok(image && existsSync(join(dist, image)), `${page}: preview image ${image}`);
   }
 });
@@ -237,12 +237,12 @@ test('links inside the site lead to pages that exist', () => {
 
 test('sitemap and robots.txt list every page', () => {
   const sitemap = read(dist, 'sitemap.xml');
-  const listed = [...sitemap.matchAll(/<loc>https:\/\/kurcalab\.netlify\.app(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/kitperch\.com(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
   const built = htmlFiles(dist).filter((file) => file.endsWith('index.html'));
   assert.equal(new Set(listed).size, listed.length);
   assert.equal(listed.length, built.length);
   for (const path of listed) assert.ok(existsSync(join(dist, path, 'index.html')), path);
-  assert.match(read(dist, 'robots.txt'), /Sitemap: https:\/\/kurcalab\.netlify\.app\/sitemap\.xml/);
+  assert.match(read(dist, 'robots.txt'), /Sitemap: https:\/\/kitperch\.com\/sitemap\.xml/);
 });
 
 test('the visitor counter loads only with a site code', () => {

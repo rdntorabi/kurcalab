@@ -1,6 +1,6 @@
 /** Fixed facts about the site. Start here when you add a language. */
 export const site = {
-  name: 'Kurcalab',
+  name: 'Kitperch',
   lang: 'en',
   locale: 'en_US',
   themeColor: '#faf8ff',
@@ -16,7 +16,7 @@ export const site = {
   demoAgent: 'scriptwriter' as string,
   /**
    * Visitor counter (goatcounter.com, no cookies). Put your site code here: for
-   * https://kurcalab.goatcounter.com the code is 'kurcalab'. While empty, nothing is counted
+   * https://kitperch.goatcounter.com the code is 'kitperch'. While empty, nothing is counted
    * and no outside file is loaded.
    */
   goatcounterCode: '' as string,

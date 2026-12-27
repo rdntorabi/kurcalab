@@ -37,10 +37,10 @@ inputs:
     required: false
 
 example:
-  title: "Why is Kurcalab’s mascot a woodpecker?"
-  highlight: "I have a confession: when we picked Kurcalab’s mascot, I turned down every single robot."
+  title: "Why is Kitperch’s mascot a woodpecker?"
+  highlight: "I have a confession: when we picked Kitperch’s mascot, I turned down every single robot."
   input: |
-    Topic: Why is Kurcalab’s mascot a woodpecker?
+    Topic: Why is Kitperch’s mascot a woodpecker?
     Audience: Content creators who want to use AI in their work but don’t want to deal with technical details.
     Style sample: “Let me tell you something: I poke at everything. Hidden phone settings, the coffee machine, every new AI tool… I can’t learn a thing without almost breaking it. If you’re like that too, you’re in the right place.”
   exchange:
@@ -52,11 +52,11 @@ example:
         On-screen text: Not a robot. A woodpecker. Why?
 
         2. Confession
-        “I have a confession: when we picked Kurcalab’s mascot, I turned down every single robot.”
+        “I have a confession: when we picked Kitperch’s mascot, I turned down every single robot.”
         On-screen text: Why did we reject the robots?
 
         3. Curiosity gap
-        “Why does a woodpecker never stop knocking? The answer is hidden in Kurcalab’s name.”
+        “What does a bird have to do with AI? The answer is hidden in Kitperch’s name.”
         On-screen text: The answer is in the name
 
         Which one shall we go with? Just type its number; you can also ask me to change one.
@@ -66,13 +66,13 @@ example:
     VOICE-OVER
 
     [0–3 s · Hook]
-    I have a confession: when we picked Kurcalab’s mascot, I turned down every single robot.
+    I have a confession: when we picked Kitperch’s mascot, I turned down every single robot.
 
     [3–8 s · Context]
     Because to us, AI isn’t a cold machine. It’s a toolbox you’re meant to poke around in.
 
     [8–24 s · Main idea]
-    And that’s exactly what a woodpecker does: it knocks on a tree until it finds what’s hidden inside. Kurcalab works the same way. You copy a template, then poke at it until it sounds like you.
+    And that’s exactly what a woodpecker does: it knocks on a tree until it finds what’s hidden inside. Kitperch works the same way. You copy a template, then poke at it until it sounds like you.
 
     [24–30 s · Close]
     If you poke at everything too, your first template is at the link in my profile.
@@ -97,7 +97,7 @@ example:
     Note: Match the pecking sounds to the rhythm of your voice.
 
     4. 16–24 s · Screen recording
-    Picture: Open the Scriptwriter page on Kurcalab, tap “Copy template” and paste it into a new chat.
+    Picture: Open the Scriptwriter page on Kitperch, tap “Copy template” and paste it into a new chat.
     On-screen text: Pick, copy, poke
     Note: Highlight each tap with a short zoom.
 
