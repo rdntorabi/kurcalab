@@ -1,0 +1,85 @@
+---
+/** Questions that open on a click. Used on the home page and on every set page. */
+import Icon from './Icon.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  items: { q: string; a: string }[];
+}
+
+const { id, title, items } = Astro.props;
+---
+
+<section id={id} class="section faq" aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="section__title">{title}</h2>
+  <div class="faq__list panel">
+    {
+      items.map((item) => (
+        <details class="faq__item unfold">
+          <summary>
+            {item.q}
+            <Icon name="chevron-down" />
+          </summary>
+          <p>{item.a}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    display: grid;
+    gap: var(--space-5) var(--space-8);
+  }
+
+  .faq__item + .faq__item {
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .faq__item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.25rem;
+    padding: var(--space-3) var(--space-5);
+    font-weight: var(--weight-medium);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__item summary :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+    flex: none;
+    color: var(--color-text-subtle);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .faq__item[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+
+  .faq__item summary:hover {
+    color: var(--color-accent-strong);
+  }
+
+  .faq__item p {
+    max-width: var(--prose-max);
+    padding: 0 var(--space-5) var(--space-5);
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 60rem) {
+    .faq {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+    }
+  }
+</style>

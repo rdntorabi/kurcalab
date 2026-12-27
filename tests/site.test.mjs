@@ -212,6 +212,19 @@ for (const { id, raw } of sets) {
   });
 }
 
+test('set pages answer real questions and can be shared', () => {
+  for (const { id, raw } of sets) {
+    const html = read(dist, 'sets', id, 'index.html');
+    const title = JSON.parse(raw.match(/^search:\r?\n  title: (".*")/m)[1]);
+    assert.ok(html.includes(`<title>${title} · Kitperch</title>`), `${id}: the search title is not used`);
+    const questions = [...raw.matchAll(/^  - q: /gm)].length;
+    assert.ok(questions >= 2, `${id} has ${questions} questions`);
+    assert.equal(html.split('<details class="faq__item').length - 1, questions, `${id}: questions on the page`);
+  }
+  const pages = [...sets.map(({ id }) => ['sets', id]), ...resources.map(({ id }) => ['tools', id]), ...published.map(({ slug }) => ['agents', slug])];
+  for (const [folder, id] of pages) assert.ok(read(dist, folder, id, 'index.html').includes('data-share'), `${folder}/${id} has no share button`);
+});
+
 test('every page has a title, a description, its own address and a preview image that exists', () => {
   const titles = new Map();
   for (const page of htmlFiles(dist)) {

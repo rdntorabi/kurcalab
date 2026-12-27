@@ -2,10 +2,20 @@ name: "Test My Idea"
 category: research
 outcome: "Find the weak points of a business idea before you spend money on it."
 summary: "Start from real complaints or from an idea you have. You look at competitors and risks, then decide who it’s for."
+search:
+  title: "How to test a business idea with AI"
+  description: "Look for the weak points of a business idea before you spend money: real complaints, competitors, risks and who it’s for. Free AI agent templates."
 need:
   - "An idea, or a list of complaints people really wrote"
   - "An hour to answer questions honestly"
 result: "A clear list of risks, competitors and first steps, plus a one-page positioning."
+questions:
+  - q: "Can AI tell me if my idea will work?"
+    a: "No. It can ask hard questions, list risks and point to competitors. Only real customers can show you whether people will pay."
+  - q: "What if I don’t have an idea yet?"
+    a: "Start with step 1. Paste complaints that people really wrote into Startup Scout, and it looks for problems worth solving."
+  - q: "Can I trust the facts it gives me?"
+    a: "Check them. An AI chat can be wrong or out of date, so step 3 is about collecting real sources and asking questions about those."
 steps:
   - title: "Find a problem worth solving"
     text: "No idea yet? Paste real complaints into Startup Scout. Already have one? Skip this step."

@@ -6,6 +6,7 @@ import CopyButton from '../../components/CopyButton.astro';
 import Icon from '../../components/Icon.astro';
 import InSets from '../../components/InSets.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { getCategories, getCategoryName, getPublishedAgents, type Agent } from '../../lib/agents';
@@ -77,6 +78,7 @@ const turns = rawTurns.map((turn) => ({ ...turn, text: turn.text.trim() }));
       <div class="use panel">
         <CopyButton target="template-text" status="copy-status-top" message={t.agent.copySuccess} size="lg" />
         <a class="btn btn--block" href="#example">{t.agent.seeExample}</a>
+        <ShareButton label={t.share.agent} block />
         <p id="copy-status-top" class="copy-status" role="status"></p>
         <p class="use__next"><strong>{t.agent.nextStepLabel}:</strong> {t.agent.nextStep}</p>
       </div>

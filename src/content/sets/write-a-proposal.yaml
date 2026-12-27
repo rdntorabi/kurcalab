@@ -2,10 +2,18 @@ name: "Write a Proposal"
 category: marketing
 outcome: "Turn a client’s brief into a clear offer with a structure and a summary."
 summary: "Read the brief properly, decide your main points, then write. You add the prices and the promises yourself."
+search:
+  title: "How to write a proposal with AI"
+  description: "Turn a client’s brief or your meeting notes into a proposal outline and a one-page summary. Free AI agent templates; you add the prices."
 need:
   - "The client’s brief or your meeting notes"
   - "Your prices, dates and past work"
 result: "A proposal outline and a one-page summary that you complete with your own numbers."
+questions:
+  - q: "Does it work out my prices?"
+    a: "No. You add your own prices, dates and promises. The agents help with the structure and the text."
+  - q: "I only have notes from a call. Is that enough?"
+    a: "Yes, that’s step 1. Note Taker lists what the client asked for and what is still open, so you know what to ask before you write."
 steps:
   - title: "Collect what the client said"
     text: "Give your meeting notes to Note Taker, so no request gets lost."

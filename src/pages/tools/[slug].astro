@@ -3,6 +3,7 @@ import CopyButton from '../../components/CopyButton.astro';
 import Icon from '../../components/Icon.astro';
 import InSets from '../../components/InSets.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { getItems, getResources, type Resource } from '../../lib/library';
@@ -51,6 +52,7 @@ const onGithub = data.link.startsWith('https://github.com/');
           <h1 class="intro__title title-xl">{data.name}</h1>
           <p class="intro__outcome">{data.outcome}</p>
           <p class="intro__summary">{data.summary}</p>
+          <p class="intro__share"><ShareButton label={t.share.tool} /></p>
         </div>
       </header>
 
@@ -202,6 +204,10 @@ const onGithub = data.link.startsWith('https://github.com/');
     font-size: var(--text-lg);
     font-weight: var(--weight-medium);
     line-height: var(--leading-snug);
+  }
+
+  .intro__share {
+    margin-top: var(--space-4);
   }
 
   .intro__summary {

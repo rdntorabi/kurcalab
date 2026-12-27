@@ -2,10 +2,20 @@ name: "Answer Customers"
 category: customer-relations
 outcome: "Reply to questions, complaints and reviews without starting from zero."
 summary: "Drafts for the messages you don’t like writing, and a way to learn from your reviews. You always read a reply before you send it."
+search:
+  title: "How to answer customer messages with AI"
+  description: "Draft replies to questions, complaints and reviews with free AI agent templates. You check every reply before you send it."
 need:
   - "The customer’s message or your reviews"
   - "What you can really offer: a refund, a new date, a discount"
 result: "Reply drafts you can check and send, and a list of what customers mention most."
+questions:
+  - q: "Does it send the replies for me?"
+    a: "No. The agents only write drafts in your own AI chat. You read them, change them and send them yourself."
+  - q: "Is it safe to paste a customer’s message?"
+    a: "Take out names, phone numbers, addresses and order numbers first. The text goes to the AI service you use, so follow its privacy settings and your local rules."
+  - q: "What if the customer wants a refund?"
+    a: "Decide that first, and tell Reply Writer what you can really offer. It should never promise something for you."
 steps:
   - title: "Answer one message"
     text: "Paste the message into Reply Writer and say what you can offer."

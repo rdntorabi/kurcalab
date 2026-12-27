@@ -1,6 +1,7 @@
 ---
 import Icon from '../../components/Icon.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { getDigests, getItems, getSets, longDate, resolveDigest, type Digest } from '../../lib/library';
@@ -31,6 +32,7 @@ const day = longDate(digest.id);
     <p class="head__date">{t.digest.title} · <time datetime={digest.id}>{day}</time></p>
     <h1 class="head__title title-xl">{title}</h1>
     <p class="head__intro">{intro}</p>
+    <p class="head__share"><ShareButton label={t.share.digest} /></p>
   </header>
 
   <section class="section" aria-labelledby="news-title">
@@ -92,6 +94,10 @@ const day = longDate(digest.id);
   .head__title {
     font-size: var(--text-3xl);
     line-height: 1.06;
+  }
+
+  .head__share {
+    margin-top: var(--space-4);
   }
 
   .head__intro {
