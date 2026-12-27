@@ -2,7 +2,7 @@
 /**
  * The Kitperch logo, drawn by Radin: "Kit" in dark purple with a lime dot, "Perch" in purple.
  * - public/brand/kitperch-logo.svg: light theme
- * - public/brand/kitperch-logo-dark.svg: dark theme ("Kit" in lavender white, "Perch" in the light purple, so it stays readable)
+ * - public/brand/kitperch-logo-dark.svg: dark theme ("Kit" in white)
  */
 import { site } from '../config/site';
 
@@ -14,8 +14,8 @@ const { class: className } = Astro.props;
 ---
 
 <span class:list={['logo', className]}>
-  <img class="logo__img logo__img--light" src="/brand/kitperch-logo.svg" alt={site.name} width="978" height="206" decoding="async" />
-  <img class="logo__img logo__img--dark" src="/brand/kitperch-logo-dark.svg" alt={site.name} width="978" height="206" decoding="async" />
+  <img class="logo__img logo__img--light" src="/brand/kitperch-logo.svg" alt={site.name} width="1034" height="216" decoding="async" />
+  <img class="logo__img logo__img--dark" src="/brand/kitperch-logo-dark.svg" alt={site.name} width="1034" height="216" decoding="async" />
 </span>
 
 <style>
