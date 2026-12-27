@@ -181,8 +181,12 @@ const sets = defineCollection({
     category: reference('categories'),
     outcome: z.string().min(10),
     summary: z.string(),
+    /** What Google shows: the job in the words people type, and a short, true description. */
+    search: z.object({ title: z.string().min(15).max(55), description: z.string().min(70).max(160) }),
     need: z.array(z.string()).min(1),
     result: z.string(),
+    /** Real questions about the job, answered on the page. Say what the set can't do, too. */
+    questions: z.array(z.object({ q: z.string().endsWith('?'), a: z.string().min(40) })).min(2),
     steps: z
       .array(
         z.object({

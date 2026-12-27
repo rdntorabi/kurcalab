@@ -2,10 +2,20 @@ name: "Sort Out Meetings and Documents"
 category: productivity
 outcome: "Turn recordings, notes and long files into decisions and tasks."
 summary: "For the day after a long meeting, or when you have a folder full of files to read."
+search:
+  title: "How to sum up meetings and documents with AI"
+  description: "Turn recordings, notes and long files into decisions, tasks and text you can search. A free AI agent template and tools, step by step."
 need:
   - "Your notes, a recording or the documents"
   - "Permission from the others if you record a meeting"
 result: "A clear record of decisions and tasks, and text you can search and reuse."
+questions:
+  - q: "Can I record any meeting?"
+    a: "Ask everyone first. In many places you need their permission, and it’s polite everywhere. You can also skip the recording and use your own notes."
+  - q: "Does my recording go to the internet?"
+    a: "Whisper can run on your own computer. When you paste the text into an AI chat, it goes to that service, so take out private details first."
+  - q: "How do I know the summary is right?"
+    a: "Compare the decisions, names, numbers and dates with your notes before you share it."
 steps:
   - title: "Turn the recording into text"
     text: "Whisper writes down what was said, on your own computer. Skip this if you have notes."

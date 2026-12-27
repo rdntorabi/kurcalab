@@ -2,10 +2,18 @@ name: "Build a Website"
 category: copywriting
 outcome: "Get the message, the page text and a design direction for a simple site."
 summary: "Words come first, design second. You decide what to say, write the page, and then choose a look that fits."
+search:
+  title: "How to make a simple website with AI"
+  description: "Decide what to say, write the page, choose a look and check it for search. Free AI agent templates and one design skill, in the right order."
 need:
   - "What you offer, and to whom"
   - "A website builder or a coding agent"
 result: "Page text that is ready to use, a design direction and a list of search fixes."
+questions:
+  - q: "Does this set build the site for me?"
+    a: "It gives you the words, a design direction and a list of search fixes. You put them into a website builder, or give them to a coding agent."
+  - q: "Why do the words come before the design?"
+    a: "The words decide which sections a page needs. When they’re ready, choosing the layout is much easier."
 steps:
   - title: "Find your message"
     text: "Positioning Guide helps you say who it’s for and what makes it different."

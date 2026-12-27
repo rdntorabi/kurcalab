@@ -2,10 +2,18 @@ name: "Reuse Your Content"
 category: content-creation
 outcome: "Turn one finished piece into posts, a newsletter and natural-sounding text."
 summary: "You already have an article, a video or a talk. This set helps you share it in more places without starting again."
+search:
+  title: "How to repurpose content with AI"
+  description: "Turn one article, video script or talk into social posts and a newsletter with free AI agent templates, and keep it sounding like you."
 need:
   - "One finished piece: an article, a script or notes from a talk"
   - "The two or three places where you really post"
 result: "Posts for your platforms and a newsletter issue, all from the same piece."
+questions:
+  - q: "What can I start from?"
+    a: "Any finished text: an article, a video script, or notes from a talk. For a recording, get the text first. Whisper can do that on your own computer."
+  - q: "Will every post say the same thing?"
+    a: "They share one idea, but each post is written for its platform. Read them before you post, and change what doesn’t sound like you."
 steps:
   - title: "Turn it into posts"
     text: "Paste your piece into Content Repurposer and name your platforms."

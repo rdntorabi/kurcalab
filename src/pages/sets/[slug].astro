@@ -1,7 +1,9 @@
 ---
 import AgentCharacter from '../../components/AgentCharacter.astro';
 import ItemCard from '../../components/ItemCard.astro';
+import Questions from '../../components/Questions.astro';
 import SetGrid from '../../components/SetGrid.astro';
+import ShareButton from '../../components/ShareButton.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { t } from '../../i18n';
 import { getItems, getSets, resolveSteps, setAgents, type JobSet } from '../../lib/library';
@@ -15,14 +17,14 @@ interface Props {
 }
 
 const { set } = Astro.props;
-const { name, outcome, summary, need, result } = set.data;
+const { name, outcome, summary, search, need, result, questions } = set.data;
 const [items, sets] = await Promise.all([getItems(), getSets()]);
 const steps = resolveSteps(set, items);
 const cast = setAgents(steps).slice(0, 3);
 const others = sets.filter((other) => other.id !== set.id).slice(0, 4);
 ---
 
-<BaseLayout title={t.meta.setTitle(name)} description={outcome} current="sets" image={`/og/sets/${set.id}.jpg`}>
+<BaseLayout title={t.meta.setTitle(search.title)} description={search.description} current="sets" image={`/og/sets/${set.id}.jpg`}>
   <nav class="breadcrumb" aria-label={t.a11y.breadcrumb}>
     <ol role="list">
       <li><a href="/sets/">{t.nav.sets}</a></li>
@@ -37,6 +39,7 @@ const others = sets.filter((other) => other.id !== set.id).slice(0, 4);
       <p class="banner__text">{summary}</p>
       <div class="banner__actions">
         <a class="btn btn--primary btn--lg" href="#steps">{t.sets.start}</a>
+        <ShareButton label={t.share.set} size="lg" />
       </div>
     </div>
     <div class="banner__art set-banner__cast" aria-hidden="true">
@@ -80,6 +83,8 @@ const others = sets.filter((other) => other.id !== set.id).slice(0, 4);
       }
     </ol>
   </section>
+
+  <Questions id="questions" title={t.sets.questionsTitle} items={questions} />
 
   <section class="section" aria-labelledby="more-title">
     <div class="section__head">

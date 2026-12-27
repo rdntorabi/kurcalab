@@ -2,11 +2,21 @@ name: "Make a Reel"
 category: content-creation
 outcome: "Go from an idea to a script, an edit plan and a finished video."
 summary: "Four agents take you from planning to polishing. Two optional tools help with captions and the edit itself."
+search:
+  title: "How to make a Reel with AI, step by step"
+  description: "Plan, write, film and edit an Instagram Reel with free AI agent templates. You film it; the agents help with the idea, script, edit plan and caption."
 need:
   - "A topic, or a goal for your account"
   - "A phone to film with"
   - "An editing app you already know, or HyperFrames"
 result: "A script, an editing plan and a caption that are ready for your last check."
+questions:
+  - q: "Can AI make the whole Reel for me?"
+    a: "Not with this set. The agents help with the plan, the script, the edit plan and the caption. You film the clips and make the edit yourself."
+  - q: "Does it work for TikTok and YouTube Shorts?"
+    a: "Yes, the steps are the same for any short vertical video. Tell the agents which platform it’s for and how long it should be."
+  - q: "Do I need a paid editing app?"
+    a: "No. Video Editor gives you a plan in plain words, so you can follow it in the editing app you already know."
 steps:
   - title: "Plan what to post"
     text: "Tell Content Planner about your account. Choose one idea from the plan for your first Reel."

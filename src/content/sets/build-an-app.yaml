@@ -2,10 +2,18 @@ name: "Build an App"
 category: technology
 outcome: "Move from a rough idea to a plan that a coding agent can follow."
 summary: "Most app projects go wrong before the first line of code. This set gets the plan right first, and then helps your coding agent build and check it."
+search:
+  title: "How to plan and build an app with AI"
+  description: "Go from a rough idea to an approved design and a build plan that a coding agent can follow. Steps, free templates and tools in the right order."
 need:
   - "An idea for a small app"
   - "A coding agent such as Claude Code or Codex for the building steps"
 result: "An approved design, a step-by-step build plan, and an agent set up to follow it."
+questions:
+  - q: "Do I need to know how to code?"
+    a: "Not for the plan. For the building steps you need a coding agent, such as Claude Code or Codex, and some patience to test what it makes."
+  - q: "Why plan first?"
+    a: "A coding agent builds what you describe. If the description is unclear, it fills the gaps with guesses, and you find out late."
 steps:
   - title: "Decide what it does"
     text: "Planner asks you questions until the idea is clear. You approve the design."
