@@ -19,5 +19,5 @@ export const site = {
    * https://kitperch.goatcounter.com the code is 'kitperch'. While empty, nothing is counted
    * and no outside file is loaded.
    */
-  goatcounterCode: '' as string,
+  goatcounterCode: 'kitperch' as string,
 } as const;
