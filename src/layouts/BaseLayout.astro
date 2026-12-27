@@ -82,6 +82,7 @@ const year = new Date().getFullYear();
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {
       site.adobeFontsKitId && (
         <>
@@ -130,6 +131,7 @@ const year = new Date().getFullYear();
 
     <footer class="site-footer">
       <Character pose="walk" class="site-footer__bird" sizes="64px" />
+      <img class="site-footer__mark" src="/brand/kitperch-mark.svg" alt="" width="968" height="544" loading="lazy" decoding="async" />
       <p>{t.footer.disclaimer} {site.goatcounterCode && t.footer.counter}</p>
       <p>© {year} {site.name}. {t.footer.mascot}</p>
     </footer>
@@ -226,7 +228,7 @@ const year = new Date().getFullYear();
   }
 
   .topbar__brand :global(.logo) {
-    height: 1.625rem;
+    height: 1.5rem;
   }
 
   .topbar__end {
@@ -300,6 +302,14 @@ const year = new Date().getFullYear();
     right: var(--page-gutter);
     bottom: calc(100% - 2px);
     height: 5.5rem;
+  }
+
+  .site-footer__mark {
+    margin-right: calc(100% - 6rem); /* a line of its own */
+    width: 6rem;
+    max-width: 6rem;
+    height: auto;
+    border-radius: var(--radius-sm);
   }
 
   .site-footer {

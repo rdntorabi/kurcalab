@@ -1,5 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="9" fill="#7349d3"/>
-  <path d="M11 8.5v15M11 16.5l8-8M14.5 13.5l6 10" fill="none" stroke="#faf8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="23.5" cy="23.5" r="2.5" fill="#def03e"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 768"><defs><clipPath id="r"><rect width="768" height="768" rx="168"/></clipPath></defs><g clip-path="url(#r)"><rect width="768" height="768" fill="#7349d3"/><g transform="translate(62 170) scale(2.07)"><path fill="#faf8ff" fill-rule="evenodd" d="M0.5 0.8L30.2 0.8L30.2 109.4C85.0 103.8 104.4 48.8 105.0 0.8L134.8 0.8C134.1 6.5 134.4 11.7 133.8 17.1C133.4 21.4 132.6 26.5 131.9 30.9C130.5 40.2 127.8 49.4 124.7 58.3C118.0 78.1 107.9 92.5 94.0 108.0L144.1 202.2L109.4 202.2L69.8 125.9C55.0 133.5 46.4 135.5 30.2 137.8L30.2 202.2L0.5 202.2L0.5 0.8ZM207.0 0.8L237.2 0.8L237.2 51.8L305.8 51.8L305.8 78.5L237.2 78.5L237.2 140.4C237.2 157.8 240.4 172.1 259.6 176.4C273.6 179.6 293.6 177.3 307.9 175.0L311.4 201.7C291.0 205.3 259.7 207.6 240.1 200.9C214.1 192.1 207.0 171.3 207.0 145.8L207.0 78.5L188.5 78.5L188.5 202.2L158.2 202.2L158.2 78.5L135.2 78.5L135.2 51.8L207.0 51.8L207.0 0.8Z"/><path fill="#cfdf46" d="M151.2 21.9a21.2 21.2 0 1 0 42.4 0a21.2 21.2 0 1 0 -42.4 0Z"/></g></g></svg>

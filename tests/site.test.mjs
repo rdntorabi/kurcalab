@@ -148,7 +148,10 @@ test('dark theme: script before the page is drawn, switch and both logos', () =>
     const head = html.slice(0, html.indexOf('</head>'));
     assert.ok(head.includes('kurcalab-tema'), 'the theme script is not in <head>');
     assert.match(html, /data-theme-toggle[^>]*aria-pressed="false"[^>]*aria-label="Dark theme"/);
-    assert.ok(html.includes('/brand/kitperch-logo-dark.svg'));
+    for (const file of html.match(/\/(?:brand\/kitperch-[a-z-]+\.svg|favicon\.svg|apple-touch-icon\.png)/g)) {
+      assert.ok(existsSync(join(dist, file)), `${file} not found`);
+    }
+    for (const name of ['logo', 'logo-dark', 'mark']) assert.ok(html.includes(`/brand/kitperch-${name}.svg`));
   }
 });
 
