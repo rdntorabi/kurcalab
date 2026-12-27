@@ -3,6 +3,7 @@
  * The visitor may write a whole sentence ("I want to make a video for Instagram"):
  * small words are ignored and the best matches come first.
  */
+import { glide } from './motion';
 import { normalizeForSearch } from './search';
 import { t } from '../i18n';
 
@@ -89,6 +90,7 @@ export function setupFinder(form: HTMLFormElement) {
   const row = form.querySelector<HTMLTemplateElement>('template')!;
   let active = -1;
   let run = 0;
+  glide(list);
 
   const options = () => Array.from(list.querySelectorAll<HTMLAnchorElement>('a'));
   const setOpen = (open: boolean) => {

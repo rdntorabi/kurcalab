@@ -80,7 +80,7 @@ const [pick, copy, paste] = t.home.howSteps;
     </li>
   </ol>
 
-  <div class="fan__steps" role="group" aria-labelledby="how-title" data-fan-steps hidden>
+  <div class="fan__steps" role="group" aria-labelledby="how-title" data-fan-steps data-glide hidden>
     {
       t.home.howSteps.map((step, i) => (
         <button type="button" class="chip" aria-pressed="false" aria-label={`${t.home.howShow(i + 1)}: ${step.title}`}>
@@ -312,10 +312,6 @@ const [pick, copy, paste] = t.home.howSteps;
     justify-content: center;
     gap: var(--space-2);
     margin-top: var(--space-6);
-  }
-
-  .fan__steps[hidden] {
-    display: none;
   }
 
   @media (min-width: 48rem) and (max-width: 63.99rem) {

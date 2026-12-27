@@ -31,7 +31,7 @@ const start = items.filter(({ worksWith, level }) => level === 'easy' && (worksW
     </p>
   </div>
 
-  <div class="fit__row" role="group" aria-label={x.fitWith}>
+  <div class="fit__row" role="group" aria-label={x.fitWith} data-glide>
     {
       Object.entries(assistants).map(([id, name], i) => (
         <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-fit-with={id}>
@@ -51,6 +51,8 @@ const start = items.filter(({ worksWith, level }) => level === 'easy' && (worksW
 </article>
 
 <script>
+  import { roll } from '../../../lib/motion';
+
   interface Fact {
     worksWith: string[];
     cost: string;
@@ -71,7 +73,7 @@ const start = items.filter(({ worksWith, level }) => level === 'easy' && (worksW
         (!pressed(free) || fact.cost === 'free') &&
         (!pressed(easy) || fact.level === 'easy'),
     ).length;
-    card.querySelector('[data-fit-count]')!.textContent = String(count);
+    roll(card.querySelector<HTMLElement>('[data-fit-count]')!, String(count));
     card.querySelector<HTMLElement>('[data-dial]')!.style.setProperty('--share', String(count / facts.length));
     const params = new URLSearchParams({ with: assistant });
     if (pressed(free)) params.set('cost', 'free');

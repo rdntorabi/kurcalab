@@ -30,9 +30,26 @@ The one bold element is the ask box with the woodpecker on its edge. It pecks wh
 4. **Corners follow size.** 8 px small parts, 12 px buttons and fields, 20 px panels and the menu.
 5. **One font.** Figtree. Large headlines are light (350), card titles medium (550). No labels in all capitals. The monospace font is only for text you copy: templates and commands.
 6. **The woodpecker stands for the brand:** on the ask box, one home page card, empty searches, the footer and the 404 page. Every agent keeps its own character. Skills and tools get an icon.
-7. **Motion is an answer.** Things move when you type, point, click or choose. Nothing starts on its own, and everything stands still with "reduce motion".
+7. **Motion is an answer.** Things move when you type, point, click or choose. Nothing starts on its own, and everything stands still with "reduce motion". One eye-catching movement per part at most; see "Motion".
 8. **Touch targets are at least 44 px;** the focus ring is always visible; text contrast is at least 4.5:1 in both themes.
 9. **Only true facts.** Numbers are counted from the content files. The public text never says a template or a tool was "tested".
+
+## Motion
+
+The timings and patterns follow what we learned from affectui.com, chosen for a library: people come to find something, so nothing makes them wait.
+
+| Movement | Where | Time |
+| --- | --- | --- |
+| **Dip**: a pressed button gets a little smaller | all buttons and chips | 120 ms |
+| **Glide**: one highlight moves to the chosen item (`data-glide`) | menu, search results, single choices | 200 ms |
+| **Rearrange**: cards move to their new place, new ones fade in | library filters and search | 320 ms |
+| **Roll**: a number rolls up or down to its new value | number of results, "What fits you" | 320 ms |
+| **Pop**: something small settles with a spring | the tick after copying | 360 ms |
+| **Unfold**: an answer opens to its height (`.unfold`) | FAQ and rules | 320 ms |
+
+The scripts are in `src/lib/motion.ts`, the timings in `src/styles/tokens.css`. No libraries.
+
+**What we left out on purpose:** moving backgrounds, text that appears while scrolling, and numbers that count up from zero.
 
 ## Themes
 

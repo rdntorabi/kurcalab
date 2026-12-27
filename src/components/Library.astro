@@ -78,7 +78,7 @@ const selects = (
     </form>
     {
       types.length > 1 && (
-        <div class="filters__types" role="group" aria-label={t.home.filterType}>
+        <div class="filters__types" role="group" aria-label={t.home.filterType} data-glide>
           <button type="button" class="chip" aria-pressed="true" data-type-filter="">
             {t.home.filterAll}
           </button>
@@ -128,6 +128,7 @@ const selects = (
 </section>
 
 <script>
+  import { rearrange, roll } from '../lib/motion';
   import { normalizeForSearch } from '../lib/search';
   import { t } from '../i18n';
 
@@ -172,7 +173,9 @@ const selects = (
       }) &&
       terms.every((term) => (card.dataset.search ?? '').includes(term));
 
-    const apply = () => {
+    const places = cards.map((card) => card.closest('li')!);
+    const apply = () => rearrange(places, filter);
+    const filter = () => {
       const terms = normalizeForSearch(input.value).split(' ').filter(Boolean);
       const filtered = terms.length > 0 || type !== '' || selects.some((select) => select.value);
       const category = selects.find((select) => select.dataset.selectFilter === 'category')?.value ?? '';
@@ -191,7 +194,7 @@ const selects = (
         else link.removeAttribute('aria-current');
       }
       for (const button of clears) button.hidden = !filtered;
-      if (count) count.textContent = t.home.itemCount(visible);
+      if (count) roll(count, t.home.itemCount(visible));
       if (empty) empty.hidden = visible > 0;
       if (status) {
         window.clearTimeout(timer);
@@ -261,7 +264,7 @@ const selects = (
         input.focus({ preventScroll: true });
       });
     }
-    apply();
+    filter(); // the first view stands still
     // Show the results at once when arriving from another page with a search or a category.
     if (location.hash === '#library') showLibrary();
   }
@@ -273,6 +276,7 @@ const selects = (
   }
 
   .library__count {
+    display: inline-block;
     margin-left: var(--space-2);
     color: var(--color-text-subtle);
     font-size: var(--text-base);
@@ -376,14 +380,6 @@ const selects = (
     margin-top: var(--space-6);
   }
 
-  .library__more[hidden] {
-    display: none;
-  }
-
-  .pick[hidden] {
-    display: none;
-  }
-
   .filters__selects {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -427,15 +423,8 @@ const selects = (
     list-style: none;
   }
 
-  .card-grid > li[hidden],
-  .filters[hidden],
-  .library__all[hidden],
   .empty :global(.empty__bird) {
     height: 8.5rem;
-  }
-
-  .empty[hidden] {
-    display: none;
   }
 
   .empty {

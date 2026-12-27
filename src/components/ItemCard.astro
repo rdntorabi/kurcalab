@@ -141,8 +141,23 @@ const Heading = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
     color: var(--color-text-subtle);
   }
 
+  .item-card__name :global(svg),
+  .item-card__cover :global(img) {
+    transition:
+      transform var(--duration-move) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
   .item-card:hover .item-card__name :global(svg) {
     color: var(--color-accent);
+    transform: translateX(3px);
+  }
+
+  /* The character comes a little closer. */
+  @media (hover: hover) {
+    .item-card:hover .item-card__cover :global(img) {
+      transform: scale(1.07);
+    }
   }
 
   .item-card__outcome {

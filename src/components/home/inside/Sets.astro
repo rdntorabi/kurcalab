@@ -19,7 +19,7 @@ const x = t.home.inside;
   <h3 class="card__title">{x.setsTitle}</h3>
   <p class="card__body">{x.setsBody}</p>
 
-  <div class="jobs__pick" role="group" aria-label={x.setsPick}>
+  <div class="jobs__pick" data-glide role="group" aria-label={x.setsPick}>
     {
       jobs.map(({ set }, i) => (
         <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`job-${set.id}`} data-job={set.id}>
@@ -92,10 +92,6 @@ const x = t.home.inside;
     flex: 1;
     flex-direction: column;
     margin-top: var(--space-6);
-  }
-
-  .job[hidden] {
-    display: none;
   }
 
   .path {

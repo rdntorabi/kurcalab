@@ -48,6 +48,11 @@ import { t } from '../i18n';
     background: transparent;
     color: var(--color-text-muted);
     cursor: pointer;
+    transition: scale var(--duration-fast) var(--ease-out);
+  }
+
+  .theme-toggle:active {
+    scale: 0.94;
   }
 
   .theme-toggle:hover {
@@ -55,17 +60,28 @@ import { t } from '../i18n';
     color: var(--color-text);
   }
 
+  .theme-toggle__icon {
+    display: grid;
+  }
+
+  /* Sun and moon lie on each other; one turns away while the other turns in. */
   .theme-toggle__icon :global(svg) {
+    grid-area: 1 / 1;
     width: 1.125rem;
     height: 1.125rem;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-move) var(--ease-out);
   }
 
   .theme-toggle__icon :global(.theme-toggle__sun),
   :global([data-theme='dark']) .theme-toggle__icon :global(.theme-toggle__moon) {
-    display: none;
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.6);
   }
 
   :global([data-theme='dark']) .theme-toggle__icon :global(.theme-toggle__sun) {
-    display: block;
+    opacity: 1;
+    transform: none;
   }
 </style>

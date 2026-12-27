@@ -99,7 +99,7 @@ const year = new Date().getFullYear();
         <a class="topbar__brand" href="/" aria-label={t.a11y.home} aria-current={current === 'home' ? 'page' : undefined}>
           <Logo />
         </a>
-        <nav class="menu" aria-label={t.a11y.mainNav}>
+        <nav class="menu" aria-label={t.a11y.mainNav} data-glide="hover">
           <ul role="list">
             {
               pages.map(({ href, label, page }) => (
@@ -164,6 +164,11 @@ const year = new Date().getFullYear();
 </html>
 
 <script>
+  import { glide } from '../lib/motion';
+
+  // The search results have their own (src/lib/finder.ts).
+  for (const box of document.querySelectorAll<HTMLElement>('[data-glide]:not([data-finder-list])')) glide(box);
+
   // The edge of a panel lights up near the pointer. One listener for the whole page.
   if (matchMedia('(hover: hover)').matches) {
     document.addEventListener(
@@ -397,6 +402,10 @@ const year = new Date().getFullYear();
     .menu__link[aria-current] {
       background: var(--color-accent-soft);
       color: var(--color-text);
+    }
+
+    .menu[data-gliding] .menu__link[aria-current] {
+      background: none;
     }
 
     .topbar__end {
