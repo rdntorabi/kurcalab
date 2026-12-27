@@ -1,9 +1,8 @@
 ---
 /**
- * The Kurcalab logo. Source: brand/kurcalab-logo-orijinal.png
- * - public/brand/kurcalab-logo.png: cropped copy with a transparent background (light theme)
- * - public/brand/kurcalab-logo-koyu-tema.png: copy with the dark purple parts turned lavender white (dark theme)
- * Replace the second file when there is an official logo for dark backgrounds.
+ * The Kitperch logo: the site's font (Figtree, weight 800) as outlines. The "p" runs down into a perch.
+ * - public/brand/kitperch-logo.svg: light theme
+ * - public/brand/kitperch-logo-dark.svg: dark theme (the dark purple parts in lavender white)
  */
 import { site } from '../config/site';
 
@@ -15,8 +14,8 @@ const { class: className } = Astro.props;
 ---
 
 <span class:list={['logo', className]}>
-  <img class="logo__img logo__img--light" src="/brand/kurcalab-logo.png" alt={site.name} width="621" height="162" decoding="async" />
-  <img class="logo__img logo__img--dark" src="/brand/kurcalab-logo-koyu-tema.png" alt={site.name} width="621" height="162" decoding="async" />
+  <img class="logo__img logo__img--light" src="/brand/kitperch-logo.svg" alt={site.name} width="644" height="170" decoding="async" />
+  <img class="logo__img logo__img--dark" src="/brand/kitperch-logo-dark.svg" alt={site.name} width="644" height="170" decoding="async" />
 </span>
 
 <style>

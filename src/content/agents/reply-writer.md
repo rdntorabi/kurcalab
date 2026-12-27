@@ -89,7 +89,7 @@ source:
   repo: anthropics/knowledge-work-plugins
   url: https://github.com/anthropics/knowledge-work-plugins/blob/main/customer-support/skills/draft-response/SKILL.md
   author: Anthropic
-  note: "Adapted by the Kurcalab team. Changes to the original: commands and tool connections were removed, the user pastes the messages, and a rule was added that the draft may only contain checks, actions and promises the user has confirmed."
+  note: "Adapted by the Kitperch team. Changes to the original: commands and tool connections were removed, the user pastes the messages, and a rule was added that the draft may only contain checks, actions and promises the user has confirmed."
 
 license:
   name: Apache-2.0

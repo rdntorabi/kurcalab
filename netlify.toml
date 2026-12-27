@@ -1,6 +1,6 @@
 # The site moved to Cloudflare. Netlify only forwards the old address to the same page on the new one.
 [[redirects]]
   from = "/*"
-  to = "https://kurcalab.kurcalab.workers.dev/:splat"
+  to = "https://kitperch.com/:splat"
   status = 301
   force = true

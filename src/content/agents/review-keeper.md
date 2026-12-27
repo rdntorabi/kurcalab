@@ -132,7 +132,7 @@ source:
   repo: anthropics/knowledge-work-plugins
   url: https://github.com/anthropics/knowledge-work-plugins/blob/main/small-business/skills/review-reputation/SKILL.md
   author: Anthropic
-  note: "Adapted by the Kurcalab team. Changes to the original: tool connections were removed and the user pastes the reviews and orders."
+  note: "Adapted by the Kitperch team. Changes to the original: tool connections were removed and the user pastes the reviews and orders."
 
 license:
   name: Apache-2.0

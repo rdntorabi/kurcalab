@@ -98,7 +98,7 @@ source:
   repo: coreyhaines31/marketingskills
   url: https://github.com/coreyhaines31/marketingskills/blob/main/skills/product-marketing/SKILL.md
   author: Corey Haines
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

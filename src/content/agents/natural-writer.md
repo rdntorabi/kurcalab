@@ -54,7 +54,7 @@ source:
   repo: yucezerey/turkish-anti-ai-skill
   url: https://github.com/yucezerey/turkish-anti-ai-skill/blob/main/SKILL.md
   author: yucezerey
-  note: "The original is a skill for Turkish texts. The Kurcalab team kept its method and replaced the Turkish grammar and spelling rules with rules for English."
+  note: "The original is a skill for Turkish texts. The Kitperch team kept its method and replaced the Turkish grammar and spelling rules with rules for English."
 
 license:
   name: MIT

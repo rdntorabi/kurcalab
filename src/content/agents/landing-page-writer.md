@@ -96,7 +96,7 @@ source:
   repo: VoltAgent/awesome-claude-code-subagents
   url: https://github.com/VoltAgent/awesome-claude-code-subagents/blob/main/categories/08-business-product/landing-page-copywriter.md
   author: VoltAgent
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

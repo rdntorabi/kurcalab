@@ -83,7 +83,7 @@ source:
   repo: boringmarketer/boring-marketing-skills
   url: https://github.com/boringmarketer/boring-marketing-skills/blob/main/skills/newsletter/SKILL.md
   author: boringmarketer
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

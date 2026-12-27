@@ -1,4 +1,4 @@
-# Kurcalab design system
+# Kitperch design system
 
 Goal: a calm, modern place where anyone interested in AI finds the right agent, skill or tool. It should feel like a precise instrument, not a toy. The palette and the characters belong to the brand; everything else steps back for the content.
 
@@ -10,7 +10,7 @@ The one bold element is the ask box with the woodpecker on its edge. It pecks wh
 
 ## What we took from the references
 
-| Pattern in the reference | Its place in Kurcalab |
+| Pattern in the reference | Its place in Kitperch |
 | --- | --- |
 | Dark canvas with diagonal beams of light | The background of every page, in the brand purple instead of blue |
 | Binary code behind the headline | The words of our own agent templates; they light up near the pointer |

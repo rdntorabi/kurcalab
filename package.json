@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "description": "Kurcalab: a library of ready-made AI agent templates",
+  "description": "Kitperch: a library of ready-made AI agent templates",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

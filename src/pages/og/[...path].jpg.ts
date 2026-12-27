@@ -43,7 +43,7 @@ export const GET: APIRoute = async ({ props }) => {
       top: Math.round((HEIGHT - size) / 2) + 40,
     })),
   );
-  const logo = await sharp('public/brand/kurcalab-logo-koyu-tema.png').resize({ width: 300 }).toBuffer();
+  const logo = await sharp('public/brand/kitperch-logo-dark.svg', { density: 144 }).resize({ width: 300 }).toBuffer();
   const image = await sharp(background)
     .composite([...characters, { input: logo, left: 56, top: 48 }])
     .jpeg({ quality: 86 })

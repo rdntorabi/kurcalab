@@ -100,7 +100,7 @@ source:
   repo: obra/superpowers
   url: https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md
   author: Jesse Vincent
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT

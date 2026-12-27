@@ -74,7 +74,7 @@ source:
   repo: msitarzewski/agency-agents
   url: https://github.com/msitarzewski/agency-agents/blob/main/project-management/project-management-meeting-notes-specialist.md
   author: msitarzewski
-  note: "Adapted by the Kurcalab team."
+  note: "Adapted by the Kitperch team."
 
 license:
   name: MIT
