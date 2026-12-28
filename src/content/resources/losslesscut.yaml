@@ -1,0 +1,27 @@
+name: "LosslessCut"
+type: tool
+category: content-creation
+icon: scissors
+outcome: "Cut the good parts out of long videos without losing quality."
+summary: "A desktop app for trimming and joining video and audio files. It copies the data instead of encoding it again, so it works very fast."
+goodFor:
+  - "Keeping only the best moments from camera or drone footage"
+  - "Shrinking a huge recording before you edit it"
+  - "Taking the sound track out of a video"
+firstStep:
+  text: "Open the official website and get the app for your computer. The free Windows download is a 7zip file, so unpack it first."
+  url: https://losslesscut.app
+link: https://github.com/mifi/lossless-cut
+maker: "mifi"
+license: "GPL-2.0"
+cost: mixed
+costNote: "Free if you download it yourself. You can also buy it in an app store to support the maker."
+worksWith: [any]
+worksWithNote: "It runs on its own, so you don’t need an AI assistant."
+level: easy
+goodToKnow:
+  - "It’s made for cutting and joining. For titles or effects, plan on using another video editor."
+  - "You can only join whole files without quality loss if they use the same codecs."
+keywords: ["video", "cut", "trim", "merge", "audio", "footage"]
+checked: 2026-12-28
+order: 17
