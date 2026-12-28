@@ -1,0 +1,27 @@
+name: "Upscayl"
+type: tool
+category: design
+icon: sparkle
+outcome: "Make small or pixelated pictures bigger on your own computer."
+summary: "A free desktop app for Windows, macOS and Linux that uses AI to enlarge pictures. The AI fills in new detail by estimating what was probably there."
+goodFor:
+  - "A small logo or picture you want to use larger"
+  - "An old, pixelated image"
+  - "Enlarging a whole batch of pictures in one go"
+firstStep:
+  text: "Open the official website and download the app for your computer."
+  url: https://upscayl.org
+link: https://github.com/upscayl/upscayl
+maker: "Nayam Amarshe and TGS963"
+license: "AGPL-3.0"
+cost: free
+costNote: "The desktop app is free and open source."
+worksWith: [any]
+worksWithNote: "It runs on its own, so you don’t need an AI assistant."
+level: easy
+goodToKnow:
+  - "You need a graphics card that supports Vulkan; many built-in graphics chips don’t. It also can’t fix blurry or out-of-focus photos."
+  - "On Windows, you may see a SmartScreen security warning or an “unverified publisher” message during installation."
+keywords: ["upscale", "image", "photo", "enlarge", "resolution", "picture quality"]
+checked: 2026-12-28
+order: 16
