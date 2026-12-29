@@ -1,0 +1,27 @@
+name: "Claude SEO"
+type: skill
+category: marketing
+icon: search
+outcome: "Check a website’s SEO inside Claude Code and get a list of fixes."
+summary: "A free plugin that adds SEO commands to Claude Code. It reviews things like page speed, content, structured data and how ready your pages are for AI search, then sorts the fixes by importance."
+goodFor:
+  - "A first SEO check of your own website"
+  - "Deciding which search problem to fix first"
+  - "Looking closely at one important page"
+firstStep:
+  text: "You need Claude Code, Node.js and Python on your computer (check the website for the versions). Then enter these commands inside Claude Code, one at a time."
+  command: "/plugin marketplace add AgriciDaniel/claude-seo\n/plugin install claude-seo@agricidaniel-claude-seo\n/seo setup"
+link: https://github.com/AgriciDaniel/claude-seo
+maker: "Agrici Daniel"
+license: "MIT"
+cost: mixed
+costNote: "The plugin is free. You need Claude Code, and some optional add-ons use paid services."
+worksWith: [claude]
+worksWithNote: "Made for Claude Code. Support for Codex is limited and untested, says the project."
+level: technical
+goodToKnow:
+  - "The pages and data it checks are sent to Claude, so think twice before using it on private material."
+  - "A full audit uses more of your Claude plan than checking a single page."
+keywords: ["seo", "audit", "search", "website", "google", "claude code"]
+checked: 2026-12-29
+order: 19
