@@ -9,7 +9,7 @@ goodFor:
   - "Deciding which search problem to fix first"
   - "Looking closely at one important page"
 firstStep:
-  text: "Install Claude Code, Python (3.11 to 3.14) and Node.js first. Then type these three commands in Claude Code, one after the other."
+  text: "You need Claude Code, Node.js and Python on your computer (check the website for the versions). Then enter these commands inside Claude Code, one at a time."
   command: "/plugin marketplace add AgriciDaniel/claude-seo\n/plugin install claude-seo@agricidaniel-claude-seo\n/seo setup"
 link: https://github.com/AgriciDaniel/claude-seo
 maker: "Agrici Daniel"
