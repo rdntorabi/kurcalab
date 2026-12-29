@@ -1,0 +1,27 @@
+name: "Lighthouse"
+type: tool
+category: marketing
+icon: list-checks
+outcome: "Get a report on how fast and well built your web page is."
+summary: "An open-source checker from Google that is built into the Chrome browser. It looks at a page’s speed, accessibility, good coding habits and search engine basics, then gives you a report."
+goodFor:
+  - "Finding out why your page feels slow"
+  - "Checking the search basics before you share a new site"
+  - "Spotting things that make a page harder to use"
+firstStep:
+  text: "Install Chrome and open your page. Then open Chrome DevTools, choose the Lighthouse panel and press “Generate report”."
+  url: https://developer.chrome.com/docs/lighthouse/overview/
+link: https://github.com/GoogleChrome/lighthouse
+maker: "Google"
+license: "Apache-2.0"
+cost: free
+costNote: "Free and open source."
+worksWith: [any]
+worksWithNote: "It runs on its own. You can paste the findings into any chat and ask what to fix first."
+level: easy
+goodToKnow:
+  - "The speed score can change from one run to the next. Run it a few times before you judge."
+  - "By default it imitates a slower phone connection, so the score may look low even if the page feels fast to you."
+keywords: ["page speed", "website check", "seo", "accessibility", "performance", "chrome"]
+checked: 2026-12-29
+order: 18
