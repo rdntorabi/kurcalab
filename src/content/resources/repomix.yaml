@@ -9,18 +9,18 @@ goodFor:
   - "Getting a project explained before you change it"
   - "Giving a chat the full picture when you ask for documentation"
 firstStep:
-  text: "Open the website, enter the name of a public GitHub repository and click “Pack”."
+  text: "Open the website, enter the name of your repository and click “Pack”."
   url: https://repomix.com
 link: https://github.com/yamadashy/repomix
 maker: "yamadashy"
 license: "MIT"
 cost: free
-costNote: "Free and open source. The AI chat you use it with may have its own costs."
+costNote: "The program is open source under the MIT license."
 worksWith: [any]
 worksWithNote: "It runs on its own. Give the file it makes to the AI chat you like."
 level: easy
 goodToKnow:
-  - "On the website, your code goes to its server. Uploads are deleted after processing, results for public links are kept briefly, and Google Analytics records visits. For private code, the terminal version works on your computer and needs Node.js."
+  - "The website works online. For private code, use the terminal version, which you run on your own computer. You can install it with npm."
   - "It looks for passwords and keys in known formats, but check the file yourself before you share it."
 keywords: ["repository", "codebase", "code review", "github", "developer", "pack code"]
 checked: 2026-12-30

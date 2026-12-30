@@ -9,7 +9,7 @@ goodFor:
   - "Tracking down the cause of a bug"
   - "Making a small change and reviewing the result"
 firstStep:
-  text: "Install Node.js first, which includes npm. This command installs the Codex program on your computer. Then type codex and choose “Sign in with ChatGPT”."
+  text: "You need npm on your computer first. This command installs Codex; the project’s page lists other installers too. Then type codex and choose “Sign in with ChatGPT”."
   command: "npm install -g @openai/codex"
 link: https://github.com/openai/codex
 maker: "OpenAI"
@@ -21,7 +21,7 @@ worksWithNote: "It works with your OpenAI account."
 level: medium
 goodToKnow:
   - "It runs on your computer but uses OpenAI’s service, so don’t assume your code stays private. Check OpenAI’s data terms before using it on work code."
-  - "Keep a copy of your project and review every change. On Windows, read the system requirements first: the project’s install guide lists WSL2."
+  - "Keep a copy of your project and review every change."
 keywords: ["coding", "code", "terminal", "agent", "developer", "openai", "bug"]
 checked: 2026-12-30
 order: 21
