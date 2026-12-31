@@ -1,0 +1,27 @@
+name: "Meetily"
+type: tool
+category: productivity
+icon: mic
+outcome: "Get a transcript and a summary of your meetings on your own computer."
+summary: "A meeting assistant that writes down what is said while the meeting is running. It then makes a summary, using a model on your computer unless you choose a cloud service."
+goodFor:
+  - "Notes from a work call"
+  - "Finding what was decided in a long meeting"
+  - "Turning a saved recording into text (a beta feature)"
+firstStep:
+  text: "Open the official website and download the app for your computer."
+  url: https://meetily.ai
+link: https://github.com/Zackriya-Solutions/meetily
+maker: "Zackriya Solutions"
+license: "MIT"
+cost: mixed
+costNote: "The Community Edition is free. Meetily PRO is paid and adds extras, such as showing who said what."
+worksWith: [any]
+worksWithNote: "It runs on its own. For summaries you can also connect a provider such as Claude."
+level: easy
+goodToKnow:
+  - "With a cloud AI provider for summaries, the transcript text is sent to that service. Tell people before you record them."
+  - "On a Mac you need Apple Silicon. The Windows installer needs a processor with AVX2."
+keywords: ["meeting", "notes", "transcription", "summary", "minutes", "speech to text", "offline"]
+checked: 2026-12-31
+order: 23
