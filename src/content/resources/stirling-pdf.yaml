@@ -1,0 +1,27 @@
+name: "Stirling PDF"
+type: tool
+category: productivity
+icon: file-text
+outcome: "Edit, merge and sign your PDF files."
+summary: "A PDF editor you can use as a desktop app, in a browser or on your own server. The project says your documents don’t have to go to outside services."
+goodFor:
+  - "Putting several PDFs into one file"
+  - "Signing a form you received as a PDF"
+  - "Blacking out private details before you share a file"
+firstStep:
+  text: "Open the official guide and follow the desktop option to install the app."
+  url: https://docs.stirlingpdf.com/#documentation-guide
+link: https://github.com/Stirling-Tools/Stirling-PDF
+maker: "Stirling PDF Inc."
+license: "MIT for most of the code; some folders have their own licence"
+cost: mixed
+costNote: "The project is open-core and also has paid server and company plans. Check the website."
+worksWith: [any]
+worksWithNote: "It runs on its own, without an AI assistant."
+level: easy
+goodToKnow:
+  - "Open-core means not every part is under the same open licence. Check what your version includes."
+  - "After blacking something out, open the saved file and check that it is really gone."
+keywords: ["pdf", "merge", "split", "sign", "redact", "convert", "compress", "documents"]
+checked: 2026-12-31
+order: 22
