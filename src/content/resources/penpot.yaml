@@ -1,0 +1,27 @@
+name: "Penpot"
+type: tool
+category: design
+icon: palette
+outcome: "Design and prototype screens for digital products in your browser."
+summary: "A design tool with open-source code, made with product teams in mind. People can work on a design together live, and developers can get SVG, CSS and HTML code from it."
+goodFor:
+  - "Drawing the screens of an app before you build it"
+  - "Working on one design with your team"
+  - "Keeping colours, parts and styles the same across screens"
+firstStep:
+  text: "Open the online version of Penpot in your browser. You don’t need to install anything for this."
+  url: https://design.penpot.app
+link: https://github.com/penpot/penpot
+maker: "Kaleidos"
+license: "MPL-2.0"
+cost: mixed
+costNote: "The code is open source. Penpot Enterprise is a paid plan for organisations."
+worksWith: [any]
+worksWithNote: "It runs on its own. It also offers an MCP server that links your designs with AI tools."
+level: easy
+goodToKnow:
+  - "Running it on your own server is a more technical job, with options such as Docker or Kubernetes."
+  - "Before you add private client work to the online version, read its privacy terms."
+keywords: ["design", "prototype", "wireframe", "ui", "ux", "mockup", "app design"]
+checked: 2027-01-01
+order: 24
