@@ -1,0 +1,27 @@
+name: "Zotero"
+type: tool
+category: research
+icon: library
+outcome: "Keep your research sources in order and cite them in your work."
+summary: "A tool for people who work with sources. It helps you gather what you find, sort it, cite it and pass it on to others."
+goodFor:
+  - "Saving the sources for an essay or a thesis"
+  - "Citing what you used in a report or article"
+  - "Sharing sources with classmates or colleagues"
+firstStep:
+  text: "Open the official Zotero website and follow its instructions to get started."
+  url: https://www.zotero.org/
+link: https://github.com/zotero/zotero
+maker: "Corporation for Digital Scholarship"
+license: "AGPL-3.0"
+cost: free
+costNote: "Free, according to the project’s own page."
+worksWith: [any]
+worksWithNote: "It runs on its own and isn’t tied to an AI assistant."
+level: easy
+goodToKnow:
+  - "Check each citation against the original source before you hand in your work."
+  - "If you get stuck, the project has a help page and user forums."
+keywords: ["research", "citations", "references", "bibliography", "sources", "study"]
+checked: 2027-01-01
+order: 25
