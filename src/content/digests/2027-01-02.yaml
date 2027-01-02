@@ -1,0 +1,38 @@
+title: "Claude chat titles went to another company: what to know"
+intro: "Claude’s apps shared chat titles with a fraud prevention firm, an AI recorder maker was hacked, and new chatbot rules began in some US states. Here is what it may mean for you."
+news:
+  - title: "Anthropic says Claude shared chat titles with a fraud checker"
+    what: "Anthropic says chat titles from Claude’s web and desktop apps went to Sift, a company it uses to catch fraud. This affected all plans from June 2024 to December 2026. The mobile app may also have shared location from September 2025 to July 2026, if it had access. Anthropic calls it unintentional and says it is working with Sift to delete the data."
+    why: "Titles can repeat your exact words, so you may want to keep very private details out of chats. You can also check whether the Claude app may use your phone’s location."
+    source: "The Verge"
+    url: https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift
+    date: 2027-01-01
+  - title: "AI voice recorder maker Plaud reports a data breach"
+    what: "Plaud, which makes AI voice recorders and notetakers, says an outsider accessed recordings, transcripts and AI summaries of some customers. It noticed the incident on 15 December. The company says it has shut down the access and will contact affected customers directly."
+    why: "If you use Plaud, you can watch for its message and think about what your files contain. If someone records you with such a device, you can ask where the recording is kept."
+    source: "The Verge"
+    url: https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder
+    date: 2027-01-01
+  - title: "New chatbot and AI label rules start in some US states"
+    what: "New laws took effect on 1 January. In New York, chatbots may not claim human feelings or romance unless the company confirms the user is an adult. Colorado and Oregon added their own chatbot safety rules. California now bars large platforms and AI companies from hosting AI content that does not say it is AI-made."
+    why: "If you or your children use chatbots in these states, you may notice age checks or changes in how they talk. The rules differ from state to state."
+    source: "The Verge"
+    url: https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027
+    date: 2027-01-01
+  - title: "Google’s December recap includes a free Gemini Live upgrade"
+    what: "In its roundup of December news, Google says a bigger version of Gemini Live, its talk-out-loud mode, is rolling out worldwide at no cost on Android and iOS. It also describes a new Gemini agent that can flag urgent emails and coordinate your schedule."
+    why: "If you use Gemini on your phone, you may want to try talking through a task. Check what an agent can see before you let it into your email."
+    source: "Google AI"
+    url: https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/
+    date: 2026-12-29
+  - title: "Google shows ways to plan New Year goals with AI Mode"
+    what: "Google says AI Mode in Search can help you work on 2027 goals, for example with a training schedule, a trip plan or a meal plan with a grocery list. In the US, you can also choose to connect Google Wallet to look at your spending."
+    why: "If you are setting goals now, you can use it for a first draft and adjust it to your real life. Think twice before you connect money accounts."
+    source: "Google AI"
+    url: https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/
+    date: 2026-12-28
+tools: [zotero, penpot, stirling-pdf]
+tryThis:
+  title: "Plan your January posts in one chat"
+  text: "Open the Content Planner agent and copy it into a new chat in the AI you use. Tell it your goal for January, where you post and how many posts a week you can manage. It suggests a few themes, waits for your OK and then writes a four-week calendar."
+  use: { agent: content-planner }
