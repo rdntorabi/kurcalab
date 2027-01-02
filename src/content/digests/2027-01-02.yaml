@@ -1,8 +1,8 @@
 title: "Claude chat titles went to another company: what to know"
-intro: "Claude’s apps shared chat titles with a fraud prevention firm, an AI recorder maker was hacked, and new chatbot rules began in some US states. Here is what it may mean for you."
+intro: "Claude’s apps shared chat titles with a fraud prevention firm, an AI recorder maker was hacked, and Google listed new Gemini features. Here is what it may mean for you."
 news:
   - title: "Anthropic says Claude shared chat titles with a fraud checker"
-    what: "Anthropic says chat titles from Claude’s web and desktop apps went to Sift, a company it uses to catch fraud. This affected all plans from June 2024 to December 2026. The mobile app may also have shared location from September 2025 to July 2026, if it had access. Anthropic calls it unintentional and says it is working with Sift to delete the data."
+    what: "Anthropic says chat titles from Claude’s web and desktop apps went to Sift, a company it uses to catch fraud. Free and paid users were affected, starting in June 2024 and ending in December 2026. The mobile app may also have passed on location for part of that time, if you had allowed it. Anthropic calls it unintentional and says it is working with Sift to delete the data."
     why: "Titles can repeat your exact words, so you may want to keep very private details out of chats. You can also check whether the Claude app may use your phone’s location."
     source: "The Verge"
     url: https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift
@@ -12,12 +12,6 @@ news:
     why: "If you use Plaud, you can watch for its message and think about what your files contain. If someone records you with such a device, you can ask where the recording is kept."
     source: "The Verge"
     url: https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder
-    date: 2027-01-01
-  - title: "New chatbot and AI label rules start in some US states"
-    what: "New laws took effect on 1 January. In New York, chatbots may not claim human feelings or romance unless the company confirms the user is an adult. Colorado and Oregon added their own chatbot safety rules. California now bars large platforms and AI companies from hosting AI content that does not say it is AI-made."
-    why: "If you or your children use chatbots in these states, you may notice age checks or changes in how they talk. The rules differ from state to state."
-    source: "The Verge"
-    url: https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027
     date: 2027-01-01
   - title: "Google’s December recap includes a free Gemini Live upgrade"
     what: "In its roundup of December news, Google says a bigger version of Gemini Live, its talk-out-loud mode, is rolling out worldwide at no cost on Android and iOS. It also describes a new Gemini agent that can flag urgent emails and coordinate your schedule."
